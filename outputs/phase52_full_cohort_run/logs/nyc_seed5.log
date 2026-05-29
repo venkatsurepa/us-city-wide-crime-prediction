@@ -1,0 +1,75 @@
+22:31:19 | INFO    | 
+======================================================================
+CITY: NYC
+======================================================================
+22:31:19 | INFO    |   v15d feature drops for nyc: none (baseline_14f for all types)
+22:31:19 | INFO    |   loaded 1,426,525 events from ./data/us/nyc/events_v15f.parquet
+22:31:19 | INFO    |   H3 resolution verified: res-9
+22:31:19 | INFO    | 
+  applying taxonomy for nyc (source: us_native_type)
+22:31:19 | INFO    | 
+  filtering types at >= 10,000 events
+22:31:19 | INFO    |   kept 9 types: ['larceny_theft', 'simple_assault', 'drug_weapon_public_order', 'property_destruction_vandalism', 'aggravated_assault', 'motor_vehicle_theft', 'robbery', 'burglary', 'sexual_assault']
+22:31:19 | INFO    |   skipped 2 types: ['arson', 'homicide']
+22:31:19 | INFO    | 
+  checking for partial bins
+22:31:20 | WARNING |   DROPPED partial bins: {35: 1}
+22:31:20 | INFO    |   rows: 1,426,525 -> 1,426,388
+22:31:20 | INFO    |   re-indexed time_bin: 35 bins now [0, 34]
+22:31:20 | INFO    |   time window (monthly): 35 bins
+22:31:20 | INFO    |   split strategy: e3b_interleaved
+22:31:20 | INFO    |     e3b_interleaved: train=18 bins (yrs 1+2 ex-Q4), val=6 bins (Q4 yrs 1+2), test=11 bins (yr 3, partial OK)
+22:31:20 | INFO    |     n_train=18, n_val=6, n_test=11
+22:31:20 | INFO    | 
+  aggregating to monthly (cell, time_bin, type) counts
+22:31:21 | INFO    |   building full grid: 6,472 cells x 35 time bins x 9 types = 2,038,680 rows
+22:31:21 | INFO    |   grid: 2,038,680 rows
+22:31:21 | INFO    |   computing features
+22:34:46 | INFO    |     computing k-ring=1 neighbor sums
+22:34:58 | INFO    |     35,362 k-ring-1 edges, 67,460 k-ring-2 edges
+22:35:14 | INFO    |   saved features_long.parquet (2,038,680 rows)
+22:35:14 | INFO    | 
+  training 9 LGBs sequentially
+22:35:14 | INFO    | 
+  -> larceny_theft
+22:35:20 | INFO    |     saved ./outputs/phase52_full_cohort_run/v15f_runs/seed_5/nyc/lgb_models/larceny_theft.txt
+22:35:20 | INFO    |     test_pll = -1.3207, best_iter = 500
+22:35:20 | INFO    | 
+  -> simple_assault
+22:35:32 | INFO    |     saved ./outputs/phase52_full_cohort_run/v15f_runs/seed_5/nyc/lgb_models/simple_assault.txt
+22:35:32 | INFO    |     test_pll = -1.3390, best_iter = 500
+22:35:32 | INFO    | 
+  -> drug_weapon_public_order
+22:35:43 | INFO    |     saved ./outputs/phase52_full_cohort_run/v15f_runs/seed_5/nyc/lgb_models/drug_weapon_public_order.txt
+22:35:43 | INFO    |     test_pll = -0.7860, best_iter = 500
+22:35:43 | INFO    | 
+  -> property_destruction_vandalism
+22:35:56 | INFO    |     saved ./outputs/phase52_full_cohort_run/v15f_runs/seed_5/nyc/lgb_models/property_destruction_vandalism.txt
+22:35:56 | INFO    |     test_pll = -0.7123, best_iter = 500
+22:35:56 | INFO    | 
+  -> aggravated_assault
+22:36:09 | INFO    |     saved ./outputs/phase52_full_cohort_run/v15f_runs/seed_5/nyc/lgb_models/aggravated_assault.txt
+22:36:09 | INFO    |     test_pll = -0.5877, best_iter = 500
+22:36:09 | INFO    | 
+  -> motor_vehicle_theft
+22:36:19 | INFO    |     saved ./outputs/phase52_full_cohort_run/v15f_runs/seed_5/nyc/lgb_models/motor_vehicle_theft.txt
+22:36:19 | INFO    |     test_pll = -0.4706, best_iter = 500
+22:36:19 | INFO    | 
+  -> robbery
+22:36:30 | INFO    |     saved ./outputs/phase52_full_cohort_run/v15f_runs/seed_5/nyc/lgb_models/robbery.txt
+22:36:30 | INFO    |     test_pll = -0.3821, best_iter = 500
+22:36:30 | INFO    | 
+  -> burglary
+22:36:41 | INFO    |     saved ./outputs/phase52_full_cohort_run/v15f_runs/seed_5/nyc/lgb_models/burglary.txt
+22:36:41 | INFO    |     test_pll = -0.3651, best_iter = 500
+22:36:41 | INFO    | 
+  -> sexual_assault
+22:36:50 | INFO    |     saved ./outputs/phase52_full_cohort_run/v15f_runs/seed_5/nyc/lgb_models/sexual_assault.txt
+22:36:50 | INFO    |     test_pll = -0.0389, best_iter = 500
+22:36:50 | INFO    | 
+  aggregate metrics:
+22:36:50 | INFO    |     event-weighted mean PLL: -1.0692042258439456
+22:36:50 | INFO    |   wrote ./outputs/phase52_full_cohort_run/v15f_runs/seed_5/nyc/summary.md
+
+DONE: nyc seed=5 elapsed 331.2s
+output: ./outputs/phase52_full_cohort_run/v15f_runs/seed_5/nyc/

@@ -1,0 +1,263 @@
+{
+  "d4_overall": [
+    {
+      "axis": "pct_nh_black",
+      "bias_slope_overall": -0.012531917150148574,
+      "bias_se_overall": 0.00725178521231496,
+      "bias_ci_lo": -0.026743923024108524,
+      "bias_ci_hi": 0.0006297367899651447,
+      "n_cells_total": 290172,
+      "n_bands_included": 9,
+      "n_cities_included": 12,
+      "ci_excludes_zero": false
+    },
+    {
+      "axis": "pct_hispanic",
+      "bias_slope_overall": -0.047075920387823406,
+      "bias_se_overall": 0.006588700589497249,
+      "bias_ci_lo": -0.05958617605999639,
+      "bias_ci_hi": -0.034716835928946324,
+      "n_cells_total": 290172,
+      "n_bands_included": 9,
+      "n_cities_included": 12,
+      "ci_excludes_zero": true
+    },
+    {
+      "axis": "pct_nh_asian",
+      "bias_slope_overall": -0.008370617293381379,
+      "bias_se_overall": 0.006869107416752836,
+      "bias_ci_lo": -0.025667673343379698,
+      "bias_ci_hi": 0.005363551378862229,
+      "n_cells_total": 290172,
+      "n_bands_included": 9,
+      "n_cities_included": 12,
+      "ci_excludes_zero": false
+    },
+    {
+      "axis": "adi_natrank",
+      "bias_slope_overall": -0.04130848984561662,
+      "bias_se_overall": 0.009595168854482162,
+      "bias_ci_lo": -0.05767951163715472,
+      "bias_ci_hi": -0.025636401512261382,
+      "n_cells_total": 290172,
+      "n_bands_included": 9,
+      "n_cities_included": 12,
+      "ci_excludes_zero": true
+    },
+    {
+      "axis": "median_hh_income",
+      "bias_slope_overall": 0.012596603262014663,
+      "bias_se_overall": 0.006753808089238057,
+      "bias_ci_lo": -0.0009017557258361874,
+      "bias_ci_hi": 0.02569699568941286,
+      "n_cells_total": 290172,
+      "n_bands_included": 9,
+      "n_cities_included": 12,
+      "ci_excludes_zero": false
+    }
+  ],
+  "d3_significant": [
+    {
+      "band": "aggravated_assault",
+      "axis": "pct_hispanic",
+      "bias_slope_cohort": -0.021270205375756225,
+      "bias_se_cohort": 0.00969132807360557,
+      "bias_ci_lo_cohort": -0.04234221240442953,
+      "bias_ci_hi_cohort": -0.0012343277321555594,
+      "n_cells_total": 36095,
+      "n_cities_included": 10,
+      "ci_excludes_zero": true
+    },
+    {
+      "band": "aggravated_assault",
+      "axis": "median_hh_income",
+      "bias_slope_cohort": 0.018157940737624625,
+      "bias_se_cohort": 0.00992246324532498,
+      "bias_ci_lo_cohort": 0.0006633940159964403,
+      "bias_ci_hi_cohort": 0.03567287614618945,
+      "n_cells_total": 36095,
+      "n_cities_included": 10,
+      "ci_excludes_zero": true
+    },
+    {
+      "band": "burglary",
+      "axis": "pct_nh_black",
+      "bias_slope_cohort": -0.03016176328973887,
+      "bias_se_cohort": 0.010556761973707928,
+      "bias_ci_lo_cohort": -0.05096773658932122,
+      "bias_ci_hi_cohort": -0.011699820955739449,
+      "n_cells_total": 36095,
+      "n_cities_included": 10,
+      "ci_excludes_zero": true
+    },
+    {
+      "band": "burglary",
+      "axis": "pct_hispanic",
+      "bias_slope_cohort": -0.03012495307225665,
+      "bias_se_cohort": 0.009397838507983952,
+      "bias_ci_lo_cohort": -0.047835982452378856,
+      "bias_ci_hi_cohort": -0.014005899595817236,
+      "n_cells_total": 36095,
+      "n_cities_included": 10,
+      "ci_excludes_zero": true
+    },
+    {
+      "band": "burglary",
+      "axis": "adi_natrank",
+      "bias_slope_cohort": -0.0785846799680147,
+      "bias_se_cohort": 0.01380990280654236,
+      "bias_ci_lo_cohort": -0.10740438069026031,
+      "bias_ci_hi_cohort": -0.050439277452848374,
+      "n_cells_total": 36095,
+      "n_cities_included": 10,
+      "ci_excludes_zero": true
+    },
+    {
+      "band": "burglary",
+      "axis": "median_hh_income",
+      "bias_slope_cohort": 0.03376178676389087,
+      "bias_se_cohort": 0.009621506739538512,
+      "bias_ci_lo_cohort": 0.015389820458295376,
+      "bias_ci_hi_cohort": 0.05387538755760421,
+      "n_cells_total": 36095,
+      "n_cities_included": 10,
+      "ci_excludes_zero": true
+    },
+    {
+      "band": "larceny_theft",
+      "axis": "pct_hispanic",
+      "bias_slope_cohort": -0.14078303772369202,
+      "bias_se_cohort": 0.03577061414338923,
+      "bias_ci_lo_cohort": -0.20184845260998494,
+      "bias_ci_hi_cohort": -0.07661856884809023,
+      "n_cells_total": 38415,
+      "n_cities_included": 12,
+      "ci_excludes_zero": true
+    },
+    {
+      "band": "larceny_theft",
+      "axis": "pct_nh_asian",
+      "bias_slope_cohort": -0.0994659472870477,
+      "bias_se_cohort": 0.0371986295585204,
+      "bias_ci_lo_cohort": -0.20136735843466744,
+      "bias_ci_hi_cohort": -0.015087520890332193,
+      "n_cells_total": 38415,
+      "n_cities_included": 12,
+      "ci_excludes_zero": true
+    },
+    {
+      "band": "motor_vehicle_theft",
+      "axis": "pct_nh_black",
+      "bias_slope_cohort": -0.05554251819330423,
+      "bias_se_cohort": 0.012850900367204713,
+      "bias_ci_lo_cohort": -0.08325303208388654,
+      "bias_ci_hi_cohort": -0.02889006301147528,
+      "n_cells_total": 37422,
+      "n_cities_included": 11,
+      "ci_excludes_zero": true
+    },
+    {
+      "band": "motor_vehicle_theft",
+      "axis": "pct_hispanic",
+      "bias_slope_cohort": -0.09687975537442298,
+      "bias_se_cohort": 0.01152281789449121,
+      "bias_ci_lo_cohort": -0.11877116856689185,
+      "bias_ci_hi_cohort": -0.07381326363288886,
+      "n_cells_total": 37422,
+      "n_cities_included": 11,
+      "ci_excludes_zero": true
+    },
+    {
+      "band": "motor_vehicle_theft",
+      "axis": "pct_nh_asian",
+      "bias_slope_cohort": 0.04024617943650541,
+      "bias_se_cohort": 0.012008909303782508,
+      "bias_ci_lo_cohort": 0.018945502586067406,
+      "bias_ci_hi_cohort": 0.062099399637699844,
+      "n_cells_total": 37422,
+      "n_cities_included": 11,
+      "ci_excludes_zero": true
+    },
+    {
+      "band": "motor_vehicle_theft",
+      "axis": "adi_natrank",
+      "bias_slope_cohort": -0.11748655129087412,
+      "bias_se_cohort": 0.016937150150584456,
+      "bias_ci_lo_cohort": -0.15253346225867662,
+      "bias_ci_hi_cohort": -0.08351802982202365,
+      "n_cells_total": 37422,
+      "n_cities_included": 11,
+      "ci_excludes_zero": true
+    },
+    {
+      "band": "motor_vehicle_theft",
+      "axis": "median_hh_income",
+      "bias_slope_cohort": 0.07186698190812373,
+      "bias_se_cohort": 0.011775942650176932,
+      "bias_ci_lo_cohort": 0.05359195936802289,
+      "bias_ci_hi_cohort": 0.09061375798113937,
+      "n_cells_total": 37422,
+      "n_cities_included": 11,
+      "ci_excludes_zero": true
+    },
+    {
+      "band": "property_destruction_vandalism",
+      "axis": "pct_hispanic",
+      "bias_slope_cohort": -0.03277799255562197,
+      "bias_se_cohort": 0.012904210769426085,
+      "bias_ci_lo_cohort": -0.05774462854709697,
+      "bias_ci_hi_cohort": -0.007545572485694691,
+      "n_cells_total": 35824,
+      "n_cities_included": 10,
+      "ci_excludes_zero": true
+    },
+    {
+      "band": "property_destruction_vandalism",
+      "axis": "adi_natrank",
+      "bias_slope_cohort": -0.07006254641190271,
+      "bias_se_cohort": 0.019288970534460683,
+      "bias_ci_lo_cohort": -0.10855697285717691,
+      "bias_ci_hi_cohort": -0.03525640334925496,
+      "n_cells_total": 35824,
+      "n_cities_included": 10,
+      "ci_excludes_zero": true
+    },
+    {
+      "band": "property_destruction_vandalism",
+      "axis": "median_hh_income",
+      "bias_slope_cohort": 0.0328975967434925,
+      "bias_se_cohort": 0.013284109921007134,
+      "bias_ci_lo_cohort": 0.00788597435137926,
+      "bias_ci_hi_cohort": 0.060972852868322394,
+      "n_cells_total": 35824,
+      "n_cities_included": 10,
+      "ci_excludes_zero": true
+    },
+    {
+      "band": "robbery",
+      "axis": "pct_hispanic",
+      "bias_slope_cohort": -0.03528595354398824,
+      "bias_se_cohort": 0.008643193898971774,
+      "bias_ci_lo_cohort": -0.05310888942189743,
+      "bias_ci_hi_cohort": -0.016060445920120448,
+      "n_cells_total": 23084,
+      "n_cities_included": 6,
+      "ci_excludes_zero": true
+    },
+    {
+      "band": "simple_assault",
+      "axis": "pct_hispanic",
+      "bias_slope_cohort": -0.06004283433859432,
+      "bias_se_cohort": 0.01953373912974407,
+      "bias_ci_lo_cohort": -0.10120257443226173,
+      "bias_ci_hi_cohort": -0.017715312941373924,
+      "n_cells_total": 35824,
+      "n_cities_included": 10,
+      "ci_excludes_zero": true
+    }
+  ],
+  "n_d2": 405,
+  "n_d3": 45,
+  "n_d4": 5,
+  "elapsed_s": 12585.12
+}

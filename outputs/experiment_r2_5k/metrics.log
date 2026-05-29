@@ -1,0 +1,16 @@
+run-dir=outputs/experiment_r2_5k/v15f_runs  feature-set=full (20 cols)
+  bos: 4 bands
+  sea: 7 bands
+  min: 4 bands
+  den: 7 bands
+  dc: 3 bands
+  sfo: 8 bands
+  san: 7 bands
+  dal: 8 bands
+  det: 7 bands
+  phi: 8 bands
+  chi: 9 bands
+  nyc: 9 bands
+total (city,band,seed): 405
+wrote outputs/experiment_r2_5k/metrics.parquet (81 rows)
+calibration outside [0.3,3.0]: 0

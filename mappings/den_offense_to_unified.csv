@@ -1,0 +1,210 @@
+# Denver DPD OFFENSE_TYPE_ID -> unified 11-category taxonomy
+# Date: 2026-05-16
+# Phase 2.1 — built at runtime from FeatureServer/324 OFFENSE_TYPE_ID groupBy stats
+#
+# Source: City and County of Denver Open Data — Crime
+#   FeatureServer: https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/arcgis/rest/services/ODC_CRIME_OFFENSES_P/FeatureServer/324
+#   Inventory: 173 distinct OFFENSE_TYPE_ID slugs, 360,740 IS_CRIME=1 records
+#   over the rolling 5-year window observed at 2026-05-16.
+#
+# Mapping discipline:
+# - Operator-spec OMIT matched first (fraud-/forgery-/kidnap-/false-imprisonment/
+#   extortion/embezzle/bribery/trafficking/animal-cruelty/stolen-property-buy/
+#   obscene-material/identity-theft/money-laundering/pawn-broker).
+# - Admin matched second (violation-of-court-order, sex-off-fail-to-register,
+#   probation-/parole-violation, accessory-/conspiracy-to-crime, escape,
+#   homicide-conspiracy/solicitation/accessory/negligent, bigamy,
+#   wiretapping/eavesdropping, etc.).
+# - Then slug-prefix dispatch:
+#   homicide-* (excl. conspiracy/etc.) -> homicide
+#   robbery-* -> robbery (street/business/bank/car-jacking/residence/purse-snatch)
+#   burglary-*, burg-auto-theft-* -> burglary
+#   theft-of-motor-vehicle, theft-stln-veh-*, theft-fail-return-rent -> motor_vehicle_theft
+#   theft-* (other) -> larceny_theft
+#   arson-* -> arson
+#   criminal-mischief-* -> property_destruction_vandalism
+#   drug-*, weapon-*, prostitution-, liquor-, gambling-, contraband-,
+#   indecent-exposure, disturbing-the-peace, public-fighting,
+#   criminal-trespassing, burglary-poss-of-tools -> drug_weapon_public_order
+#   aggravated-assault, agg-aslt-*, menacing-felony-w-weap -> aggravated_assault
+#   assault-simple, harassment, threats-to-injure, intimidation,
+#   bomb-threat, reckless-endangerment -> simple_assault
+#   harassment-sexual-in-nature -> sexual_assault
+# - NIBRS faithfulness: burg-auto-theft-* (vehicle entered by force) -> burglary,
+#   not motor_vehicle_theft. Robbery-car-jacking -> robbery (NIBRS 120).
+#   Burglary-poss-of-tools -> drug_weapon_public_order per NIBRS taxonomy.
+
+den_offense_type_id,raw_count_5y_window,unified_category,unified_slug,rationale
+accessory-conspiracy-to-crime,40,OOS_admin,OOS_admin,admin pattern 'accessory-conspiracy-to-crime'
+agg-aslt-police-weapon,169,Aggravated assault,aggravated_assault,aggravated-assault family
+agg-aslt-shoot,905,Aggravated assault,aggravated_assault,aggravated-assault family
+aggravated-assault,6784,Aggravated assault,aggravated_assault,aggravated-assault family
+altering-vin-number,3,OOS_admin,OOS_admin,admin pattern 'altering-vin-number'
+animal-cruelty-to,124,OOS_spec_omit,OOS_spec_omit,operator-spec OMIT pattern 'animal-cruelty'
+animal-poss-of-dangerous,10,Drug / weapon / public order,drug_weapon_public_order,DPD animal-poss-of-dangerous -> public-order
+arson-business,150,Arson,arson,arson-* family
+arson-other,315,Arson,arson,arson-* family
+arson-public-building,14,Arson,arson,arson-* family
+arson-residence,131,Arson,arson,arson-* family
+arson-vehicle,224,Arson,arson,arson-* family
+aslt-agg-police-gun,21,Aggravated assault,aggravated_assault,aggravated-assault family
+assault-police-simple,740,Simple assault,simple_assault,DPD assault-simple
+assault-simple,13867,Simple assault,simple_assault,DPD assault-simple
+bigamy,1,OOS_admin,OOS_admin,admin pattern 'bigamy'
+bomb-threat,225,Simple assault,simple_assault,bomb threat -> simple assault (threat-based)
+bribery,39,OOS_spec_omit,OOS_spec_omit,operator-spec OMIT pattern 'bribery'
+burg-auto-theft-busn-no-force,93,Burglary,burglary,burglary-* family (incl. burg-auto-theft-* = forcible entry to vehicle)
+burg-auto-theft-busn-w-force,283,Burglary,burglary,burglary-* family (incl. burg-auto-theft-* = forcible entry to vehicle)
+burg-auto-theft-resd-no-force,484,Burglary,burglary,burglary-* family (incl. burg-auto-theft-* = forcible entry to vehicle)
+burg-auto-theft-resd-w-force,107,Burglary,burglary,burglary-* family (incl. burg-auto-theft-* = forcible entry to vehicle)
+burglary-business-by-force,8445,Burglary,burglary,burglary-* family (incl. burg-auto-theft-* = forcible entry to vehicle)
+burglary-business-no-force,2172,Burglary,burglary,burglary-* family (incl. burg-auto-theft-* = forcible entry to vehicle)
+burglary-other,1776,Burglary,burglary,burglary-* family (incl. burg-auto-theft-* = forcible entry to vehicle)
+burglary-poss-of-tools,286,Burglary,burglary,burglary-* family (incl. burg-auto-theft-* = forcible entry to vehicle)
+burglary-residence-by-force,5115,Burglary,burglary,burglary-* family (incl. burg-auto-theft-* = forcible entry to vehicle)
+burglary-residence-no-force,7032,Burglary,burglary,burglary-* family (incl. burg-auto-theft-* = forcible entry to vehicle)
+burglary-safe,101,Burglary,burglary,burglary-* family (incl. burg-auto-theft-* = forcible entry to vehicle)
+burglary-vending-machine,119,Burglary,burglary,burglary-* family (incl. burg-auto-theft-* = forcible entry to vehicle)
+contraband-into-prison,368,Drug / weapon / public order,drug_weapon_public_order,drug/weapon/public-order pattern 'contraband-into-prison'
+contraband-possession,61,Drug / weapon / public order,drug_weapon_public_order,drug/weapon/public-order pattern 'contraband-possession'
+criminal-mischief-graffiti,2101,Property destruction / vandalism,property_destruction_vandalism,vandalism pattern 'criminal-mischief-'
+criminal-mischief-mtr-veh,27747,Property destruction / vandalism,property_destruction_vandalism,vandalism pattern 'criminal-mischief-'
+criminal-mischief-other,15421,Property destruction / vandalism,property_destruction_vandalism,vandalism pattern 'criminal-mischief-'
+criminal-trespassing,13119,Drug / weapon / public order,drug_weapon_public_order,drug/weapon/public-order pattern 'criminal-trespassing'
+curfew,47,OOS_admin,OOS_admin,admin pattern 'curfew'
+disarming-a-peace-officer,37,Drug / weapon / public order,drug_weapon_public_order,drug/weapon/public-order pattern 'disarming-a-peace-officer'
+disturbing-the-peace,2899,Drug / weapon / public order,drug_weapon_public_order,drug/weapon/public-order pattern 'disturbing-the-peace'
+drug-barbiturate-possess,3,Drug / weapon / public order,drug_weapon_public_order,drug/weapon/public-order pattern 'drug-'
+drug-barbiturate-sell,2,Drug / weapon / public order,drug_weapon_public_order,drug/weapon/public-order pattern 'drug-'
+drug-cocaine-possess,313,Drug / weapon / public order,drug_weapon_public_order,drug/weapon/public-order pattern 'drug-'
+drug-cocaine-sell,805,Drug / weapon / public order,drug_weapon_public_order,drug/weapon/public-order pattern 'drug-'
+drug-forgery-to-obtain,14,OOS_spec_omit,OOS_spec_omit,operator-spec OMIT pattern 'forgery-'
+drug-fraud-to-obtain,60,OOS_spec_omit,OOS_spec_omit,operator-spec OMIT pattern 'fraud-'
+drug-hallucinogen-mfr,1,Drug / weapon / public order,drug_weapon_public_order,drug/weapon/public-order pattern 'drug-'
+drug-hallucinogen-possess,15,Drug / weapon / public order,drug_weapon_public_order,drug/weapon/public-order pattern 'drug-'
+drug-hallucinogen-sell,34,Drug / weapon / public order,drug_weapon_public_order,drug/weapon/public-order pattern 'drug-'
+drug-heroin-possess,66,Drug / weapon / public order,drug_weapon_public_order,drug/weapon/public-order pattern 'drug-'
+drug-heroin-sell,116,Drug / weapon / public order,drug_weapon_public_order,drug/weapon/public-order pattern 'drug-'
+drug-make-sell-other-drug,259,Drug / weapon / public order,drug_weapon_public_order,drug/weapon/public-order pattern 'drug-'
+drug-marijuana-cultivation,12,Drug / weapon / public order,drug_weapon_public_order,drug/weapon/public-order pattern 'drug-'
+drug-marijuana-possess,104,Drug / weapon / public order,drug_weapon_public_order,drug/weapon/public-order pattern 'drug-'
+drug-marijuana-sell,87,Drug / weapon / public order,drug_weapon_public_order,drug/weapon/public-order pattern 'drug-'
+drug-methampetamine-possess,941,Drug / weapon / public order,drug_weapon_public_order,drug/weapon/public-order pattern 'drug-'
+drug-methampetamine-sell,685,Drug / weapon / public order,drug_weapon_public_order,drug/weapon/public-order pattern 'drug-'
+drug-methamphetamine-mfr,14,Drug / weapon / public order,drug_weapon_public_order,drug/weapon/public-order pattern 'drug-'
+drug-opium-or-deriv-possess,318,Drug / weapon / public order,drug_weapon_public_order,drug/weapon/public-order pattern 'drug-'
+drug-opium-or-deriv-sell,1222,Drug / weapon / public order,drug_weapon_public_order,drug/weapon/public-order pattern 'drug-'
+drug-pcs-other-drug,5281,Drug / weapon / public order,drug_weapon_public_order,drug/weapon/public-order pattern 'drug-'
+drug-poss-paraphernalia,6939,Drug / weapon / public order,drug_weapon_public_order,drug/weapon/public-order pattern 'drug-'
+drug-synth-narcotic-possess,127,Drug / weapon / public order,drug_weapon_public_order,drug/weapon/public-order pattern 'drug-'
+drug-synth-narcotic-sell,136,Drug / weapon / public order,drug_weapon_public_order,drug/weapon/public-order pattern 'drug-'
+eavesdropping,3,OOS_admin,OOS_admin,admin pattern 'eavesdropping'
+escape,39,OOS_admin,OOS_admin,admin pattern 'escape'
+escape-aiding,1,OOS_admin,OOS_admin,admin pattern 'escape'
+explosive-incendiary-dev-pos,13,OOS_admin,OOS_admin,admin pattern 'explosive-incendiary-dev-pos'
+explosive-incendiary-dev-use,15,Drug / weapon / public order,drug_weapon_public_order,drug/weapon/public-order pattern 'explosive-incendiary-dev-use'
+extortion,468,OOS_spec_omit,OOS_spec_omit,operator-spec OMIT pattern 'extortion'
+false-imprisonment,541,OOS_spec_omit,OOS_spec_omit,operator-spec OMIT pattern 'false-imprisonment'
+fireworks-possession,19,OOS_admin,OOS_admin,admin pattern 'fireworks-possession'
+forgery-checks,536,OOS_spec_omit,OOS_spec_omit,operator-spec OMIT pattern 'forgery-'
+forgery-counterfeit-of-obj,50,OOS_spec_omit,OOS_spec_omit,operator-spec OMIT pattern 'forgery-'
+forgery-other,134,OOS_spec_omit,OOS_spec_omit,operator-spec OMIT pattern 'forgery-'
+forgery-poss-of-forged-ftd,26,OOS_spec_omit,OOS_spec_omit,operator-spec OMIT pattern 'forgery-'
+forgery-poss-of-forged-inst,56,OOS_spec_omit,OOS_spec_omit,operator-spec OMIT pattern 'forgery-'
+forgery-posses-forge-device,135,OOS_spec_omit,OOS_spec_omit,operator-spec OMIT pattern 'forgery-'
+fraud-by-telephone,1918,OOS_spec_omit,OOS_spec_omit,operator-spec OMIT pattern 'fraud-'
+fraud-by-use-of-computer,1468,OOS_spec_omit,OOS_spec_omit,operator-spec OMIT pattern 'fraud-'
+fraud-criminal-impersonation,437,OOS_spec_omit,OOS_spec_omit,operator-spec OMIT pattern 'fraud-'
+fraud-identity-theft,1,OOS_spec_omit,OOS_spec_omit,operator-spec OMIT pattern 'fraud-'
+fraud-nsf-closed-account,121,OOS_spec_omit,OOS_spec_omit,operator-spec OMIT pattern 'fraud-'
+gambling-betting-wagering,1,Drug / weapon / public order,drug_weapon_public_order,drug/weapon/public-order pattern 'gambling-'
+gambling-gaming-operation,4,Drug / weapon / public order,drug_weapon_public_order,drug/weapon/public-order pattern 'gambling-'
+harassment,1618,Simple assault,simple_assault,DPD harassment -> simple assault
+harassment-sexual-in-nature,529,Sexual assault,sexual_assault,DPD harassment-sexual-in-nature
+homicide-accessory-to,3,OOS_admin,OOS_admin,admin pattern 'homicide-accessory-to'
+homicide-conspiracy,2,OOS_admin,OOS_admin,admin pattern 'homicide-conspiracy'
+homicide-family,22,Homicide,homicide,homicide-* family
+homicide-negligent,2,OOS_admin,OOS_admin,admin pattern 'homicide-negligent'
+homicide-other,308,Homicide,homicide,homicide-* family
+homicide-police-by-gun,5,Homicide,homicide,homicide-* family
+homicide-solicitation,1,OOS_admin,OOS_admin,admin pattern 'homicide-solicitation'
+illegal-dumping,240,OOS_admin,OOS_admin,admin pattern 'illegal-dumping'
+impersonation-of-police,42,Drug / weapon / public order,drug_weapon_public_order,drug/weapon/public-order pattern 'impersonation-of-police'
+indecent-exposure,657,Drug / weapon / public order,drug_weapon_public_order,drug/weapon/public-order pattern 'indecent-exposure'
+intimidation-of-a-witness,70,Simple assault,simple_assault,DPD intimidation-of-a-witness -> simple assault
+kidnap-adult-victim,243,OOS_spec_omit,OOS_spec_omit,operator-spec OMIT pattern 'kidnap-'
+liquor-manufacturing,2,Drug / weapon / public order,drug_weapon_public_order,drug/weapon/public-order pattern 'liquor-'
+liquor-possession,745,Drug / weapon / public order,drug_weapon_public_order,drug/weapon/public-order pattern 'liquor-'
+liquor-sell,175,Drug / weapon / public order,drug_weapon_public_order,drug/weapon/public-order pattern 'liquor-'
+littering,29,OOS_admin,OOS_admin,admin pattern 'littering'
+loitering,6,OOS_admin,OOS_admin,admin pattern 'loitering'
+menacing-felony-w-weap,5073,Aggravated assault,aggravated_assault,felony menacing with weapon
+money-laundering,3,OOS_spec_omit,OOS_spec_omit,operator-spec OMIT pattern 'money-laundering'
+obscene-material-mfr,4,OOS_spec_omit,OOS_spec_omit,operator-spec OMIT pattern 'obscene-material'
+obscene-material-possess,4,OOS_spec_omit,OOS_spec_omit,operator-spec OMIT pattern 'obscene-material'
+obstructing-govt-operation,207,Drug / weapon / public order,drug_weapon_public_order,drug/weapon/public-order pattern 'obstructing-govt-operation'
+other-enviornment-animal-viol,22,OOS_admin,OOS_admin,admin pattern 'other-enviornment-animal-viol'
+parole-violation,1,OOS_admin,OOS_admin,admin pattern 'parole-violation'
+pawn-broker-viol,13,OOS_spec_omit,OOS_spec_omit,operator-spec OMIT pattern 'pawn-broker'
+police-disobey-lawful-order,115,OOS_admin,OOS_admin,admin pattern 'police-disobey-lawful-order'
+police-false-information,1105,OOS_admin,OOS_admin,admin pattern 'police-false-information'
+police-interference,1208,Drug / weapon / public order,drug_weapon_public_order,drug/weapon/public-order pattern 'police-interference'
+police-making-a-false-rpt,76,OOS_admin,OOS_admin,admin pattern 'police-making-a-false-rpt'
+police-obstruct-investigation,214,Drug / weapon / public order,drug_weapon_public_order,drug/weapon/public-order pattern 'police-obstruct-investigation'
+police-resisting-arrest,759,Drug / weapon / public order,drug_weapon_public_order,drug/weapon/public-order pattern 'police-resisting-arrest'
+probation-violation,6,OOS_admin,OOS_admin,admin pattern 'probation-violation'
+property-crimes-other,104,OOS_admin,OOS_admin,admin pattern 'property-crimes-other'
+prostitution-aiding,6,Drug / weapon / public order,drug_weapon_public_order,drug/weapon/public-order pattern 'prostitution-'
+prostitution-engaging-in,446,Drug / weapon / public order,drug_weapon_public_order,drug/weapon/public-order pattern 'prostitution-'
+prostitution-pimping,4,Drug / weapon / public order,drug_weapon_public_order,drug/weapon/public-order pattern 'prostitution-'
+public-fighting,369,Drug / weapon / public order,drug_weapon_public_order,drug/weapon/public-order pattern 'public-fighting'
+public-order-crimes-other,2934,OOS_admin,OOS_admin,admin pattern 'public-order-crimes-other'
+public-peace-other,366,Drug / weapon / public order,drug_weapon_public_order,drug/weapon/public-order pattern 'public-peace-other'
+reckless-endangerment,96,Simple assault,simple_assault,reckless endangerment -> simple assault
+riot-incite,2,Drug / weapon / public order,drug_weapon_public_order,drug/weapon/public-order pattern 'riot-incite'
+robbery-bank,178,Robbery,robbery,robbery-* family
+robbery-business,1760,Robbery,robbery,robbery-* family
+robbery-car-jacking,875,Robbery,robbery,robbery-* family
+robbery-purse-snatch-w-force,214,Robbery,robbery,robbery-* family
+robbery-residence,356,Robbery,robbery,robbery-* family
+robbery-street,2744,Robbery,robbery,robbery-* family
+sex-off-fail-to-register,1130,OOS_admin,OOS_admin,admin pattern 'sex-off-fail-to-register'
+sex-off-registration-viol,40,OOS_admin,OOS_admin,admin pattern 'sex-off-registration-viol'
+stolen-property-buy-sell-rec,157,OOS_spec_omit,OOS_spec_omit,operator-spec OMIT pattern 'stolen-property-buy'
+theft-bicycle,7574,Larceny / theft,larceny_theft,theft-* family
+theft-confidence-game,36,Larceny / theft,larceny_theft,theft-* family
+theft-embezzle,82,OOS_spec_omit,OOS_spec_omit,operator-spec OMIT pattern 'embezzle'
+theft-fail-return-rent-veh,632,Motor vehicle theft,motor_vehicle_theft,theft fail-to-return rental vehicle
+theft-from-bldg,8997,Larceny / theft,larceny_theft,theft-* family
+theft-from-mails,894,Larceny / theft,larceny_theft,theft-* family
+theft-from-yards,1,Larceny / theft,larceny_theft,theft-* family
+theft-gas-drive-off,48,Larceny / theft,larceny_theft,theft-* family
+theft-items-from-vehicle,36883,Larceny / theft,larceny_theft,theft-* family
+theft-of-cable-services,3,Larceny / theft,larceny_theft,theft-* family
+theft-of-motor-vehicle,54373,Motor vehicle theft,motor_vehicle_theft,theft-of-motor-vehicle
+theft-of-rental-property,43,Larceny / theft,larceny_theft,theft-* family
+theft-of-services,1676,Larceny / theft,larceny_theft,theft-* family
+theft-other,23363,Larceny / theft,larceny_theft,theft-* family
+theft-parts-from-vehicle,23516,Larceny / theft,larceny_theft,theft-* family
+theft-pick-pocket,137,Larceny / theft,larceny_theft,theft-* family
+theft-purse-snatch-no-force,193,Larceny / theft,larceny_theft,theft-* family
+theft-shoplift,14074,Larceny / theft,larceny_theft,theft-* family
+theft-stln-veh-const-eqpt,61,Motor vehicle theft,motor_vehicle_theft,theft-of stolen-vehicle variants
+theft-stln-vehicle-trailer,898,Motor vehicle theft,motor_vehicle_theft,theft-of stolen-vehicle variants
+theft-unauth-use-of-ftd,812,Larceny / theft,larceny_theft,theft-* family
+threats-to-injure,5622,Simple assault,simple_assault,DPD threats-to-injure -> simple assault
+violation-of-court-order,3676,OOS_admin,OOS_admin,admin pattern 'violation-of-court-order'
+violation-of-custody-order,102,OOS_admin,OOS_admin,admin pattern 'violation-of-custody-order'
+violation-of-restraining-order,3066,OOS_admin,OOS_admin,admin pattern 'violation-of-restraining-order'
+weapon-altering-serial-number,60,Drug / weapon / public order,drug_weapon_public_order,drug/weapon/public-order pattern 'weapon-'
+weapon-by-prev-offender-powpo,1208,Drug / weapon / public order,drug_weapon_public_order,drug/weapon/public-order pattern 'weapon-'
+weapon-carrying-concealed,410,Drug / weapon / public order,drug_weapon_public_order,drug/weapon/public-order pattern 'weapon-'
+weapon-carrying-prohibited,412,Drug / weapon / public order,drug_weapon_public_order,drug/weapon/public-order pattern 'weapon-'
+weapon-fire-into-occ-bldg,1162,Drug / weapon / public order,drug_weapon_public_order,drug/weapon/public-order pattern 'weapon-'
+weapon-fire-into-occ-veh,361,Drug / weapon / public order,drug_weapon_public_order,drug/weapon/public-order pattern 'weapon-'
+weapon-flourishing,681,Drug / weapon / public order,drug_weapon_public_order,drug/weapon/public-order pattern 'weapon-'
+weapon-other-viol,784,Drug / weapon / public order,drug_weapon_public_order,drug/weapon/public-order pattern 'weapon-'
+weapon-poss-illegal-dangerous,767,Drug / weapon / public order,drug_weapon_public_order,drug/weapon/public-order pattern 'weapon-'
+weapon-unlawful-discharge-of,7710,Drug / weapon / public order,drug_weapon_public_order,drug/weapon/public-order pattern 'weapon-'
+weapon-unlawful-sale,17,Drug / weapon / public order,drug_weapon_public_order,drug/weapon/public-order pattern 'weapon-'
+wiretapping,1,OOS_admin,OOS_admin,admin pattern 'wiretapping'

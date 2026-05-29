@@ -1,0 +1,19 @@
+{
+  "wall_clock_sec": 4.2,
+  "trained_bands": [
+    "drug_weapon_public_order",
+    "larceny_theft",
+    "motor_vehicle_theft",
+    "property_destruction_vandalism",
+    "simple_assault"
+  ],
+  "n_trained_bands": 5,
+  "n_seeds": 5,
+  "n_bootstrap": 1000,
+  "min_events_threshold": 10000,
+  "window_start": "2025-01-01",
+  "window_end": "2026-05-01",
+  "split_train_bins": "0..11 (2025-01..2025-12)",
+  "split_val_bins": "12..13 (2026-01..2026-02)",
+  "split_test_bins": "14..15 (2026-03..2026-04)"
+}

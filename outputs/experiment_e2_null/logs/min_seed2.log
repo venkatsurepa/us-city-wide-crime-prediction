@@ -1,0 +1,47 @@
+19:39:53 | INFO    | 
+======================================================================
+CITY: MIN
+======================================================================
+19:39:53 | INFO    |   v15d feature drops for min: none (baseline_14f for all types)
+19:39:53 | INFO    |   loaded 72,418 events from ./data/us/min/events_v15f.parquet
+19:39:53 | INFO    |   H3 resolution verified: res-9
+19:39:53 | INFO    | 
+  applying taxonomy for min (source: us_native_type)
+19:39:53 | INFO    | 
+  filtering types at >= 10,000 events
+19:39:53 | INFO    |   kept 2 types: ['larceny_theft', 'motor_vehicle_theft']
+19:39:53 | INFO    |   skipped 6 types: ['burglary', 'aggravated_assault', 'robbery', 'sexual_assault', 'arson', 'homicide']
+19:39:53 | INFO    | 
+  checking for partial bins
+19:39:53 | INFO    |   no partial bins detected
+19:39:53 | INFO    |   time window (monthly): 36 bins
+19:39:53 | INFO    |   split strategy: e3b_interleaved
+19:39:53 | INFO    |     e3b_interleaved: train=18 bins (yrs 1+2 ex-Q4), val=6 bins (Q4 yrs 1+2), test=12 bins (yr 3, partial OK)
+19:39:53 | INFO    |     n_train=18, n_val=6, n_test=12
+19:39:53 | INFO    | 
+  aggregating to monthly (cell, time_bin, type) counts
+19:39:53 | INFO    |   building full grid: 1,246 cells x 36 time bins x 2 types = 89,712 rows
+19:39:53 | INFO    |   grid: 89,712 rows
+19:39:53 | INFO    |   computing features
+19:40:06 | INFO    |     computing k-ring=1 neighbor sums
+19:40:06 | INFO    |     6,698 k-ring-1 edges, 12,738 k-ring-2 edges
+19:40:08 | INFO    |   saved features_long.parquet (89,712 rows)
+19:40:08 | INFO    | 
+  training 2 LGBs sequentially
+19:40:08 | INFO    | 
+  -> larceny_theft
+19:40:22 | INFO    |     saved outputs/experiment_e2_null/v15f_runs/seed_2/min/lgb_models/larceny_theft.txt
+19:40:22 | INFO    |     test_pll = -0.8110, best_iter = 459
+19:40:22 | INFO    | 
+  -> motor_vehicle_theft
+19:40:31 | INFO    |     saved outputs/experiment_e2_null/v15f_runs/seed_2/min/lgb_models/motor_vehicle_theft.txt
+19:40:31 | INFO    |     test_pll = -0.6791, best_iter = 484
+19:40:31 | INFO    | 
+  aggregate metrics:
+19:40:31 | INFO    |     event-weighted mean PLL: -0.7689427554791401
+19:40:31 | INFO    |   wrote outputs/experiment_e2_null/v15f_runs/seed_2/min/summary.md
+[E2 NULL] excluding from training: ['pct_nh_black', 'pct_hispanic', 'pct_nh_asian', 'adi_natrank', 'median_hh_income', 'adi_suppressed_int']
+[E2 NULL] BASELINE_FEATURE_COLS now 14 cols: ['log_pop_kontur', 'lag_1', 'lag_3', 'lag_6', 'rm_2', 'rm_4', 'rm_6', 'rm_12', 'quarter', 'trend_slope_6', 'nb_sum_1t', 'other_types_sum_1t', 'other_types_sum_rm_4', 'type_rank_in_cell']
+
+DONE: min seed=2 elapsed 38.8s
+output: outputs/experiment_e2_null/v15f_runs/seed_2/min/

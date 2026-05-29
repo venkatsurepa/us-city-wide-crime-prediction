@@ -1,0 +1,79 @@
+20:29:05 | INFO    | Wave 5 ensemble: seed=5, out_dir -> ./outputs/phase1_boston_reference/v15f_runs/seed_5
+20:29:05 | INFO    | RESOLVED OUTPUT PATH: ./outputs/phase1_boston_reference/v15f_runs/seed_5
+20:29:05 | INFO    |   permission check PASSED for ./outputs/phase1_boston_reference/v15f_runs/seed_5
+20:29:05 | INFO    | ======================================================================
+20:29:05 | INFO    | PHASE 2.1 v15f_ensemble seed=5 -- PER-CITY-PER-TYPE LGB (granularity=monthly)
+20:29:05 | INFO    | ======================================================================
+20:29:05 | INFO    | data_dir:       ../data
+20:29:05 | INFO    | out_dir:        ./outputs/phase1_boston_reference/v15f_runs/seed_5
+20:29:05 | INFO    | cities:         ['boston']
+20:29:05 | INFO    | Kontur table:   rhyo.kontur_r8 (r8 parent lookup)
+20:29:05 | INFO    | min events/type: 10,000
+20:29:05 | INFO    | decay_lambda:    0.0 (uniform)
+20:29:05 | INFO    | partial-bin exc: ON
+20:29:05 | INFO    | split strategy:  paired_season
+20:29:05 | INFO    | loss objective:  poisson
+20:29:05 | INFO    | winsorize:       disabled
+20:29:05 | INFO    | lr overrides:    none
+20:29:05 | INFO    | 
+======================================================================
+CITY: BOSTON
+======================================================================
+20:29:05 | INFO    |   v15d feature drops for boston: none (baseline_14f for all types)
+20:29:05 | INFO    |   loaded 115,532 events from ../data/boston/events.parquet
+20:29:05 | INFO    |   H3 resolution verified: res-9
+20:29:05 | INFO    | 
+  applying taxonomy for boston (source: bpd_k5)
+20:29:05 | INFO    |   BPD K5 mapping: 56 raw categories -> 5 bands
+20:29:05 | INFO    |   2 events in unmapped categories (excluded):
+20:29:05 | INFO    |     MURDER, NON-NEGLIGIENT MANSLAUGHTER: 1
+20:29:05 | INFO    |     Justifiable Homicide: 1
+20:29:05 | INFO    |   after BPD K5 mapping: 115,530 events in 5 bands
+20:29:05 | INFO    | 
+  filtering types at >= 10,000 events
+20:29:06 | INFO    |   kept 4 types: ['band_1', 'band_4', 'band_2', 'band_0']
+20:29:06 | INFO    |   skipped 1 types: ['band_3']
+20:29:06 | INFO    | 
+  checking for partial bins
+20:29:06 | WARNING |   DROPPED partial bins: {39: 10}
+20:29:06 | INFO    |   rows: 115,530 -> 114,755
+20:29:06 | INFO    |   re-indexed time_bin: 39 bins now [0, 38]
+20:29:06 | INFO    |   time window (monthly): 39 bins
+20:29:06 | INFO    |   split strategy: paired_season
+20:29:06 | INFO    |     paired_season: train [0,23], val [[24, 26, 28, 30, 32, 34, 36, 38]], test [[25, 27, 29, 31, 33, 35, 37]]
+20:29:06 | INFO    |     n_train=24, n_val=8, n_test=7
+20:29:06 | INFO    | 
+  aggregating to monthly (cell, time_bin, type) counts
+20:29:06 | INFO    |   building full grid: 1,031 cells x 39 time bins x 4 types = 160,836 rows
+20:29:06 | INFO    |   grid: 160,836 rows
+20:29:06 | INFO    |   computing features
+20:29:06 | INFO    |   Kontur: 1,031 r9 cells -> 203 unique r8 parents
+20:29:06 | INFO    |   Kontur: fetched 202 r8 cells with population data
+20:29:06 | INFO    |   Kontur coverage: 1,030/1,031 cells (99.9%) have population > 0
+20:29:18 | INFO    |     computing k-ring=1 neighbor sums
+20:29:18 | INFO    |     5,326 k-ring-1 edges, 9,848 k-ring-2 edges
+20:29:19 | INFO    |   saved features_long.parquet (160,836 rows)
+20:29:19 | INFO    | 
+  training 4 LGBs sequentially
+20:29:19 | INFO    | 
+  -> band_1
+20:29:25 | INFO    |     saved ./outputs/phase1_boston_reference/v15f_runs/seed_5/boston/lgb_models/band_1.txt
+20:29:25 | INFO    |     test_pll = -0.7287, best_iter = 500
+20:29:25 | INFO    | 
+  -> band_4
+20:29:32 | INFO    |     saved ./outputs/phase1_boston_reference/v15f_runs/seed_5/boston/lgb_models/band_4.txt
+20:29:32 | INFO    |     test_pll = -0.6893, best_iter = 497
+20:29:32 | INFO    | 
+  -> band_2
+20:29:38 | INFO    |     saved ./outputs/phase1_boston_reference/v15f_runs/seed_5/boston/lgb_models/band_2.txt
+20:29:38 | INFO    |     test_pll = -0.6711, best_iter = 499
+20:29:38 | INFO    | 
+  -> band_0
+20:29:45 | INFO    |     saved ./outputs/phase1_boston_reference/v15f_runs/seed_5/boston/lgb_models/band_0.txt
+20:29:45 | INFO    |     test_pll = -0.6906, best_iter = 489
+20:29:45 | INFO    | 
+  aggregate metrics:
+20:29:45 | INFO    |     event-weighted mean PLL: -0.699580790194187
+20:29:45 | INFO    |   wrote ./outputs/phase1_boston_reference/v15f_runs/seed_5/boston/summary.md
+20:29:45 | INFO    | 
+DONE in 39.6s

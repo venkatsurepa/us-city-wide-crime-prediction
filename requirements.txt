@@ -1,0 +1,32 @@
+# Python dependencies for the Rhyo US 12-city spatial crime prediction
+# fairness audit pipeline. Frozen at the versions used to produce the
+# analytical outputs in outputs/.
+#
+# Python: 3.12 (tested on 3.11 + 3.12)
+#
+# Core data + numerics
+numpy>=1.26,<3
+pandas>=2.1
+pyarrow>=15.0
+scipy>=1.11
+scikit-learn>=1.4
+
+# Modeling
+lightgbm==4.6.0
+statsmodels>=0.14.6
+numpyro>=0.21
+jax>=0.10
+
+# Spatial
+h3>=4.4
+shapely>=2.1
+geopandas>=1.0
+pyogrio>=0.10
+libpysal>=4.14
+esda>=2.9
+
+# I/O / web
+requests>=2.31
+
+# Stats
+arviz>=0.18  # for MCMC diagnostics (optional; R3.b SVI does not require)

@@ -1,0 +1,95 @@
+{
+  "rows": 47369,
+  "cols": 12,
+  "n_suppressed": 7224,
+  "n_suppressed_pct": 15.2505,
+  "city_medians_applied": {
+    "BOS": 14.0,
+    "CHI": 54.0,
+    "DAL": 57.0,
+    "DC": 11.0,
+    "DEN": 19.0,
+    "DET": 98.0,
+    "MIN": 38.0,
+    "NYC": 12.0,
+    "PHI": 58.0,
+    "SAN": 7.0,
+    "SEA": 7.0,
+    "SFO": 2.0
+  },
+  "per_city_summary": {
+    "BOS": {
+      "suppressed": 352,
+      "total": 1276,
+      "suppressed_pct": 27.59,
+      "sentinel_value": 14.0
+    },
+    "SEA": {
+      "suppressed": 210,
+      "total": 2920,
+      "suppressed_pct": 7.19,
+      "sentinel_value": 7.0
+    },
+    "MIN": {
+      "suppressed": 90,
+      "total": 1366,
+      "suppressed_pct": 6.59,
+      "sentinel_value": 38.0
+    },
+    "DEN": {
+      "suppressed": 605,
+      "total": 3045,
+      "suppressed_pct": 19.87,
+      "sentinel_value": 19.0
+    },
+    "CHI": {
+      "suppressed": 341,
+      "total": 5707,
+      "suppressed_pct": 5.98,
+      "sentinel_value": 54.0
+    },
+    "DC": {
+      "suppressed": 267,
+      "total": 1716,
+      "suppressed_pct": 15.56,
+      "sentinel_value": 11.0
+    },
+    "SFO": {
+      "suppressed": 240,
+      "total": 1406,
+      "suppressed_pct": 17.07,
+      "sentinel_value": 2.0
+    },
+    "PHI": {
+      "suppressed": 832,
+      "total": 3529,
+      "suppressed_pct": 23.58,
+      "sentinel_value": 58.0
+    },
+    "DET": {
+      "suppressed": 312,
+      "total": 3374,
+      "suppressed_pct": 9.25,
+      "sentinel_value": 98.0
+    },
+    "NYC": {
+      "suppressed": 2781,
+      "total": 8491,
+      "suppressed_pct": 32.75,
+      "sentinel_value": 12.0
+    },
+    "DAL": {
+      "suppressed": 374,
+      "total": 8052,
+      "suppressed_pct": 4.64,
+      "sentinel_value": 57.0
+    },
+    "SAN": {
+      "suppressed": 820,
+      "total": 6487,
+      "suppressed_pct": 12.64,
+      "sentinel_value": 7.0
+    }
+  },
+  "elapsed_s": 0.06
+}

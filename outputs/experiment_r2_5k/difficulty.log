@@ -1,0 +1,8 @@
+wrote outputs/experiment_r2_5k/transfer_difficulty.parquet (81 cells)
+difficulty distribution:
+transfer_difficulty_score
+0     2
+1    34
+2    19
+3    26
+Level 2+: 45/81 = 55.6%

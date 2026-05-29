@@ -1,0 +1,81 @@
+# Detroit PD offense_category -> unified 11-category taxonomy
+# Date: 2026-05-17
+# Phase 2.3 — built at runtime from per-year RMS_Crime_Incidents
+# FeatureServer groupBy stats.
+#
+# Source: services2.arcgis.com/qvkbeam7Wirps6zC/.../RMS_Crime_Incidents_YYYY/FeatureServer/0
+# Mapping keys on `offense_category` (DPD's RMS top-level
+# categorization, 32 distinct values). The `state_offense_code` field
+# holds 4-digit Michigan MICR codes (e.g. 1302=Aggravated Assault,
+# 2401=Motor Vehicle Theft); these are NOT NIBRS Group A codes — DPD
+# reports NIBRS via MICR-mapped state submissions but publishes MICR
+# on this feed. Per Phase 2.1 lesson, "NIBRS-aligned agency" does NOT
+# entail "publishes raw NIBRS Group A codes."
+#
+# Inventory: 32 distinct offense_category values per 2025-year layer
+# groupBy. ~292,458 total rows expected across the 36-month window.
+#
+# Mapping discipline:
+# - Bucket A (OOS_admin): police-administrative categories not tied
+#   to crime events (Obstructing the Police, Obstructing Judiciary,
+#   Runaway, Family Offense, Other, Invasion of Privacy -Other,
+#   Health and Safety, Miscellaneous).
+# - Bucket B (OOS_spec_omit): financial-fraud and out-of-scope
+#   serious offenses (Fraud, Stolen Property, Kidnapping, Forgery,
+#   Extortion) per operator brief.
+# - Mapped (in-taxonomy): 11-cat slugs.
+#
+# 'ASSAULT' (the un-prefixed category) maps to simple_assault; DPD
+# splits aggravated as a separate 'AGGRAVATED ASSAULT' category and
+# leaves 'ASSAULT' as the simple/intimidation residual. Matches NIBRS
+# 13B/13C semantics.
+#
+# 'SEX OFFENSES' is the DPD label for forcible sex offenses (NIBRS
+# 11A-D + 36A/B equivalents); maps to sexual_assault. 'SEXUAL
+# ASSAULT' is a parallel DPD label for the same scope and also maps
+# to sexual_assault.
+#
+# 'JUSTIFIABLE HOMICIDE' maps to Homicide (NIBRS 09C precedent).
+# 'GAMBLING' (1 occurrence in the 2025 sample) maps to public-order.
+#
+# §4 keyword scan applied at construction: no Bucket A or B row label
+# contains an in-taxonomy keyword (theft/weapon/drug/burglar/robbery/
+# arson/homicide/murder/assault/damage/criminal-mischief/narcotic).
+# Mapping is clean at build time.
+#
+# Spatial uncertainty: 55m (180ft systematic jitter along street
+# segment, per registry.cities DET.notes).
+
+det_offense_category,unified_category,rationale
+ASSAULT,Simple assault,DPD top-level simple assault (un-prefixed)
+LARCENY,Larceny / theft,direct
+DAMAGE TO PROPERTY,Property destruction / vandalism,direct
+AGGRAVATED ASSAULT,Aggravated assault,direct
+FRAUD,OOS_spec_omit,operator-spec OMIT (NIBRS 26A-G family)
+STOLEN VEHICLE,Motor vehicle theft,direct (DPD label = NIBRS 240)
+BURGLARY,Burglary,direct
+WEAPONS OFFENSES,Drug / weapon / public order,direct (NIBRS 520)
+STOLEN PROPERTY,OOS_spec_omit,operator-spec OMIT (NIBRS 280)
+OBSTRUCTING THE POLICE,OOS_admin,police-administrative
+ROBBERY,Robbery,direct
+RUNAWAY,OOS_admin,juvenile status / not Part-I crime
+DANGEROUS DRUGS,Drug / weapon / public order,direct (NIBRS 35A)
+OBSTRUCTING JUDICIARY,OOS_admin,court-administrative
+FAMILY OFFENSE,OOS_admin,family-court referrals
+SEX OFFENSES,Sexual assault,DPD label for forcible sex offenses (NIBRS 11A-D + 36A/B equiv)
+OUIL,Drug / weapon / public order,Michigan OUIL = OWI/DUI (public-order)
+SEXUAL ASSAULT,Sexual assault,direct
+ARSON,Arson,direct
+OTHER,OOS_admin,non-classifiable catch-all
+DISORDERLY CONDUCT,Drug / weapon / public order,public-order
+INVASION OF PRIVACY -OTHER,OOS_admin,peeping-tom / invasion-of-privacy not in 11-cat
+HOMICIDE,Homicide,direct
+KIDNAPPING,OOS_spec_omit,operator-spec OMIT (NIBRS 100)
+FORGERY,OOS_spec_omit,operator-spec OMIT (NIBRS 250)
+EXTORTION,OOS_spec_omit,operator-spec OMIT (NIBRS 210)
+HEALTH AND SAFETY,OOS_admin,health-code / not crime
+MISCELLANEOUS,OOS_admin,non-classifiable
+LIQUOR,Drug / weapon / public order,public-order
+SOLICITATION,Drug / weapon / public order,public-order (prostitution-related)
+JUSTIFIABLE HOMICIDE,Homicide,NIBRS 09C precedent
+GAMBLING,Drug / weapon / public order,public-order

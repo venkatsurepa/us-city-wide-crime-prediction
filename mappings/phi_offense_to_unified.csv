@@ -1,0 +1,70 @@
+# Philadelphia PD UCR Part I/II -> unified 11-category taxonomy
+# Date: 2026-05-17
+# Phase 2.3 — built at runtime from Carto SQL incidents_part1_part2
+# groupBy stats.
+#
+# Source: https://phl.carto.com/api/v2/sql, table incidents_part1_part2.
+# Mapping keys on `text_general_code` (the narrative offense label;
+# unique within ucr_general). ucr_general is the broader Part-I/II
+# UCR code (100-2700) and is non-unique across text_general_code
+# (e.g. ucr=300 covers both Robbery No Firearm and Robbery Firearm —
+# both map to Robbery; ucr=500 covers Burglary Residential and
+# Non-Residential — both Burglary).
+#
+# Inventory: 30 distinct text_general_code values + 1 null in the
+# 36-month window (2023-05 -> 2026-05). 481,511 rows pre-normalize.
+#
+# Mapping discipline:
+# - Bucket A (OOS_admin): "All Other Offenses" (UCR 2600 — the legacy
+#   Part-II catch-all), Offenses Against Family and Children (welfare
+#   referrals at incident level).
+# - Bucket B (OOS_spec_omit): Fraud, Receiving Stolen Property,
+#   Embezzlement, Forgery and Counterfeiting (financial-fraud family).
+# - Mapped (in-taxonomy): 11-cat slugs.
+#
+# §4 keyword scan applied at construction. No in-taxonomy keyword
+# (theft/weapon/drug/burglar/robbery/arson/homicide/murder/assault/
+# damage/criminal-mischief/narcotic) appears in any Bucket A or B row.
+#
+# "Other Sex Offenses (Not Commercialized)" maps to Sexual assault.
+# NIBRS Group A 11A-D and 36A/B cover roughly the same scope; the
+# label parens-suffix excludes commercialized sex (which lives under
+# Prostitution and Commercialized Vice → drug_weapon_public_order).
+#
+# "DRIVING UNDER THE INFLUENCE" is all-caps in the source data; the
+# mapping key preserves the source casing.
+#
+# Spatial uncertainty: 100m (hundred-block).
+
+phi_text_general_code,unified_category,rationale
+Thefts,Larceny / theft,direct (UCR 600 family)
+Other Assaults,Simple assault,UCR Part-II simple assault (UCR 800)
+Motor Vehicle Theft,Motor vehicle theft,direct (UCR 700)
+All Other Offenses,OOS_admin,UCR 2600 Part-II catch-all / non-specific
+Vandalism/Criminal Mischief,Property destruction / vandalism,direct (UCR 1400)
+Theft from Vehicle,Larceny / theft,UCR 600 family
+Fraud,OOS_spec_omit,operator-spec OMIT (UCR 1100)
+Aggravated Assault No Firearm,Aggravated assault,direct (UCR 400 family)
+Burglary Residential,Burglary,direct (UCR 500 family)
+Weapon Violations,Drug / weapon / public order,direct (UCR 1500)
+Aggravated Assault Firearm,Aggravated assault,direct (UCR 400 family)
+Narcotic / Drug Law Violations,Drug / weapon / public order,direct (UCR 1800)
+Robbery No Firearm,Robbery,direct (UCR 300 family)
+Robbery Firearm,Robbery,direct (UCR 300 family)
+Burglary Non-Residential,Burglary,direct (UCR 500 family)
+Receiving Stolen Property,OOS_spec_omit,operator-spec OMIT (UCR 1300)
+Other Sex Offenses (Not Commercialized),Sexual assault,NIBRS-equivalent forcible sex offenses (UCR 1700; non-commercialized)
+DRIVING UNDER THE INFLUENCE,Drug / weapon / public order,public-order (UCR 2100)
+Disorderly Conduct,Drug / weapon / public order,public-order (UCR 2400)
+Arson,Arson,direct (UCR 900)
+Rape,Sexual assault,direct (UCR 200)
+Offenses Against Family and Children,OOS_admin,family-court referrals (UCR 2000)
+Homicide - Criminal,Homicide,direct (UCR 100)
+Prostitution and Commercialized Vice,Drug / weapon / public order,public-order (UCR 1600)
+Embezzlement,OOS_spec_omit,operator-spec OMIT (UCR 1200)
+Forgery and Counterfeiting,OOS_spec_omit,operator-spec OMIT (UCR 1000)
+Vagrancy/Loitering,Drug / weapon / public order,public-order (UCR 2500)
+Public Drunkenness,Drug / weapon / public order,public-order (UCR 2300)
+Liquor Law Violations,Drug / weapon / public order,public-order (UCR 2200)
+Gambling Violations,Drug / weapon / public order,public-order (UCR 1900)
+Homicide - Justifiable,Homicide,direct (UCR 100)

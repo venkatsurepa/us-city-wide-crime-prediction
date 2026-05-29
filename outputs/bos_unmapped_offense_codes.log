@@ -1,0 +1,44 @@
+2026-05-15 21:52:17,587 INFO CKANAdapter.BOS normalize: dropping 140653 / 237827 (59.14%) rows with unmapped OFFENSE_CODE; top-20 codes: {3115: 24110, 1831: 21850, 3410: 10849, 3114: 10290, 3201: 8317, 3301: 5763, 3802: 5437, 3801: 5011, 2905: 3638, 3502: 3587, 3207: 2973, 3006: 2958, 1102: 2814, 3803: 2782, 1832: 2281, 3820: 1716, 3126: 1556, 3007: 1536, 1106: 1408, 3110: 1391}
+2026-05-15 21:52:18,381 INFO CKANAdapter.BOS Wrote 90492 rows to C:\Users\Varun\safepath\data\us\bos\events.parquet
+summary
+  Run timestamp:           2026-05-16T02:52:18.265572+00:00
+  Window:                  [2023-05-01, 2026-05-15)
+  Raw rows fetched:        262,213
+  Window-filtered rows:    237,827
+  Unmapped (pre-norm):     140,653 (59.14%)
+  Normalized rows out:     90,492
+  Mapping CSV rows used:   253 unique codes
+
+Top-30 unmapped OFFENSE_CODEs:
+      count                                   description
+__oc                                                     
+3115  24110                            INVESTIGATE PERSON
+1831  21850                                   SICK ASSIST
+3410  10849                           TOWED MOTOR VEHICLE
+3114  10290                          INVESTIGATE PROPERTY
+3201   8317                      PROPERTY - LOST/ MISSING
+3301   5763                                VERBAL DISPUTE
+3802   5437                M/V ACCIDENT - PROPERTY DAMAGE
+3801   5011                          M/V ACCIDENT - OTHER
+2905   3638                   VAL - VIOLATION OF AUTO LAW
+3502   3587                      MISSING PERSON - LOCATED
+3207   2973                              PROPERTY - FOUND
+3006   2958                 SICK/INJURED/MEDICAL - PERSON
+1102   2814               FRAUD - FALSE PRETENSE / SCHEME
+3803   2782                M/V ACCIDENT - PERSONAL INJURY
+1832   2281            SICK ASSIST - DRUG RELATED ILLNESS
+3820   1716  M/V ACCIDENT - INVOLVING PEDESTRIAN - INJURY
+3126   1556    WARRANT ARREST - OUTSIDE OF BOSTON WARRANT
+3007   1536                                  SUDDEN DEATH
+1106   1408               FRAUD - CREDIT CARD / ATM FRAUD
+3110   1391                       SERVICE TO OTHER AGENCY
+3108   1209                                   FIRE REPORT
+3503   1180       MISSING PERSON - NOT REPORTED - LOCATED
+3112   1066                             LANDLORD - TENANT
+3018   1058                 SICK/INJURED/MEDICAL - POLICE
+3830    996         M/V - LEAVING SCENE - PERSONAL INJURY
+1001    978                      FORGERY / COUNTERFEITING
+3111    895                     LICENSE PREMISE VIOLATION
+3807    844             M/V ACCIDENT - OTHER CITY VEHICLE
+3805    831                 M/V ACCIDENT - POLICE VEHICLE
+3402    773   ANIMAL INCIDENTS (DOG BITES, LOST DOG, ETC)

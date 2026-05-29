@@ -1,0 +1,60 @@
+{
+  "n_entries": 6,
+  "n_passed": 6,
+  "entries": [
+    {
+      "name": "per_cell:n_tests",
+      "paper_value": 340,
+      "rederived_value": 340,
+      "abs_delta_pct": 0.0,
+      "source_artifact": "outputs/experiment_mc/per_cell_fdr.parquet",
+      "rederive_expression": "len(df)",
+      "passed": true
+    },
+    {
+      "name": "cohort_band:n_tests",
+      "paper_value": 40,
+      "rederived_value": 40,
+      "abs_delta_pct": 0.0,
+      "source_artifact": "outputs/experiment_mc/cohort_band_fdr.parquet",
+      "rederive_expression": "len(df)",
+      "passed": true
+    },
+    {
+      "name": "per_axis_overall:n_tests",
+      "paper_value": 5,
+      "rederived_value": 5,
+      "abs_delta_pct": 0.0,
+      "source_artifact": "outputs/experiment_mc/per_axis_overall_fdr.parquet",
+      "rederive_expression": "len(df)",
+      "passed": true
+    },
+    {
+      "name": "per_axis_overall:n_uncorrected_lt_05",
+      "paper_value": 2,
+      "rederived_value": 2,
+      "abs_delta_pct": 0.0,
+      "source_artifact": "outputs/experiment_mc/per_axis_overall_fdr.parquet",
+      "rederive_expression": "(uncorrected_p < 0.05).sum()",
+      "passed": true
+    },
+    {
+      "name": "per_axis_overall:n_bh_q_005_reject",
+      "paper_value": 2,
+      "rederived_value": 2,
+      "abs_delta_pct": 0.0,
+      "source_artifact": "outputs/experiment_mc/per_axis_overall_fdr.parquet",
+      "rederive_expression": "fdr_q_050_reject.sum()",
+      "passed": true
+    },
+    {
+      "name": "mv_theft:n_sig_dc_den_sfo:uncorrected",
+      "paper_value": 9,
+      "rederived_value": 9,
+      "abs_delta_pct": 0.0,
+      "source_artifact": "outputs/experiment_mc/per_cell_fdr.parquet",
+      "rederive_expression": "per-cell MV theft DC/DEN/SFO uncorrected p<0.05",
+      "passed": true
+    }
+  ]
+}

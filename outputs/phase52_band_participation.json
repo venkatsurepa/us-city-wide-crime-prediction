@@ -1,0 +1,689 @@
+{
+  "threshold": 10000,
+  "pivot": {
+    "BOS": {
+      "larceny_theft": 28432,
+      "simple_assault": 17127,
+      "property_destruction_vandalism": 21924,
+      "drug_weapon_public_order": 9671,
+      "motor_vehicle_theft": 3987,
+      "aggravated_assault": 4447,
+      "burglary": 2805,
+      "robbery": 1968,
+      "sexual_assault": 0,
+      "arson": 56,
+      "homicide": 75
+    },
+    "SEA": {
+      "larceny_theft": 69131,
+      "simple_assault": 12221,
+      "property_destruction_vandalism": 19475,
+      "drug_weapon_public_order": 6154,
+      "motor_vehicle_theft": 21581,
+      "aggravated_assault": 7008,
+      "burglary": 24556,
+      "robbery": 4427,
+      "sexual_assault": 209,
+      "arson": 474,
+      "homicide": 6
+    },
+    "MIN": {
+      "larceny_theft": 34416,
+      "simple_assault": 0,
+      "property_destruction_vandalism": 0,
+      "drug_weapon_public_order": 0,
+      "motor_vehicle_theft": 17857,
+      "aggravated_assault": 7161,
+      "burglary": 7524,
+      "robbery": 3937,
+      "sexual_assault": 1029,
+      "arson": 295,
+      "homicide": 199
+    },
+    "DEN": {
+      "larceny_theft": 62187,
+      "simple_assault": 13877,
+      "property_destruction_vandalism": 23506,
+      "drug_weapon_public_order": 32118,
+      "motor_vehicle_theft": 24231,
+      "aggravated_assault": 7446,
+      "burglary": 13603,
+      "robbery": 3257,
+      "sexual_assault": 349,
+      "arson": 426,
+      "homicide": 158
+    },
+    "CHI": {
+      "larceny_theft": 170781,
+      "simple_assault": 187603,
+      "property_destruction_vandalism": 83109,
+      "drug_weapon_public_order": 61917,
+      "motor_vehicle_theft": 63951,
+      "aggravated_assault": 48097,
+      "burglary": 27093,
+      "robbery": 24334,
+      "sexual_assault": 8205,
+      "arson": 1319,
+      "homicide": 1615
+    },
+    "DC": {
+      "larceny_theft": 55575,
+      "simple_assault": 0,
+      "property_destruction_vandalism": 0,
+      "drug_weapon_public_order": 0,
+      "motor_vehicle_theft": 14317,
+      "aggravated_assault": 3284,
+      "burglary": 2711,
+      "robbery": 6386,
+      "sexual_assault": 391,
+      "arson": 11,
+      "homicide": 523
+    },
+    "SFO": {
+      "larceny_theft": 69979,
+      "simple_assault": 15147,
+      "property_destruction_vandalism": 21350,
+      "drug_weapon_public_order": 29169,
+      "motor_vehicle_theft": 18397,
+      "aggravated_assault": 8292,
+      "burglary": 16337,
+      "robbery": 6872,
+      "sexual_assault": 433,
+      "arson": 974,
+      "homicide": 143
+    },
+    "PHI": {
+      "larceny_theft": 140556,
+      "simple_assault": 77866,
+      "property_destruction_vandalism": 40919,
+      "drug_weapon_public_order": 21567,
+      "motor_vehicle_theft": 46966,
+      "aggravated_assault": 23447,
+      "burglary": 14262,
+      "robbery": 12025,
+      "sexual_assault": 4563,
+      "arson": 1905,
+      "homicide": 769
+    },
+    "DET": {
+      "larceny_theft": 37727,
+      "simple_assault": 51077,
+      "property_destruction_vandalism": 34873,
+      "drug_weapon_public_order": 15307,
+      "motor_vehicle_theft": 23330,
+      "aggravated_assault": 23779,
+      "burglary": 16415,
+      "robbery": 3736,
+      "sexual_assault": 4450,
+      "arson": 1421,
+      "homicide": 725
+    },
+    "NYC": {
+      "larceny_theft": 485207,
+      "simple_assault": 430326,
+      "property_destruction_vandalism": 111141,
+      "drug_weapon_public_order": 150621,
+      "motor_vehicle_theft": 47487,
+      "aggravated_assault": 84999,
+      "burglary": 37356,
+      "robbery": 46415,
+      "sexual_assault": 30430,
+      "arson": 1537,
+      "homicide": 1006
+    },
+    "DAL": {
+      "larceny_theft": 77654,
+      "simple_assault": 14287,
+      "property_destruction_vandalism": 24283,
+      "drug_weapon_public_order": 29244,
+      "motor_vehicle_theft": 81779,
+      "aggravated_assault": 7251,
+      "burglary": 17289,
+      "robbery": 6487,
+      "sexual_assault": 0,
+      "arson": 422,
+      "homicide": 334
+    },
+    "SAN": {
+      "larceny_theft": 47133,
+      "simple_assault": 23563,
+      "property_destruction_vandalism": 18526,
+      "drug_weapon_public_order": 23908,
+      "motor_vehicle_theft": 15178,
+      "aggravated_assault": 13109,
+      "burglary": 7105,
+      "robbery": 3091,
+      "sexual_assault": 2256,
+      "arson": 415,
+      "homicide": 135
+    }
+  },
+  "per_band": [
+    {
+      "band": "larceny_theft",
+      "total_events": 1278778,
+      "n_trained_cities": 12,
+      "trained_cities": [
+        "BOS",
+        "SEA",
+        "MIN",
+        "DEN",
+        "CHI",
+        "DC",
+        "SFO",
+        "PHI",
+        "DET",
+        "NYC",
+        "DAL",
+        "SAN"
+      ],
+      "n_skipped_cities": 0,
+      "skipped_cities": [],
+      "n_zero_cities": 0,
+      "zero_cities": []
+    },
+    {
+      "band": "simple_assault",
+      "total_events": 843094,
+      "n_trained_cities": 10,
+      "trained_cities": [
+        "BOS",
+        "SEA",
+        "DEN",
+        "CHI",
+        "SFO",
+        "PHI",
+        "DET",
+        "NYC",
+        "DAL",
+        "SAN"
+      ],
+      "n_skipped_cities": 0,
+      "skipped_cities": [],
+      "n_zero_cities": 2,
+      "zero_cities": [
+        "MIN",
+        "DC"
+      ]
+    },
+    {
+      "band": "property_destruction_vandalism",
+      "total_events": 399106,
+      "n_trained_cities": 10,
+      "trained_cities": [
+        "BOS",
+        "SEA",
+        "DEN",
+        "CHI",
+        "SFO",
+        "PHI",
+        "DET",
+        "NYC",
+        "DAL",
+        "SAN"
+      ],
+      "n_skipped_cities": 0,
+      "skipped_cities": [],
+      "n_zero_cities": 2,
+      "zero_cities": [
+        "MIN",
+        "DC"
+      ]
+    },
+    {
+      "band": "drug_weapon_public_order",
+      "total_events": 379676,
+      "n_trained_cities": 8,
+      "trained_cities": [
+        "DEN",
+        "CHI",
+        "SFO",
+        "PHI",
+        "DET",
+        "NYC",
+        "DAL",
+        "SAN"
+      ],
+      "n_skipped_cities": 2,
+      "skipped_cities": [
+        "BOS",
+        "SEA"
+      ],
+      "n_zero_cities": 2,
+      "zero_cities": [
+        "MIN",
+        "DC"
+      ]
+    },
+    {
+      "band": "motor_vehicle_theft",
+      "total_events": 379061,
+      "n_trained_cities": 11,
+      "trained_cities": [
+        "SEA",
+        "MIN",
+        "DEN",
+        "CHI",
+        "DC",
+        "SFO",
+        "PHI",
+        "DET",
+        "NYC",
+        "DAL",
+        "SAN"
+      ],
+      "n_skipped_cities": 1,
+      "skipped_cities": [
+        "BOS"
+      ],
+      "n_zero_cities": 0,
+      "zero_cities": []
+    },
+    {
+      "band": "aggravated_assault",
+      "total_events": 238320,
+      "n_trained_cities": 5,
+      "trained_cities": [
+        "CHI",
+        "PHI",
+        "DET",
+        "NYC",
+        "SAN"
+      ],
+      "n_skipped_cities": 7,
+      "skipped_cities": [
+        "BOS",
+        "SEA",
+        "MIN",
+        "DEN",
+        "DC",
+        "SFO",
+        "DAL"
+      ],
+      "n_zero_cities": 0,
+      "zero_cities": []
+    },
+    {
+      "band": "burglary",
+      "total_events": 187056,
+      "n_trained_cities": 8,
+      "trained_cities": [
+        "SEA",
+        "DEN",
+        "CHI",
+        "SFO",
+        "PHI",
+        "DET",
+        "NYC",
+        "DAL"
+      ],
+      "n_skipped_cities": 4,
+      "skipped_cities": [
+        "BOS",
+        "MIN",
+        "DC",
+        "SAN"
+      ],
+      "n_zero_cities": 0,
+      "zero_cities": []
+    },
+    {
+      "band": "robbery",
+      "total_events": 122935,
+      "n_trained_cities": 3,
+      "trained_cities": [
+        "CHI",
+        "PHI",
+        "NYC"
+      ],
+      "n_skipped_cities": 9,
+      "skipped_cities": [
+        "BOS",
+        "SEA",
+        "MIN",
+        "DEN",
+        "DC",
+        "SFO",
+        "DET",
+        "DAL",
+        "SAN"
+      ],
+      "n_zero_cities": 0,
+      "zero_cities": []
+    },
+    {
+      "band": "sexual_assault",
+      "total_events": 52315,
+      "n_trained_cities": 1,
+      "trained_cities": [
+        "NYC"
+      ],
+      "n_skipped_cities": 9,
+      "skipped_cities": [
+        "SEA",
+        "MIN",
+        "DEN",
+        "CHI",
+        "DC",
+        "SFO",
+        "PHI",
+        "DET",
+        "SAN"
+      ],
+      "n_zero_cities": 2,
+      "zero_cities": [
+        "BOS",
+        "DAL"
+      ]
+    },
+    {
+      "band": "arson",
+      "total_events": 9255,
+      "n_trained_cities": 0,
+      "trained_cities": [],
+      "n_skipped_cities": 12,
+      "skipped_cities": [
+        "BOS",
+        "SEA",
+        "MIN",
+        "DEN",
+        "CHI",
+        "DC",
+        "SFO",
+        "PHI",
+        "DET",
+        "NYC",
+        "DAL",
+        "SAN"
+      ],
+      "n_zero_cities": 0,
+      "zero_cities": []
+    },
+    {
+      "band": "homicide",
+      "total_events": 5688,
+      "n_trained_cities": 0,
+      "trained_cities": [],
+      "n_skipped_cities": 12,
+      "skipped_cities": [
+        "BOS",
+        "SEA",
+        "MIN",
+        "DEN",
+        "CHI",
+        "DC",
+        "SFO",
+        "PHI",
+        "DET",
+        "NYC",
+        "DAL",
+        "SAN"
+      ],
+      "n_zero_cities": 0,
+      "zero_cities": []
+    }
+  ],
+  "per_city": [
+    {
+      "city_id": "BOS",
+      "total_events": 90492,
+      "n_trained_bands": 3,
+      "trained_bands": [
+        "larceny_theft",
+        "simple_assault",
+        "property_destruction_vandalism"
+      ],
+      "n_skipped_bands": 7,
+      "skipped_bands": [
+        "drug_weapon_public_order",
+        "motor_vehicle_theft",
+        "aggravated_assault",
+        "burglary",
+        "robbery",
+        "arson",
+        "homicide"
+      ],
+      "n_zero_bands": 1
+    },
+    {
+      "city_id": "SEA",
+      "total_events": 165242,
+      "n_trained_bands": 5,
+      "trained_bands": [
+        "larceny_theft",
+        "simple_assault",
+        "property_destruction_vandalism",
+        "motor_vehicle_theft",
+        "burglary"
+      ],
+      "n_skipped_bands": 6,
+      "skipped_bands": [
+        "drug_weapon_public_order",
+        "aggravated_assault",
+        "robbery",
+        "sexual_assault",
+        "arson",
+        "homicide"
+      ],
+      "n_zero_bands": 0
+    },
+    {
+      "city_id": "MIN",
+      "total_events": 72418,
+      "n_trained_bands": 2,
+      "trained_bands": [
+        "larceny_theft",
+        "motor_vehicle_theft"
+      ],
+      "n_skipped_bands": 6,
+      "skipped_bands": [
+        "aggravated_assault",
+        "burglary",
+        "robbery",
+        "sexual_assault",
+        "arson",
+        "homicide"
+      ],
+      "n_zero_bands": 3
+    },
+    {
+      "city_id": "DEN",
+      "total_events": 181158,
+      "n_trained_bands": 6,
+      "trained_bands": [
+        "larceny_theft",
+        "simple_assault",
+        "property_destruction_vandalism",
+        "drug_weapon_public_order",
+        "motor_vehicle_theft",
+        "burglary"
+      ],
+      "n_skipped_bands": 5,
+      "skipped_bands": [
+        "aggravated_assault",
+        "robbery",
+        "sexual_assault",
+        "arson",
+        "homicide"
+      ],
+      "n_zero_bands": 0
+    },
+    {
+      "city_id": "CHI",
+      "total_events": 678024,
+      "n_trained_bands": 8,
+      "trained_bands": [
+        "larceny_theft",
+        "simple_assault",
+        "property_destruction_vandalism",
+        "drug_weapon_public_order",
+        "motor_vehicle_theft",
+        "aggravated_assault",
+        "burglary",
+        "robbery"
+      ],
+      "n_skipped_bands": 3,
+      "skipped_bands": [
+        "sexual_assault",
+        "arson",
+        "homicide"
+      ],
+      "n_zero_bands": 0
+    },
+    {
+      "city_id": "DC",
+      "total_events": 83198,
+      "n_trained_bands": 2,
+      "trained_bands": [
+        "larceny_theft",
+        "motor_vehicle_theft"
+      ],
+      "n_skipped_bands": 6,
+      "skipped_bands": [
+        "aggravated_assault",
+        "burglary",
+        "robbery",
+        "sexual_assault",
+        "arson",
+        "homicide"
+      ],
+      "n_zero_bands": 3
+    },
+    {
+      "city_id": "SFO",
+      "total_events": 187093,
+      "n_trained_bands": 6,
+      "trained_bands": [
+        "larceny_theft",
+        "simple_assault",
+        "property_destruction_vandalism",
+        "drug_weapon_public_order",
+        "motor_vehicle_theft",
+        "burglary"
+      ],
+      "n_skipped_bands": 5,
+      "skipped_bands": [
+        "aggravated_assault",
+        "robbery",
+        "sexual_assault",
+        "arson",
+        "homicide"
+      ],
+      "n_zero_bands": 0
+    },
+    {
+      "city_id": "PHI",
+      "total_events": 384845,
+      "n_trained_bands": 8,
+      "trained_bands": [
+        "larceny_theft",
+        "simple_assault",
+        "property_destruction_vandalism",
+        "drug_weapon_public_order",
+        "motor_vehicle_theft",
+        "aggravated_assault",
+        "burglary",
+        "robbery"
+      ],
+      "n_skipped_bands": 3,
+      "skipped_bands": [
+        "sexual_assault",
+        "arson",
+        "homicide"
+      ],
+      "n_zero_bands": 0
+    },
+    {
+      "city_id": "DET",
+      "total_events": 212840,
+      "n_trained_bands": 7,
+      "trained_bands": [
+        "larceny_theft",
+        "simple_assault",
+        "property_destruction_vandalism",
+        "drug_weapon_public_order",
+        "motor_vehicle_theft",
+        "aggravated_assault",
+        "burglary"
+      ],
+      "n_skipped_bands": 4,
+      "skipped_bands": [
+        "robbery",
+        "sexual_assault",
+        "arson",
+        "homicide"
+      ],
+      "n_zero_bands": 0
+    },
+    {
+      "city_id": "NYC",
+      "total_events": 1426525,
+      "n_trained_bands": 9,
+      "trained_bands": [
+        "larceny_theft",
+        "simple_assault",
+        "property_destruction_vandalism",
+        "drug_weapon_public_order",
+        "motor_vehicle_theft",
+        "aggravated_assault",
+        "burglary",
+        "robbery",
+        "sexual_assault"
+      ],
+      "n_skipped_bands": 2,
+      "skipped_bands": [
+        "arson",
+        "homicide"
+      ],
+      "n_zero_bands": 0
+    },
+    {
+      "city_id": "DAL",
+      "total_events": 259030,
+      "n_trained_bands": 6,
+      "trained_bands": [
+        "larceny_theft",
+        "simple_assault",
+        "property_destruction_vandalism",
+        "drug_weapon_public_order",
+        "motor_vehicle_theft",
+        "burglary"
+      ],
+      "n_skipped_bands": 4,
+      "skipped_bands": [
+        "aggravated_assault",
+        "robbery",
+        "arson",
+        "homicide"
+      ],
+      "n_zero_bands": 1
+    },
+    {
+      "city_id": "SAN",
+      "total_events": 154419,
+      "n_trained_bands": 6,
+      "trained_bands": [
+        "larceny_theft",
+        "simple_assault",
+        "property_destruction_vandalism",
+        "drug_weapon_public_order",
+        "motor_vehicle_theft",
+        "aggravated_assault"
+      ],
+      "n_skipped_bands": 5,
+      "skipped_bands": [
+        "burglary",
+        "robbery",
+        "sexual_assault",
+        "arson",
+        "homicide"
+      ],
+      "n_zero_bands": 0
+    }
+  ],
+  "summary": {
+    "n_trained_cells": 68,
+    "n_skipped_cells": 56,
+    "n_zero_cells": 8
+  }
+}

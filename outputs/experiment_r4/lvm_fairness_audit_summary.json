@@ -1,0 +1,8 @@
+{
+  "n_bands": 5,
+  "n_residual_cells_total": 29535,
+  "d2_total_rows": 25,
+  "d3_total_rows": 25,
+  "d4_n_sig_axes": 0,
+  "wall_clock_sec": 1.6
+}

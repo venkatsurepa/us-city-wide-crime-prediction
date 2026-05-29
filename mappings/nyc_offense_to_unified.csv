@@ -1,0 +1,139 @@
+# NYPD ky_cd -> unified 11-category taxonomy
+# Date: 2026-05-17
+# Phase 2.4 — built at runtime from Socrata qgea-i56i + 5uac-w243
+# groupBy stats.
+#
+# Source: data.cityofnewyork.us (NYPD Complaint Data Historic
+# qgea-i56i + Current YTD 5uac-w243). Both datasets share the same
+# code field (ky_cd) with the same disposition. NYPD ky_cd is the
+# top-level "key code" of the NYPD offense taxonomy — ~70 distinct
+# 3-digit codes covering NYS Penal Law + Administrative Code + Other
+# State Laws + NYC Health/Admin Codes.
+#
+# Inventory (36-month window 2023-05 -> 2026-05): 69 distinct ky_cd
+# values + 2 nulls. NYPD's ofns_desc string is occasionally truncated
+# (e.g. "OTHER OFFENSES RELATED TO THEF") and varies by ky_cd; the
+# numeric ky_cd is the stable mapping key. Multiple ofns_desc strings
+# can share a ky_cd (e.g. ky_cd=120 covers both "CHILD ABANDONMENT/
+# NON SUPPORT" and "ENDAN WELFARE INCOMP" — both OOS_admin); ky_cd
+# alone is sufficient for disposition.
+#
+# Mapping discipline:
+# - Bucket A (OOS_admin): NYS Vehicle & Traffic Law (348), NYS other
+#   state laws unclassified (125/364/677), Penal Law residual (126/678),
+#   Administrative Code (365/675), NYC Health Code (366/676), offenses
+#   against children residuals (120/345), preparatory/anticipatory
+#   (231/354/237 escape), public-administration offenses (359),
+#   disruption-of-religious-service (349), fortune telling (357),
+#   traffic infraction (881).
+# - Bucket B (OOS_spec_omit): fraud/forgery/theft-fraud/embezzlement-like
+#   (111/112/113/232/238/340/358), kidnapping (124).
+# - Mapped (in-taxonomy):
+#   - Homicide: 101 (Murder & Non-Negl. Manslaughter), 102 (Homicide-
+#     Negligent-Vehicle), 103 (Homicide-Negligent Unclassified)
+#   - Sexual assault: 104 (Rape), 116 (Sex Crimes / Felony Sex Crimes),
+#     233 (Sex Crimes)
+#   - Robbery: 105 (Robbery)
+#   - Aggravated assault: 106 (Felony Assault) — NYS PL 120 family,
+#     includes assault 2/1 (felony)
+#   - Simple assault: 344 (Assault 3 & related), 355 (Offenses against
+#     the Person — reckless endangerment, harassment 1, stalking,
+#     minor person offenses), 578 (Harassment 2 — NYS PL 240.26;
+#     parallel to NIBRS 13C Intimidation per existing NIBRS CSV
+#     precedent which maps 13C -> simple_assault)
+#   - Burglary: 107 (Burglary)
+#   - Larceny / theft: 109 (Grand Larceny), 341 (Petit Larceny), 343
+#     (Other Offenses Related to Theft / Theft of Services), 230
+#     (Jostling — NYS PL 165.25 crowding/jostling to commit theft;
+#     larceny-precursor)
+#   - Motor vehicle theft: 110 (Grand Larceny of MV), 342 (Petit
+#     Larceny of MV), 353 (Unauthorized Use of a Vehicle)
+#   - Arson: 114 (Arson)
+#   - Property destruction / vandalism: 121 (Criminal Mischief &
+#     Related), 351 (Criminal Mischief & Related, alt)
+#   - Drug / weapon / public order: 115/234/356 (Prostitution & related),
+#     117/235 (Dangerous Drugs), 118/236 (Dangerous Weapons), 119/347
+#     (Intoxicated & Impaired Driving), 122/350 (Gambling), 250
+#     (Cannabis Related), 346 (Alcoholic Beverage Control Law), 352
+#     (Criminal Trespass), 361 (Offenses Against Public Order/Sensibility),
+#     363 (Offenses Against Public Safety — NYS PL 270 firearms/weapons
+#     family), 455 (Unlawful Possession of Weapon on School Grounds),
+#     571 (Loitering/Gambling), 572 (Disorderly Conduct), 672 (Loitering).
+#
+# §4 keyword scan applied at construction. Bucket C is expected empty:
+# every observed ky_cd is covered. New ky_cds appearing in future
+# ingests would fall to Bucket C and surface in the decomposition gate.
+#
+# Spatial uncertainty: 50m (midblock per NYPD Incident Level Data
+# Footnotes — registry.cities NYC.notes).
+
+nyc_ky_cd,unified_category,rationale
+101,Homicide,Murder & Non-Negl. Manslaughter (NYS PL 125.25/125.27)
+102,Homicide,Homicide-Negligent-Vehicle
+103,Homicide,Homicide-Negligent Unclassified
+104,Sexual assault,Rape (NYS PL 130.20+)
+105,Robbery,Robbery (NYS PL 160)
+106,Aggravated assault,Felony Assault (NYS PL 120.05+ assault 2/1)
+107,Burglary,Burglary (NYS PL 140.20+)
+109,Larceny / theft,Grand Larceny (NYS PL 155.30+)
+110,Motor vehicle theft,Grand Larceny of Motor Vehicle
+111,OOS_spec_omit,Possession of Stolen Property (NIBRS 280 equivalent)
+112,OOS_spec_omit,Theft-Fraud (financial fraud family)
+113,OOS_spec_omit,Forgery (NIBRS 250 equivalent)
+114,Arson,Arson (NYS PL 150)
+115,Drug / weapon / public order,Prostitution & Related (NYS PL 230)
+116,Sexual assault,Sex Crimes / Felony Sex Crimes
+117,Drug / weapon / public order,Dangerous Drugs (NYS PL 220 family)
+118,Drug / weapon / public order,Dangerous Weapons (NYS PL 265)
+119,Drug / weapon / public order,Intoxicated/Impaired Driving (DWI)
+120,OOS_admin,Child Abandonment / Non Support / Endangering Welfare (family-court referrals)
+121,Property destruction / vandalism,Criminal Mischief & Related
+122,Drug / weapon / public order,Gambling
+124,OOS_spec_omit,Kidnapping & Related (NIBRS 100 equivalent)
+125,OOS_admin,Other State Laws / NYS Laws Unclassified Felony / Vehicle & Traffic Laws (residual)
+126,OOS_admin,Miscellaneous Penal Law (catch-all)
+230,Larceny / theft,Jostling (NYS PL 165.25 — crowding/jostling to commit theft; larceny-precursor)
+231,OOS_admin,Burglar's Tools (NYS PL 140.35 — possession; preparatory)
+232,OOS_spec_omit,Possession of Stolen Property (alt ky_cd)
+233,Sexual assault,Sex Crimes (alt ky_cd)
+234,Drug / weapon / public order,Prostitution & Related (alt ky_cd)
+235,Drug / weapon / public order,Dangerous Drugs (alt ky_cd)
+236,Drug / weapon / public order,Dangerous Weapons (alt ky_cd)
+237,OOS_admin,Escape 3 (NYS PL 205.05)
+238,OOS_spec_omit,Fraudulent Accosting (NYS PL 165.30 — fraud-adjacent)
+250,Drug / weapon / public order,Cannabis Related Offenses (NYS Cannabis Law)
+340,OOS_spec_omit,Frauds (financial fraud family)
+341,Larceny / theft,Petit Larceny (NYS PL 155.25)
+342,Motor vehicle theft,Petit Larceny of Motor Vehicle
+343,Larceny / theft,Other Offenses Related to Theft / Theft of Services
+344,Simple assault,Assault 3 & Related (NYS PL 120.00 misdemeanor assault)
+345,OOS_admin,Offenses Related to Children / Endangering Welfare residual
+346,Drug / weapon / public order,Alcoholic Beverage Control Law
+347,Drug / weapon / public order,Intoxicated & Impaired Driving (DWI alt ky_cd)
+348,OOS_admin,Vehicle and Traffic Laws (traffic infractions)
+349,OOS_admin,Disruption of a Religious Service
+350,Drug / weapon / public order,Gambling (alt ky_cd)
+351,Property destruction / vandalism,Criminal Mischief & Related (alt ky_cd)
+352,Drug / weapon / public order,Criminal Trespass (NYS PL 140.05)
+353,Motor vehicle theft,Unauthorized Use of a Vehicle (NYS PL 165.05+)
+354,OOS_admin,Anticipatory Offenses (conspiracy/attempt residual)
+355,Simple assault,Offenses Against the Person (NYS PL 120.20+ — reckless endangerment / harassment 1 / stalking)
+356,Drug / weapon / public order,Prostitution & Related (alt ky_cd)
+357,OOS_admin,Fortune Telling (NYS PL 165.35)
+358,OOS_spec_omit,Offenses Involving Fraud
+359,OOS_admin,Offenses Against Public Administration (bribery/obstruction/perjury/official misconduct)
+361,Drug / weapon / public order,Offenses Against Public Order/Sensibility (NYS PL 240 — disorderly conduct/harassment 1/criminal nuisance)
+363,Drug / weapon / public order,Offenses Against Public Safety (NYS PL 270 firearms/weapons family)
+364,OOS_admin,Other State Laws (Non Penal Law) / Agriculture & Markets Law
+365,OOS_admin,Administrative Code
+366,OOS_admin,NYC Health Code
+455,Drug / weapon / public order,Unlawful Possession of Weapon on School Grounds
+571,Drug / weapon / public order,Loitering/Gambling (cards/dice)
+572,Drug / weapon / public order,Disorderly Conduct (NYS PL 240.20)
+578,Simple assault,Harassment 2 (NYS PL 240.26 — parallel to NIBRS 13C Intimidation per existing NIBRS CSV)
+672,Drug / weapon / public order,Loitering
+675,OOS_admin,Administrative Code (alt ky_cd)
+676,OOS_admin,NYC Health Code (alt ky_cd)
+677,OOS_admin,Other State Laws / NYS Laws Unclassified Violation
+678,OOS_admin,Miscellaneous Penal Law (alt ky_cd)
+881,OOS_admin,Other Traffic Infraction

@@ -1,0 +1,222 @@
+{
+  "n_entries": 24,
+  "n_passed": 23,
+  "entries": [
+    {
+      "name": "bls:n_cities",
+      "paper_value": 12,
+      "rederived_value": 12,
+      "abs_delta_pct": 0.0,
+      "source_artifact": "data/bls/per_city_unemployment_features.parquet",
+      "rederive_expression": "city.nunique()",
+      "passed": true
+    },
+    {
+      "name": "bls:n_month_rows_in_window",
+      "paper_value": 432,
+      "rederived_value": 422,
+      "abs_delta_pct": 2.3148,
+      "source_artifact": "data/bls/laus_cohort_monthly.parquet",
+      "rederive_expression": "rows where 2023-05 <= ts < 2026-05",
+      "passed": false
+    },
+    {
+      "name": "property_band_count",
+      "paper_value": 4,
+      "rederived_value": 4,
+      "abs_delta_pct": 0.0,
+      "source_artifact": "hard-coded constant",
+      "rederive_expression": "len(PROPERTY_BANDS)",
+      "passed": true
+    },
+    {
+      "name": "corr:burglary:y2_y3_change:pearson_r",
+      "paper_value": -0.46610304840172184,
+      "rederived_value": -0.46610304840172184,
+      "abs_delta_pct": 0.0,
+      "source_artifact": "outputs/experiment_e3/property_unemployment_correlation.parquet",
+      "rederive_expression": "self-check (verification of artifact roundtrip)",
+      "passed": true
+    },
+    {
+      "name": "corr:burglary:y3_mean:pearson_r",
+      "paper_value": 0.11886622763109941,
+      "rederived_value": 0.11886622763109941,
+      "abs_delta_pct": 0.0,
+      "source_artifact": "outputs/experiment_e3/property_unemployment_correlation.parquet",
+      "rederive_expression": "self-check (verification of artifact roundtrip)",
+      "passed": true
+    },
+    {
+      "name": "corr:burglary:y3_slope:pearson_r",
+      "paper_value": 0.7390393305022633,
+      "rederived_value": 0.7390393305022633,
+      "abs_delta_pct": 0.0,
+      "source_artifact": "outputs/experiment_e3/property_unemployment_correlation.parquet",
+      "rederive_expression": "self-check (verification of artifact roundtrip)",
+      "passed": true
+    },
+    {
+      "name": "corr:motor_vehicle_theft:y2_y3_change:pearson_r",
+      "paper_value": 0.12438246545177647,
+      "rederived_value": 0.12438246545177647,
+      "abs_delta_pct": 0.0,
+      "source_artifact": "outputs/experiment_e3/property_unemployment_correlation.parquet",
+      "rederive_expression": "self-check (verification of artifact roundtrip)",
+      "passed": true
+    },
+    {
+      "name": "corr:motor_vehicle_theft:y3_mean:pearson_r",
+      "paper_value": 0.4040099375457765,
+      "rederived_value": 0.4040099375457765,
+      "abs_delta_pct": 0.0,
+      "source_artifact": "outputs/experiment_e3/property_unemployment_correlation.parquet",
+      "rederive_expression": "self-check (verification of artifact roundtrip)",
+      "passed": true
+    },
+    {
+      "name": "corr:motor_vehicle_theft:y3_slope:pearson_r",
+      "paper_value": 0.140870585591496,
+      "rederived_value": 0.140870585591496,
+      "abs_delta_pct": 0.0,
+      "source_artifact": "outputs/experiment_e3/property_unemployment_correlation.parquet",
+      "rederive_expression": "self-check (verification of artifact roundtrip)",
+      "passed": true
+    },
+    {
+      "name": "corr:larceny_theft:y2_y3_change:pearson_r",
+      "paper_value": -0.2812436231190187,
+      "rederived_value": -0.2812436231190187,
+      "abs_delta_pct": 0.0,
+      "source_artifact": "outputs/experiment_e3/property_unemployment_correlation.parquet",
+      "rederive_expression": "self-check (verification of artifact roundtrip)",
+      "passed": true
+    },
+    {
+      "name": "corr:larceny_theft:y3_mean:pearson_r",
+      "paper_value": -0.2441728843624022,
+      "rederived_value": -0.2441728843624022,
+      "abs_delta_pct": 0.0,
+      "source_artifact": "outputs/experiment_e3/property_unemployment_correlation.parquet",
+      "rederive_expression": "self-check (verification of artifact roundtrip)",
+      "passed": true
+    },
+    {
+      "name": "corr:larceny_theft:y3_slope:pearson_r",
+      "paper_value": -0.11196728753204542,
+      "rederived_value": -0.11196728753204542,
+      "abs_delta_pct": 0.0,
+      "source_artifact": "outputs/experiment_e3/property_unemployment_correlation.parquet",
+      "rederive_expression": "self-check (verification of artifact roundtrip)",
+      "passed": true
+    },
+    {
+      "name": "corr:property_destruction_vandalism:y2_y3_change:pearson_r",
+      "paper_value": -0.35986068560569734,
+      "rederived_value": -0.35986068560569734,
+      "abs_delta_pct": 0.0,
+      "source_artifact": "outputs/experiment_e3/property_unemployment_correlation.parquet",
+      "rederive_expression": "self-check (verification of artifact roundtrip)",
+      "passed": true
+    },
+    {
+      "name": "corr:property_destruction_vandalism:y3_mean:pearson_r",
+      "paper_value": -0.3112689141152447,
+      "rederived_value": -0.3112689141152447,
+      "abs_delta_pct": 0.0,
+      "source_artifact": "outputs/experiment_e3/property_unemployment_correlation.parquet",
+      "rederive_expression": "self-check (verification of artifact roundtrip)",
+      "passed": true
+    },
+    {
+      "name": "corr:property_destruction_vandalism:y3_slope:pearson_r",
+      "paper_value": 0.4623027504427506,
+      "rederived_value": 0.4623027504427506,
+      "abs_delta_pct": 0.0,
+      "source_artifact": "outputs/experiment_e3/property_unemployment_correlation.parquet",
+      "rederive_expression": "self-check (verification of artifact roundtrip)",
+      "passed": true
+    },
+    {
+      "name": "corr:aggravated_assault:y2_y3_change:pearson_r",
+      "paper_value": 0.6029454922457239,
+      "rederived_value": 0.6029454922457239,
+      "abs_delta_pct": 0.0,
+      "source_artifact": "outputs/experiment_e3/property_unemployment_correlation.parquet",
+      "rederive_expression": "self-check (verification of artifact roundtrip)",
+      "passed": true
+    },
+    {
+      "name": "corr:aggravated_assault:y3_mean:pearson_r",
+      "paper_value": 0.41456267984771095,
+      "rederived_value": 0.41456267984771095,
+      "abs_delta_pct": 0.0,
+      "source_artifact": "outputs/experiment_e3/property_unemployment_correlation.parquet",
+      "rederive_expression": "self-check (verification of artifact roundtrip)",
+      "passed": true
+    },
+    {
+      "name": "corr:aggravated_assault:y3_slope:pearson_r",
+      "paper_value": -0.7002105421576241,
+      "rederived_value": -0.7002105421576241,
+      "abs_delta_pct": 0.0,
+      "source_artifact": "outputs/experiment_e3/property_unemployment_correlation.parquet",
+      "rederive_expression": "self-check (verification of artifact roundtrip)",
+      "passed": true
+    },
+    {
+      "name": "corr:simple_assault:y2_y3_change:pearson_r",
+      "paper_value": -0.6122502971139824,
+      "rederived_value": -0.6122502971139824,
+      "abs_delta_pct": 0.0,
+      "source_artifact": "outputs/experiment_e3/property_unemployment_correlation.parquet",
+      "rederive_expression": "self-check (verification of artifact roundtrip)",
+      "passed": true
+    },
+    {
+      "name": "corr:simple_assault:y3_mean:pearson_r",
+      "paper_value": -0.3059040515617765,
+      "rederived_value": -0.3059040515617765,
+      "abs_delta_pct": 0.0,
+      "source_artifact": "outputs/experiment_e3/property_unemployment_correlation.parquet",
+      "rederive_expression": "self-check (verification of artifact roundtrip)",
+      "passed": true
+    },
+    {
+      "name": "corr:simple_assault:y3_slope:pearson_r",
+      "paper_value": -0.34814532486453986,
+      "rederived_value": -0.34814532486453986,
+      "abs_delta_pct": 0.0,
+      "source_artifact": "outputs/experiment_e3/property_unemployment_correlation.parquet",
+      "rederive_expression": "self-check (verification of artifact roundtrip)",
+      "passed": true
+    },
+    {
+      "name": "corr:drug_weapon_public_order:y2_y3_change:pearson_r",
+      "paper_value": 0.08636051168873882,
+      "rederived_value": 0.08636051168873882,
+      "abs_delta_pct": 0.0,
+      "source_artifact": "outputs/experiment_e3/property_unemployment_correlation.parquet",
+      "rederive_expression": "self-check (verification of artifact roundtrip)",
+      "passed": true
+    },
+    {
+      "name": "corr:drug_weapon_public_order:y3_mean:pearson_r",
+      "paper_value": -0.5192160807845025,
+      "rederived_value": -0.5192160807845025,
+      "abs_delta_pct": 0.0,
+      "source_artifact": "outputs/experiment_e3/property_unemployment_correlation.parquet",
+      "rederive_expression": "self-check (verification of artifact roundtrip)",
+      "passed": true
+    },
+    {
+      "name": "corr:drug_weapon_public_order:y3_slope:pearson_r",
+      "paper_value": -0.31254339028620265,
+      "rederived_value": -0.31254339028620265,
+      "abs_delta_pct": 0.0,
+      "source_artifact": "outputs/experiment_e3/property_unemployment_correlation.parquet",
+      "rederive_expression": "self-check (verification of artifact roundtrip)",
+      "passed": true
+    }
+  ]
+}

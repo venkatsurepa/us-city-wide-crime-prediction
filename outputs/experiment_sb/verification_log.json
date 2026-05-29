@@ -1,0 +1,78 @@
+{
+  "n_entries": 8,
+  "n_passed": 4,
+  "entries": [
+    {
+      "name": "morans_i:n_cells_band",
+      "paper_value": 68,
+      "rederived_value": 68,
+      "abs_delta_pct": 0.0,
+      "source_artifact": "outputs/experiment_sb/morans_i_per_cell_band.parquet",
+      "rederive_expression": "len(df)",
+      "passed": true
+    },
+    {
+      "name": "block_bs:n_axes",
+      "paper_value": 5,
+      "rederived_value": 5,
+      "abs_delta_pct": 0.0,
+      "source_artifact": "outputs/experiment_sb/per_axis_overall_block_bootstrap.parquet",
+      "rederive_expression": "len(df)",
+      "passed": true
+    },
+    {
+      "name": "block_bs:n_blocks",
+      "paper_value": 1243,
+      "rederived_value": 1243,
+      "abs_delta_pct": 0.0,
+      "source_artifact": "computed",
+      "rederive_expression": "h3.cell_to_parent(c, 7) unique count",
+      "passed": true
+    },
+    {
+      "name": "fwl_overall_slope:pct_nh_black",
+      "paper_value": -0.015507890325260018,
+      "rederived_value": -0.011695714828173723,
+      "abs_delta_pct": 24.5822,
+      "source_artifact": "outputs/phase6_fairness_audit_overall.parquet vs FWL recompute",
+      "rederive_expression": "bias_slope_overall vs fwl_overall_slope",
+      "passed": false
+    },
+    {
+      "name": "fwl_overall_slope:pct_hispanic",
+      "paper_value": -0.05087242846500913,
+      "rederived_value": -0.05004936537375374,
+      "abs_delta_pct": 1.6179,
+      "source_artifact": "outputs/phase6_fairness_audit_overall.parquet vs FWL recompute",
+      "rederive_expression": "bias_slope_overall vs fwl_overall_slope",
+      "passed": false
+    },
+    {
+      "name": "fwl_overall_slope:pct_nh_asian",
+      "paper_value": -0.008754795224146392,
+      "rederived_value": -0.005195064245024609,
+      "abs_delta_pct": 40.6604,
+      "source_artifact": "outputs/phase6_fairness_audit_overall.parquet vs FWL recompute",
+      "rederive_expression": "bias_slope_overall vs fwl_overall_slope",
+      "passed": false
+    },
+    {
+      "name": "fwl_overall_slope:adi_natrank",
+      "paper_value": -0.0480940148219679,
+      "rederived_value": -0.04819952177024085,
+      "abs_delta_pct": 0.2194,
+      "source_artifact": "outputs/phase6_fairness_audit_overall.parquet vs FWL recompute",
+      "rederive_expression": "bias_slope_overall vs fwl_overall_slope",
+      "passed": true
+    },
+    {
+      "name": "fwl_overall_slope:median_hh_income",
+      "paper_value": 0.014180252521473384,
+      "rederived_value": 0.030765899463353584,
+      "abs_delta_pct": 116.963,
+      "source_artifact": "outputs/phase6_fairness_audit_overall.parquet vs FWL recompute",
+      "rederive_expression": "bias_slope_overall vs fwl_overall_slope",
+      "passed": false
+    }
+  ]
+}

@@ -1,0 +1,429 @@
+{
+  "V1": {
+    "n_flagged": 7,
+    "cells": [
+      {
+        "city": "dc",
+        "band": "motor_vehicle_theft",
+        "calibration_ratio_mean": 0.6533590105115852,
+        "calibration_ratio_ci_lo": 0.6193499142397539,
+        "calibration_ratio_ci_hi": 0.6842749643731596,
+        "nonzero_pll_mean": -1.7976226714713062
+      },
+      {
+        "city": "sfo",
+        "band": "motor_vehicle_theft",
+        "calibration_ratio_mean": 0.6577937490802205,
+        "calibration_ratio_ci_lo": 0.6334276547565938,
+        "calibration_ratio_ci_hi": 0.6829801422825751,
+        "nonzero_pll_mean": -1.6634674420260709
+      },
+      {
+        "city": "den",
+        "band": "motor_vehicle_theft",
+        "calibration_ratio_mean": 0.6912957050753685,
+        "calibration_ratio_ci_lo": 0.6706113857265418,
+        "calibration_ratio_ci_hi": 0.7117929603965024,
+        "nonzero_pll_mean": -1.8943918636424382
+      },
+      {
+        "city": "chi",
+        "band": "robbery",
+        "calibration_ratio_mean": 0.6995476013403615,
+        "calibration_ratio_ci_lo": 0.6784333981318039,
+        "calibration_ratio_ci_hi": 0.7209201958025933,
+        "nonzero_pll_mean": -2.103274175904823
+      },
+      {
+        "city": "san",
+        "band": "motor_vehicle_theft",
+        "calibration_ratio_mean": 0.7928524907602297,
+        "calibration_ratio_ci_lo": 0.7664534289349805,
+        "calibration_ratio_ci_hi": 0.8207270018184154,
+        "nonzero_pll_mean": -2.4349010946422935
+      },
+      {
+        "city": "sfo",
+        "band": "burglary",
+        "calibration_ratio_mean": 0.794905756485931,
+        "calibration_ratio_ci_lo": 0.7632170511487659,
+        "calibration_ratio_ci_hi": 0.826136847459839,
+        "nonzero_pll_mean": -2.0390148489952677
+      },
+      {
+        "city": "chi",
+        "band": "burglary",
+        "calibration_ratio_mean": 1.4108333485320033,
+        "calibration_ratio_ci_lo": 1.3806259764761089,
+        "calibration_ratio_ci_hi": 1.4417777285036302,
+        "nonzero_pll_mean": -2.6043892278254814
+      }
+    ],
+    "fifth_and_beyond": [
+      {
+        "city": "san",
+        "band": "motor_vehicle_theft",
+        "calibration_ratio": 0.7928524907602297
+      },
+      {
+        "city": "sfo",
+        "band": "burglary",
+        "calibration_ratio": 0.794905756485931
+      },
+      {
+        "city": "chi",
+        "band": "burglary",
+        "calibration_ratio": 1.4108333485320033
+      }
+    ]
+  },
+  "V2": {
+    "rows": [
+      {
+        "axis": "pct_nh_black",
+        "bias_slope": -0.015507890325260018,
+        "se": 0.008244525433982077,
+        "ci_lo": -0.031563852922358006,
+        "ci_hi": 1.433797967530977e-05,
+        "significant": false
+      },
+      {
+        "axis": "pct_hispanic",
+        "bias_slope": -0.05087242846500913,
+        "se": 0.007428083204152477,
+        "ci_lo": -0.06473962099326108,
+        "ci_hi": -0.0365665236790682,
+        "significant": true
+      },
+      {
+        "axis": "pct_nh_asian",
+        "bias_slope": -0.008754795224146392,
+        "se": 0.007708118485355992,
+        "ci_lo": -0.026553894187311435,
+        "ci_hi": 0.007514957747370388,
+        "significant": false
+      },
+      {
+        "axis": "adi_natrank",
+        "bias_slope": -0.0480940148219679,
+        "se": 0.011064987407781,
+        "ci_lo": -0.06780143700025393,
+        "ci_hi": -0.0301989486517717,
+        "significant": true
+      },
+      {
+        "axis": "median_hh_income",
+        "bias_slope": 0.014180252521473384,
+        "se": 0.007679625120267895,
+        "ci_lo": -0.002162372187526652,
+        "ci_hi": 0.029974912906423512,
+        "significant": false
+      }
+    ],
+    "n_significant": 2
+  },
+  "V3": {
+    "rows": [
+      {
+        "city": "dc",
+        "axis": "adi_natrank",
+        "bias_slope": -0.43590552891520234,
+        "se": 0.05353739077006558,
+        "ci_lo": -0.534149336858741,
+        "ci_hi": -0.33671050080607456,
+        "significant": true
+      },
+      {
+        "city": "dc",
+        "axis": "median_hh_income",
+        "bias_slope": 0.3573236734098072,
+        "se": 0.053975948899525554,
+        "ci_lo": 0.2693410532626098,
+        "ci_hi": 0.450471429711216,
+        "significant": true
+      },
+      {
+        "city": "dc",
+        "axis": "pct_hispanic",
+        "bias_slope": -0.10168791456549717,
+        "se": 0.054791991615927745,
+        "ci_lo": -0.20575741539221976,
+        "ci_hi": -0.004803556612726395,
+        "significant": true
+      },
+      {
+        "city": "dc",
+        "axis": "pct_nh_asian",
+        "bias_slope": 0.07431197132556377,
+        "se": 0.05482524004977573,
+        "ci_lo": -0.01818310186973481,
+        "ci_hi": 0.1642733685633108,
+        "significant": false
+      },
+      {
+        "city": "dc",
+        "axis": "pct_nh_black",
+        "bias_slope": -0.4008551169514883,
+        "se": 0.053744184694666554,
+        "ci_lo": -0.490957012499475,
+        "ci_hi": -0.30487133473694017,
+        "significant": true
+      },
+      {
+        "city": "den",
+        "axis": "adi_natrank",
+        "bias_slope": -0.24762924956228988,
+        "se": 0.03298481422620356,
+        "ci_lo": -0.31855116691181296,
+        "ci_hi": -0.17933320598582758,
+        "significant": true
+      },
+      {
+        "city": "den",
+        "axis": "median_hh_income",
+        "bias_slope": 0.08730749947493863,
+        "se": 0.03328305198051306,
+        "ci_lo": 0.035523808870883376,
+        "ci_hi": 0.13964632542516506,
+        "significant": true
+      },
+      {
+        "city": "den",
+        "axis": "pct_hispanic",
+        "bias_slope": -0.05035567328301168,
+        "se": 0.03331116629622151,
+        "ci_lo": -0.10895899832148127,
+        "ci_hi": 0.007378860918505788,
+        "significant": false
+      },
+      {
+        "city": "den",
+        "axis": "pct_nh_asian",
+        "bias_slope": -0.0608847051729584,
+        "se": 0.033304695114253595,
+        "ci_lo": -0.13465708098300938,
+        "ci_hi": 0.02065300707175898,
+        "significant": false
+      },
+      {
+        "city": "den",
+        "axis": "pct_nh_black",
+        "bias_slope": -0.0225850608470018,
+        "se": 0.033322354830217366,
+        "ci_lo": -0.0994510739032856,
+        "ci_hi": 0.04834235260865749,
+        "significant": false
+      },
+      {
+        "city": "sfo",
+        "axis": "adi_natrank",
+        "bias_slope": -0.4345758353995035,
+        "se": 0.07770877181046025,
+        "ci_lo": -0.6555140251732329,
+        "ci_hi": -0.25567191635497016,
+        "significant": true
+      },
+      {
+        "city": "sfo",
+        "axis": "median_hh_income",
+        "bias_slope": 0.16657741905936232,
+        "se": 0.07876479108017224,
+        "ci_lo": -0.004277634712886679,
+        "ci_hi": 0.35674900009268457,
+        "significant": false
+      },
+      {
+        "city": "sfo",
+        "axis": "pct_hispanic",
+        "bias_slope": -0.22000985448223542,
+        "se": 0.07863018736890116,
+        "ci_lo": -0.433293246915022,
+        "ci_hi": -0.009240024824056841,
+        "significant": true
+      },
+      {
+        "city": "sfo",
+        "axis": "pct_nh_asian",
+        "bias_slope": -0.07920952224887373,
+        "se": 0.07890447905248986,
+        "ci_lo": -0.22584718020436853,
+        "ci_hi": 0.07535706913495237,
+        "significant": false
+      },
+      {
+        "city": "sfo",
+        "axis": "pct_nh_black",
+        "bias_slope": -0.24638926868627753,
+        "se": 0.07854990490044564,
+        "ci_lo": -0.44118639588438485,
+        "ci_hi": -0.09331975971664998,
+        "significant": true
+      }
+    ]
+  },
+  "V4": {
+    "histogram": {
+      "0": 3,
+      "1": 25,
+      "2": 21,
+      "3": 18
+    },
+    "total": 67,
+    "n_ge2": 39,
+    "pct_ge2": 58.2,
+    "per_target": [
+      {
+        "target_city": "nyc",
+        "mean_difficulty": 2.625,
+        "n_trained_bands": 8
+      },
+      {
+        "target_city": "san",
+        "mean_difficulty": 2.5,
+        "n_trained_bands": 6
+      },
+      {
+        "target_city": "bos",
+        "mean_difficulty": 2.3333333333333335,
+        "n_trained_bands": 3
+      },
+      {
+        "target_city": "dal",
+        "mean_difficulty": 2.1666666666666665,
+        "n_trained_bands": 6
+      },
+      {
+        "target_city": "phi",
+        "mean_difficulty": 1.875,
+        "n_trained_bands": 8
+      },
+      {
+        "target_city": "sea",
+        "mean_difficulty": 1.6,
+        "n_trained_bands": 5
+      },
+      {
+        "target_city": "den",
+        "mean_difficulty": 1.5,
+        "n_trained_bands": 6
+      },
+      {
+        "target_city": "chi",
+        "mean_difficulty": 1.5,
+        "n_trained_bands": 8
+      },
+      {
+        "target_city": "min",
+        "mean_difficulty": 1.5,
+        "n_trained_bands": 2
+      },
+      {
+        "target_city": "sfo",
+        "mean_difficulty": 1.3333333333333333,
+        "n_trained_bands": 6
+      },
+      {
+        "target_city": "det",
+        "mean_difficulty": 1.1428571428571428,
+        "n_trained_bands": 7
+      },
+      {
+        "target_city": "dc",
+        "mean_difficulty": 1.0,
+        "n_trained_bands": 2
+      }
+    ]
+  },
+  "V5": {
+    "overall": [
+      {
+        "axis": "pct_nh_black",
+        "rho": -0.14253488817576526,
+        "pvalue": 0.24988508334058385,
+        "n": 67
+      },
+      {
+        "axis": "pct_hispanic",
+        "rho": 0.31807473784094625,
+        "pvalue": 0.008714367773466094,
+        "n": 67
+      },
+      {
+        "axis": "pct_nh_asian",
+        "rho": 0.24874316168657742,
+        "pvalue": 0.042381178382084966,
+        "n": 67
+      },
+      {
+        "axis": "adi_natrank",
+        "rho": -0.13047538301617104,
+        "pvalue": 0.2926181638831342,
+        "n": 67
+      },
+      {
+        "axis": "median_hh_income",
+        "rho": 0.06241322845754898,
+        "pvalue": 0.6158435330564276,
+        "n": 67
+      }
+    ],
+    "band_axis_matrix": {
+      "burglary": {
+        "pct_nh_black": 0.038310708317909774,
+        "pct_hispanic": -0.14047259716566915,
+        "pct_nh_asian": 0.12770236105969923,
+        "adi_natrank": 0.10216188884775938,
+        "median_hh_income": -0.038310708317909774
+      },
+      "motor_vehicle_theft": {
+        "pct_nh_black": -0.04865618401009519,
+        "pct_hispanic": 0.6422616289332566,
+        "pct_nh_asian": 0.20435597284239979,
+        "adi_natrank": 0.13623731522826654,
+        "median_hh_income": -0.31139957766460924
+      },
+      "property_destruction_vandalism": {
+        "pct_nh_black": 0.08347236392402045,
+        "pct_hispanic": 0.6485160581789281,
+        "pct_nh_asian": 0.10273521713725593,
+        "adi_natrank": 0.11557711927941293,
+        "median_hh_income": -0.08347236392402045
+      },
+      "larceny_theft": {
+        "pct_nh_black": -0.3355362423072106,
+        "pct_hispanic": 0.12064224442506447,
+        "pct_nh_asian": 0.7163133262738203,
+        "adi_natrank": -0.4599485568705583,
+        "median_hh_income": 0.25636476940326197
+      }
+    }
+  },
+  "V6": {
+    "high_supp": {
+      "per_axis": {
+        "pct_nh_black": 0.09380944239218515,
+        "pct_hispanic": 0.1558117593197953,
+        "pct_nh_asian": 0.09121148601065009,
+        "adi_natrank": 0.13916817410535787,
+        "median_hh_income": 0.11703793338192948
+      },
+      "all_axes": 0.11940775904198359,
+      "n_cells": 170
+    },
+    "low_supp": {
+      "per_axis": {
+        "pct_nh_black": 0.0875024434631169,
+        "pct_hispanic": 0.06067817836212621,
+        "pct_nh_asian": 0.08848504731666595,
+        "adi_natrank": 0.0921526539251841,
+        "median_hh_income": 0.06163951310181344
+      },
+      "all_axes": 0.07809156723378131,
+      "n_cells": 105
+    }
+  },
+  "flags": [
+    "\u00a75.5 claim '0.32 vs 0.29' should be '0.12 vs 0.08'"
+  ],
+  "stop_conditions_ok": true
+}

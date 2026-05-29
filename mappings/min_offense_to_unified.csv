@@ -1,0 +1,108 @@
+# CHANGELOG
+# 2026-05-15  Phase 1 smoke-test gate audit applied (operator approved):
+#   - Boston: 17 reclassifications; root cause of band_3 PLL divergence was
+#     SICK ASSIST family misclassification (22,473 events). See
+#     outputs/mapping_csv_audit.md for the per-row rationale table.
+#   - Minneapolis: 1 reclassification (ABSVAR placeholder -> OOS_admin).
+#   Seattle (NIBRS Group A) unchanged - audit found clean.
+#
+# Minneapolis MPD offense codes -> unified 11-category taxonomy
+# Date: 2026-05-15
+# Phase 1 T-MIN verification: inventory of the `offense` short-code field
+# observed in https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Police_Incidents_2025/FeatureServer/0
+# (sample of ~200 distinct triplets; full inventory across 2023-2026 captured
+# at D3 ingest run-time, see outputs/min_unmapped_offense_codes.log).
+#
+# Critical scope note: the Minneapolis Police Incidents dataset is FBI UCR
+# Part I (codes 01-10) only. It does NOT publish drug offenses, weapons
+# offenses, public-order offenses, vandalism, or any other Part II / NIBRS
+# Group B categories. Consequently the unified categories
+# `drug_weapon_public_order` and `property_destruction_vandalism` will be
+# EMPTY in the Minneapolis events parquet. This is a publication scope
+# limit, not an adapter bug. Documented in T-MIN (phase0_verification_report.md).
+#
+# Severity / degree convention (Minnesota Statutes 609.221-609.224):
+#   1st-3rd degree assault = aggravated (substantial bodily harm or weapon)
+#   4th degree = assault on police/firefighter/EMT (aggravated by federal UCR convention)
+#   5th degree = simple
+# ASLT2/ASLT3/ASLT4 (and domestic-prefixed DASLT2/DASLT3/DASLT4) all map to
+# aggravated_assault. ASLT5 / DASLT5 (if observed) maps to simple_assault.
+# Strangulation (DASTR) is a felony assault -> aggravated_assault.
+#
+# Robbery vs vehicle theft: CARJCK is force-against-person to take a
+# vehicle, which the FBI NIBRS taxonomy classifies as robbery (NIBRS code
+# 120) regardless of the local UCR labeling that Minneapolis applies (some
+# years they UCR-stamp CARJCK as 08 = auto theft). The unified mapping
+# preserves the NIBRS-faithful semantics: CARJCK -> robbery.
+#
+# Rape: Minneapolis uses CSC (Criminal Sexual Conduct) labeling.
+#   CSCR / CSC* -> sexual_assault.
+min_offense_code,description_hint,unified_category
+MURDR,MURDER,Homicide
+HOMC,HOMICIDE,Homicide
+MANSL,MANSLAUGHTER,Homicide
+NMANS,NEGLIGENT MANSLAUGHTER,Homicide
+JHOM,JUSTIFIABLE HOMICIDE,Homicide
+CSCR,CSC - RAPE,Sexual assault
+CSC1,1ST DEGREE CSC,Sexual assault
+CSC2,2ND DEGREE CSC,Sexual assault
+CSC3,3RD DEGREE CSC,Sexual assault
+CSC4,4TH DEGREE CSC,Sexual assault
+CSC5,5TH DEGREE CSC,Sexual assault
+RAPE,RAPE,Sexual assault
+SODOMY,SODOMY,Sexual assault
+FONDL,FONDLING,Sexual assault
+INCST,INCEST,Sexual assault
+STATR,STATUTORY RAPE,Sexual assault
+ROBPER,ROBBERY OF PERSON,Robbery
+ROBPAG,ROBBERY PER AGG,Robbery
+ROBBIZ,ROBBERY OF BUSINESS,Robbery
+ROBBUS,ROBBERY BUSINESS,Robbery
+ROBBNK,BANK ROBBERY,Robbery
+ROBSTR,STREET ROBBERY,Robbery
+ROB,ROBBERY,Robbery
+CARJCK,CARJACKING,Robbery
+ASLT1,1ST DEG ASSAULT,Aggravated assault
+ASLT2,ASSLT W/DNGRS WEAPON,Aggravated assault
+ASLT3,3RD DEG ASSAULT,Aggravated assault
+ASLT4,4TH DEG ASSAULT (POLICE),Aggravated assault
+DASLT1,DOMESTIC 1ST DEG ASSAULT,Aggravated assault
+DASLT2,DOMESTIC ASSLT WPN,Aggravated assault
+DASLT3,DOMESTIC 3RD DEG ASSAULT,Aggravated assault
+DASLT4,DOMESTIC 4TH DEG ASSAULT,Aggravated assault
+DASTR,DOMESTIC ASSAULT BY STRANGULATION,Aggravated assault
+ASLT5,5TH DEG ASSAULT,Simple assault
+DASLT5,DOMESTIC 5TH DEG ASSAULT,Simple assault
+INTIM,INTIMIDATION,Simple assault
+BURGD,BURGLARY OF DWELLING,Burglary
+BURGB,BURGLARY OF BUSINESS,Burglary
+BURG,BURGLARY,Burglary
+BNE,BREAKING AND ENTERING,Burglary
+THEFT,OTHER THEFT,Larceny / theft
+TBLDG,THEFT FROM BUILDING,Larceny / theft
+TFMV,THEFT FROM MOTR VEHC,Larceny / theft
+TFPER,THEFT FROM PERSON,Larceny / theft
+TMVP,THEFT-MOTR VEH PARTS,Larceny / theft
+SHOPLF,SHOPLIFTING,Larceny / theft
+BIKETF,BIKE THEFT,Larceny / theft
+THFTSW,THEFT BY SWINDLE,Larceny / theft
+PURSE,PURSE SNATCHING,Larceny / theft
+POCKET,POCKET PICKING,Larceny / theft
+LARC,LARCENY,Larceny / theft
+AUTOTH,AUTOMOBILE THEFT,Motor vehicle theft
+MVTHFT,MOTOR VEHICLE THEFT,Motor vehicle theft
+ATTMV,ATTEMPTED MOTOR VEHICLE THEFT,Motor vehicle theft
+ARSON,ARSON,Arson
+ONLTHT,ONLINE THEFT,Larceny / theft
+PETIT,PETIT THEFT,Larceny / theft
+WLKOFF,WALK-OFF (NO PAY),Larceny / theft
+NOPAY,GAS PUMP DRIVE-OFF,Larceny / theft
+SCRAP,SCRAP METAL THEFT,Larceny / theft
+CARGO,CARGO THEFT,Larceny / theft
+COINOP,THEFT FROM COIN-OP MACHINE,Larceny / theft
+JHOMIC,JUSTIFIABLE HOMICIDE,Homicide
+ADLTTN,ADULTERATION OR PRODUCT TAMPERING,Larceny / theft
+COMPUT,COMPUTER CRIME,Larceny / theft
+DISARM,DISARMING A POLICE OFFICER,Aggravated assault
+ABSVAR,UCR ABSORPTION VARIANCE PLACEHOLDER,OOS_admin
+

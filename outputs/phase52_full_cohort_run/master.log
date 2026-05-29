@@ -1,0 +1,23 @@
+=== 2026-05-19T22:09:42+02:00  CITY=sea  (5 seeds in parallel) ===
+  CITY=sea  ELAPSED=86s  OK
+=== 2026-05-19T22:11:08+02:00  CITY=min  (5 seeds in parallel) ===
+  CITY=min  ELAPSED=25s  OK
+=== 2026-05-19T22:11:33+02:00  CITY=den  (5 seeds in parallel) ===
+  CITY=den  ELAPSED=112s  OK
+=== 2026-05-19T22:13:25+02:00  CITY=dc  (5 seeds in parallel) ===
+  CITY=dc  ELAPSED=25s  OK
+=== 2026-05-19T22:13:50+02:00  CITY=sfo  (5 seeds in parallel) ===
+  CITY=sfo  ELAPSED=65s  OK
+=== 2026-05-19T22:14:55+02:00  CITY=san  (5 seeds in parallel) ===
+  CITY=san  ELAPSED=180s  OK
+=== 2026-05-19T22:17:55+02:00  CITY=dal  (5 seeds in parallel) ===
+  CITY=dal  ELAPSED=218s  OK
+=== 2026-05-19T22:21:33+02:00  CITY=det  (5 seeds in parallel) ===
+  CITY=det  ELAPSED=150s  OK
+=== 2026-05-19T22:24:03+02:00  CITY=phi  (5 seeds in parallel) ===
+  CITY=phi  ELAPSED=173s  OK
+=== 2026-05-19T22:26:56+02:00  CITY=chi  (5 seeds in parallel) ===
+  CITY=chi  ELAPSED=262s  OK
+=== 2026-05-19T22:31:18+02:00  CITY=nyc  (5 seeds in parallel) ===
+  CITY=nyc  ELAPSED=338s  OK
+=== DONE all cities, total wall-clock=1634s ===

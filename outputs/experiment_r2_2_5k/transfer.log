@@ -1,0 +1,11 @@
+  band aggravated_assault: 12 cities
+  band burglary: 12 cities
+  band drug_weapon_public_order: 10 cities
+  band larceny_theft: 12 cities
+  band motor_vehicle_theft: 12 cities
+  band property_destruction_vandalism: 10 cities
+  band robbery: 11 cities
+  band sexual_assault: 4 cities
+  band simple_assault: 10 cities
+wrote outputs/experiment_r2_2_5k/transfer_matrix_with_cis.parquet (920 pairs)
+cross-pair calibration median=0.879

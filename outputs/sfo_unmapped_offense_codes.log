@@ -1,0 +1,61 @@
+# SFO SFPD unmapped incident_category inventory
+# Window: 2023-04-11T00:00:00+00:00 -> 2026-05-01T00:00:00+00:00
+# Endpoint: https://data.sfgov.org/resource/wg3w-h783.json
+# Total raw rows: 327,636
+# Normalized unified rows: 191,457
+# Distinct raw incident_category values: 50
+# Unmapped row count: 127,580
+# Unmapped distinct categories: 29
+
+# Raw incident_category inventory (counts):
+incident_category,raw_count,status
+Larceny Theft,79154,MAPPED
+Assault,23952,MAPPED
+Other Miscellaneous,22153,UNMAPPED_OR_OOS
+Malicious Mischief,21723,MAPPED
+Motor Vehicle Theft,19110,MAPPED
+Burglary,16823,MAPPED
+Drug Offense,16642,MAPPED
+Warrant,14769,UNMAPPED_OR_OOS
+Recovered Vehicle,13070,UNMAPPED_OR_OOS
+Non-Criminal,12473,UNMAPPED_OR_OOS
+Fraud,11019,UNMAPPED_OR_OOS
+Lost Property,10537,UNMAPPED_OR_OOS
+Disorderly Conduct,7787,MAPPED
+Missing Person,7682,UNMAPPED_OR_OOS
+Suspicious Occ,7082,UNMAPPED_OR_OOS
+Robbery,7058,MAPPED
+Miscellaneous Investigation,5878,UNMAPPED_OR_OOS
+Offences Against The Family And Children,4809,UNMAPPED_OR_OOS
+Other,3068,UNMAPPED_OR_OOS
+Other Offenses,2859,UNMAPPED_OR_OOS
+Traffic Violation Arrest,2834,UNMAPPED_OR_OOS
+Weapons Offense,2699,MAPPED
+Weapons Carrying Etc,2151,MAPPED
+Stolen Property,1550,UNMAPPED_OR_OOS
+Forgery And Counterfeiting,1476,UNMAPPED_OR_OOS
+Case Closure,1226,UNMAPPED_OR_OOS
+Traffic Collision,1170,UNMAPPED_OR_OOS
+Courtesy Report,1122,UNMAPPED_OR_OOS
+Arson,990,MAPPED
+,990,UNMAPPED_OR_OOS
+Vandalism,826,MAPPED
+Fire Report,522,UNMAPPED_OR_OOS
+Vehicle Impounded,455,UNMAPPED_OR_OOS
+Sex Offense,358,MAPPED
+Embezzlement,346,UNMAPPED_OR_OOS
+Prostitution,264,MAPPED
+Suicide,161,UNMAPPED_OR_OOS
+Vehicle Misplaced,161,UNMAPPED_OR_OOS
+Homicide,150,MAPPED
+Drug Violation,115,MAPPED
+Civil Sidewalks,112,UNMAPPED_OR_OOS
+Rape,94,MAPPED
+Liquor Laws,78,MAPPED
+Gambling,46,MAPPED
+Suspicious,30,UNMAPPED_OR_OOS
+Motor Vehicle Theft?,28,MAPPED
+"Human Trafficking (A), Commercial Sex Acts",16,UNMAPPED_OR_OOS
+Weapons Offence,8,MAPPED
+"Human Trafficking, Commercial Sex Acts",7,UNMAPPED_OR_OOS
+"Human Trafficking (B), Involuntary Servitude",3,UNMAPPED_OR_OOS

@@ -1,0 +1,14 @@
+{
+  "wall_clock_sec": 15.6,
+  "n_transfer_pairs_attempted": 60,
+  "n_transfer_pairs_computed": 51,
+  "n_skipped_pairs_no_model": 9,
+  "n_source_cities": 12,
+  "n_target_bands": 5,
+  "mean_difficulty_overall": 1.4509803921568627,
+  "pct_difficulty_2_or_higher": 52.94117647058824,
+  "lvm_test_bins": [
+    14,
+    15
+  ]
+}

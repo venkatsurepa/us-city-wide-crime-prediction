@@ -1,0 +1,21 @@
+# DC MPD unmapped OFFENSE inventory
+# Window: 2023-04-11T00:00:00+00:00 -> 2026-05-01T00:00:00+00:00
+# FeatureServer base: https://maps2.dcgis.dc.gov/dcgis/rest/services/FEEDS/MPD/FeatureServer
+# Layers fetched: ['https://maps2.dcgis.dc.gov/dcgis/rest/services/FEEDS/MPD/FeatureServer/5', 'https://maps2.dcgis.dc.gov/dcgis/rest/services/FEEDS/MPD/FeatureServer/6', 'https://maps2.dcgis.dc.gov/dcgis/rest/services/FEEDS/MPD/FeatureServer/7', 'https://maps2.dcgis.dc.gov/dcgis/rest/services/FEEDS/MPD/FeatureServer/41']
+# Total raw rows: 85,233
+# Normalized unified rows: 85,233
+# Distinct raw OFFENSE values: 9
+# Unmapped row count: 0
+# Unmapped distinct codes: 0
+
+# Raw OFFENSE inventory (counts):
+offense,raw_count,status
+THEFT/OTHER,38063,MAPPED
+THEFT F/AUTO,18815,MAPPED
+MOTOR VEHICLE THEFT,14674,MAPPED
+ROBBERY,6554,MAPPED
+ASSAULT W/DANGEROUS WEAPON,3364,MAPPED
+BURGLARY,2783,MAPPED
+HOMICIDE,554,MAPPED
+SEX ABUSE,413,MAPPED
+ARSON,13,MAPPED

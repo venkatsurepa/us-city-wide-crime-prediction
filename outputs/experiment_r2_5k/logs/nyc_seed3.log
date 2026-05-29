@@ -1,0 +1,75 @@
+21:19:01 | INFO    | 
+======================================================================
+CITY: NYC
+======================================================================
+21:19:01 | INFO    |   v15d feature drops for nyc: none (baseline_14f for all types)
+21:19:02 | INFO    |   loaded 1,426,525 events from ./data/us/nyc/events_v15f.parquet
+21:19:02 | INFO    |   H3 resolution verified: res-9
+21:19:02 | INFO    | 
+  applying taxonomy for nyc (source: us_native_type)
+21:19:02 | INFO    | 
+  filtering types at >= 5,000 events
+21:19:02 | INFO    |   kept 9 types: ['larceny_theft', 'simple_assault', 'drug_weapon_public_order', 'property_destruction_vandalism', 'aggravated_assault', 'motor_vehicle_theft', 'robbery', 'burglary', 'sexual_assault']
+21:19:02 | INFO    |   skipped 2 types: ['arson', 'homicide']
+21:19:02 | INFO    | 
+  checking for partial bins
+21:19:04 | WARNING |   DROPPED partial bins: {35: 1}
+21:19:04 | INFO    |   rows: 1,426,525 -> 1,426,388
+21:19:04 | INFO    |   re-indexed time_bin: 35 bins now [0, 34]
+21:19:04 | INFO    |   time window (monthly): 35 bins
+21:19:04 | INFO    |   split strategy: e3b_interleaved
+21:19:04 | INFO    |     e3b_interleaved: train=18 bins (yrs 1+2 ex-Q4), val=6 bins (Q4 yrs 1+2), test=11 bins (yr 3, partial OK)
+21:19:04 | INFO    |     n_train=18, n_val=6, n_test=11
+21:19:04 | INFO    | 
+  aggregating to monthly (cell, time_bin, type) counts
+21:19:04 | INFO    |   building full grid: 6,472 cells x 35 time bins x 9 types = 2,038,680 rows
+21:19:07 | INFO    |   grid: 2,038,680 rows
+21:19:07 | INFO    |   computing features
+21:26:03 | INFO    |     computing k-ring=1 neighbor sums
+21:26:29 | INFO    |     35,362 k-ring-1 edges, 67,460 k-ring-2 edges
+21:26:56 | INFO    |   saved features_long.parquet (2,038,680 rows)
+21:26:56 | INFO    | 
+  training 9 LGBs sequentially
+21:26:56 | INFO    | 
+  -> larceny_theft
+21:27:21 | INFO    |     saved outputs/experiment_r2_5k/v15f_runs/seed_3/nyc/lgb_models/larceny_theft.txt
+21:27:21 | INFO    |     test_pll = -1.3212, best_iter = 500
+21:27:21 | INFO    | 
+  -> simple_assault
+21:27:45 | INFO    |     saved outputs/experiment_r2_5k/v15f_runs/seed_3/nyc/lgb_models/simple_assault.txt
+21:27:45 | INFO    |     test_pll = -1.3396, best_iter = 500
+21:27:45 | INFO    | 
+  -> drug_weapon_public_order
+21:28:10 | INFO    |     saved outputs/experiment_r2_5k/v15f_runs/seed_3/nyc/lgb_models/drug_weapon_public_order.txt
+21:28:10 | INFO    |     test_pll = -0.7855, best_iter = 500
+21:28:10 | INFO    | 
+  -> property_destruction_vandalism
+21:28:34 | INFO    |     saved outputs/experiment_r2_5k/v15f_runs/seed_3/nyc/lgb_models/property_destruction_vandalism.txt
+21:28:34 | INFO    |     test_pll = -0.7123, best_iter = 500
+21:28:34 | INFO    | 
+  -> aggravated_assault
+21:28:56 | INFO    |     saved outputs/experiment_r2_5k/v15f_runs/seed_3/nyc/lgb_models/aggravated_assault.txt
+21:28:56 | INFO    |     test_pll = -0.5876, best_iter = 500
+21:28:56 | INFO    | 
+  -> motor_vehicle_theft
+21:29:21 | INFO    |     saved outputs/experiment_r2_5k/v15f_runs/seed_3/nyc/lgb_models/motor_vehicle_theft.txt
+21:29:21 | INFO    |     test_pll = -0.4710, best_iter = 500
+21:29:21 | INFO    | 
+  -> robbery
+21:29:43 | INFO    |     saved outputs/experiment_r2_5k/v15f_runs/seed_3/nyc/lgb_models/robbery.txt
+21:29:43 | INFO    |     test_pll = -0.3821, best_iter = 500
+21:29:43 | INFO    | 
+  -> burglary
+21:30:05 | INFO    |     saved outputs/experiment_r2_5k/v15f_runs/seed_3/nyc/lgb_models/burglary.txt
+21:30:05 | INFO    |     test_pll = -0.3653, best_iter = 500
+21:30:05 | INFO    | 
+  -> sexual_assault
+21:30:23 | INFO    |     saved outputs/experiment_r2_5k/v15f_runs/seed_3/nyc/lgb_models/sexual_assault.txt
+21:30:23 | INFO    |     test_pll = -0.0392, best_iter = 500
+21:30:23 | INFO    | 
+  aggregate metrics:
+21:30:23 | INFO    |     event-weighted mean PLL: -1.0695361338975662
+21:30:23 | INFO    |   wrote outputs/experiment_r2_5k/v15f_runs/seed_3/nyc/summary.md
+
+DONE: nyc seed=3 elapsed 681.6s
+output: outputs/experiment_r2_5k/v15f_runs/seed_3/nyc/

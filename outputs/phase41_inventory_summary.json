@@ -1,0 +1,199 @@
+{
+  "n_rows": 47369,
+  "n_cols": 20,
+  "per_city_rows": {
+    "BOS": 1276,
+    "SEA": 2920,
+    "MIN": 1366,
+    "DEN": 3045,
+    "CHI": 5707,
+    "DC": 1716,
+    "SFO": 1406,
+    "PHI": 3529,
+    "DET": 3374,
+    "NYC": 8491,
+    "DAL": 8052,
+    "SAN": 6487
+  },
+  "multi_null_dist": {
+    "0": 32636,
+    "1": 7626,
+    "2": 1432,
+    "3": 814,
+    "4": 297,
+    "5": 4564
+  },
+  "complete_case_rows_for_modeling": 32636,
+  "complete_case_pct": 68.897,
+  "high_collinearity_pairs": [
+    {
+      "a": "pct_nh_white",
+      "b": "pct_minority",
+      "r": -0.99
+    },
+    {
+      "a": "pct_nh_white",
+      "b": "pct_bachelors_plus",
+      "r": 0.738
+    },
+    {
+      "a": "pct_minority",
+      "b": "pct_bachelors_plus",
+      "r": -0.74
+    },
+    {
+      "a": "median_hh_income",
+      "b": "pct_bachelors_plus",
+      "r": 0.756
+    },
+    {
+      "a": "median_hh_income",
+      "b": "median_home_value",
+      "r": 0.756
+    },
+    {
+      "a": "median_hh_income",
+      "b": "adi_natrank",
+      "r": -0.716
+    },
+    {
+      "a": "median_hh_income",
+      "b": "adi_staternk",
+      "r": -0.723
+    },
+    {
+      "a": "pct_bachelors_plus",
+      "b": "adi_natrank",
+      "r": -0.724
+    },
+    {
+      "a": "pct_bachelors_plus",
+      "b": "adi_staternk",
+      "r": -0.75
+    },
+    {
+      "a": "median_home_value",
+      "b": "adi_natrank",
+      "r": -0.8
+    },
+    {
+      "a": "median_home_value",
+      "b": "adi_staternk",
+      "r": -0.715
+    },
+    {
+      "a": "adi_natrank",
+      "b": "adi_staternk",
+      "r": 0.834
+    }
+  ],
+  "moderate_collinearity_pairs": [
+    {
+      "a": "pct_nh_white",
+      "b": "pct_nh_black",
+      "r": -0.637
+    },
+    {
+      "a": "pct_nh_white",
+      "b": "median_hh_income",
+      "r": 0.594
+    },
+    {
+      "a": "pct_nh_white",
+      "b": "median_home_value",
+      "r": 0.503
+    },
+    {
+      "a": "pct_nh_white",
+      "b": "adi_natrank",
+      "r": -0.613
+    },
+    {
+      "a": "pct_nh_white",
+      "b": "adi_staternk",
+      "r": -0.682
+    },
+    {
+      "a": "pct_nh_black",
+      "b": "pct_minority",
+      "r": 0.64
+    },
+    {
+      "a": "pct_nh_black",
+      "b": "adi_natrank",
+      "r": 0.631
+    },
+    {
+      "a": "pct_nh_black",
+      "b": "adi_staternk",
+      "r": 0.602
+    },
+    {
+      "a": "pct_minority",
+      "b": "median_hh_income",
+      "r": -0.597
+    },
+    {
+      "a": "pct_minority",
+      "b": "median_home_value",
+      "r": -0.508
+    },
+    {
+      "a": "pct_minority",
+      "b": "adi_natrank",
+      "r": 0.616
+    },
+    {
+      "a": "pct_minority",
+      "b": "adi_staternk",
+      "r": 0.686
+    },
+    {
+      "a": "median_hh_income",
+      "b": "pct_below_poverty",
+      "r": -0.588
+    },
+    {
+      "a": "pct_below_poverty",
+      "b": "pct_bachelors_plus",
+      "r": -0.502
+    },
+    {
+      "a": "pct_below_poverty",
+      "b": "adi_natrank",
+      "r": 0.581
+    },
+    {
+      "a": "pct_below_poverty",
+      "b": "adi_staternk",
+      "r": 0.567
+    },
+    {
+      "a": "pct_bachelors_plus",
+      "b": "median_home_value",
+      "r": 0.678
+    }
+  ],
+  "vif": {
+    "pct_nh_black": 24.06,
+    "pct_nh_white": 22.5,
+    "pct_hispanic": 15.44,
+    "pct_nh_asian": 6.33,
+    "adi_natrank": 5.64,
+    "adi_staternk": 4.29,
+    "pct_bachelors_plus": 4.17,
+    "median_hh_income": 3.81,
+    "median_home_value": 3.79,
+    "pct_below_poverty": 1.83,
+    "population": 1.14,
+    "total_pop_bg": 1.1
+  },
+  "extreme_pairs_r_gt_0p95": [
+    {
+      "a": "pct_nh_white",
+      "b": "pct_minority",
+      "r": -0.99
+    }
+  ],
+  "elapsed_s": 0.63
+}

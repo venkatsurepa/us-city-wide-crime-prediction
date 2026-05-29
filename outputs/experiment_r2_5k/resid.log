@@ -1,0 +1,2 @@
+run-dir=outputs/experiment_r2_5k/v15f_runs  feature-set=full (20 cols)
+wrote outputs/experiment_r2_5k/residuals_per_cell.parquet  (3,419,844 rows; 81 cells)

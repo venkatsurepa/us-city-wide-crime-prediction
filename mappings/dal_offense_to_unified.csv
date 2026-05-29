@@ -1,0 +1,119 @@
+# Dallas PD nibrs_code -> unified 11-category taxonomy
+# Date: 2026-05-17
+# Phase 2.4 — built at runtime from Socrata qv6i-rri7 groupBy stats.
+#
+# Source: www.dallasopendata.com/resource/qv6i-rri7.json (Police Incidents).
+# Mapping keys on `nibrs_code` — the FBI NIBRS Group A 3-character code
+# (or 90A-Z Group B / 999 sentinel for DPD-internal classifications).
+# DAL publishes raw NIBRS codes via this field, parallel to SAN's
+# ibr_offense field (SAN deferred to Phase 2.5). This makes DAL the
+# second NIBRS-raw-codes city in the cohort (alongside SEA which uses
+# nibrs_offense_code).
+#
+# Inventory (36-month window 2023-05 -> 2026-05): 53 distinct nibrs_code
+# values. Group A codes (09A/09B/09C, 100, 11A-D, 120, 13A/B/C, 200,
+# 210, 220, 23A-H, 240, 250, 26A-G, 270, 280, 290, 35A/B, 370, 39A,
+# 510, 520, 64A/B, 720) all present; Group B codes (90B/C/D/F/G/J/Z)
+# present; 999 (DPD MISCELLANEOUS sentinel) present; ~2,943 rows with
+# nibrs_code IS NULL.
+#
+# Mapping discipline:
+# - Group A in-taxonomy: same disposition as
+#   mappings/nibrs_groupA_to_unified.csv (NIBRS canonical, v2 expansion
+#   2026-05-17).
+# - Group A OOS_spec_omit (operator brief): 100, 210, 250, 26A-G, 270,
+#   280, 370, 510, 64A/B, 720. Same as the NIBRS v2 OMIT block.
+# - Group B (90A-Z): OOS_admin per the NIBRS CSV header policy. NIBRS
+#   Group B is arrest-level-only in the federal spec; DAL publishes it
+#   at incident level, which is a cohort divergence. Treating all Group
+#   B as OOS_admin keeps DAL consistent with SEA / SAN (which publish
+#   Group A only).
+# - 999 (DPD MISCELLANEOUS): OOS_admin per audit-time observation that
+#   the same nibrs=999 code covers both "MISCELLANEOUS" (catch-all,
+#   90,249 rows) AND "TRAFFIC VIOLATION - HAZARDOUS/NON HAZARDOUS"
+#   (7,215 rows combined). Both are administrative.
+# - NULL nibrs_code: ~2,943 rows. NIBRS-unclassified; OOS_admin.
+#
+# Methodology note (§8.X candidate, Phase 2.4): DAL's Group B exposure
+# is a cohort-data-richness opportunity that we are NOT exploiting.
+# The DAL Group B includes 90D (DUI: 3,883 rows), 90J (Trespass: 3,749),
+# 90C (Disorderly Conduct: 1,800) — all of which are public-order in
+# kind and analogous to Group A 35A/35B/39A-C/40A-C which DO map to
+# drug_weapon_public_order. Keeping DAL on the consistent-with-SEA
+# policy avoids a per-city covariate but loses ~14k rows of public-order
+# signal that would otherwise be in-taxonomy. Recorded for methodology
+# paper §8.9 candidate consideration.
+#
+# §4 keyword scan applied at construction: every Group B / 999 row's
+# nibrs_crime string is scanned for in-taxonomy crime keywords (theft,
+# weapon, drug, burglar, robbery, arson, homicide, murder, assault,
+# damage, vandal, narcotic). No matches surface. Mapping is clean at
+# build time.
+#
+# Spatial uncertainty: 30m (point per Phase 0 verification — 9-decimal
+# lat/long via geocoded_column).
+
+dal_nibrs_code,unified_category,rationale
+09A,Homicide,direct (NIBRS Group A)
+09B,Homicide,direct (NIBRS Group A)
+09C,Homicide,direct (NIBRS Group A)
+11A,Sexual assault,direct (NIBRS Group A)
+11B,Sexual assault,direct (NIBRS Group A)
+11C,Sexual assault,direct (NIBRS Group A)
+11D,Sexual assault,direct (NIBRS Group A)
+36A,Sexual assault,direct (NIBRS Group A)
+36B,Sexual assault,direct (NIBRS Group A)
+120,Robbery,direct (NIBRS Group A)
+13A,Aggravated assault,direct (NIBRS Group A)
+13B,Simple assault,direct (NIBRS Group A)
+13C,Simple assault,NIBRS 13C Intimidation -> simple_assault per NIBRS CSV header rationale
+220,Burglary,direct (NIBRS Group A)
+23A,Larceny / theft,direct (NIBRS Group A)
+23B,Larceny / theft,direct (NIBRS Group A)
+23C,Larceny / theft,direct (NIBRS Group A)
+23D,Larceny / theft,direct (NIBRS Group A)
+23E,Larceny / theft,direct (NIBRS Group A)
+23F,Larceny / theft,direct (NIBRS Group A)
+23G,Larceny / theft,direct (NIBRS Group A)
+23H,Larceny / theft,direct (NIBRS Group A)
+240,Motor vehicle theft,direct (NIBRS Group A)
+200,Arson,direct (NIBRS Group A)
+290,Property destruction / vandalism,direct (NIBRS Group A)
+35A,Drug / weapon / public order,direct (NIBRS Group A)
+35B,Drug / weapon / public order,direct (NIBRS Group A)
+520,Drug / weapon / public order,direct (NIBRS Group A)
+40A,Drug / weapon / public order,direct (NIBRS Group A)
+40B,Drug / weapon / public order,direct (NIBRS Group A)
+40C,Drug / weapon / public order,direct (NIBRS Group A)
+39A,Drug / weapon / public order,direct (NIBRS Group A)
+39B,Drug / weapon / public order,direct (NIBRS Group A)
+39C,Drug / weapon / public order,direct (NIBRS Group A)
+100,OOS_spec_omit,operator-spec OMIT (NIBRS v2 expansion 2026-05-17)
+210,OOS_spec_omit,operator-spec OMIT (NIBRS v2 expansion 2026-05-17)
+250,OOS_spec_omit,operator-spec OMIT (NIBRS v2 expansion 2026-05-17)
+26A,OOS_spec_omit,operator-spec OMIT (NIBRS v2 expansion 2026-05-17)
+26B,OOS_spec_omit,operator-spec OMIT (NIBRS v2 expansion 2026-05-17)
+26C,OOS_spec_omit,operator-spec OMIT (NIBRS v2 expansion 2026-05-17)
+26D,OOS_spec_omit,operator-spec OMIT (NIBRS v2 expansion 2026-05-17)
+26E,OOS_spec_omit,operator-spec OMIT (NIBRS v2 expansion 2026-05-17)
+26F,OOS_spec_omit,operator-spec OMIT (NIBRS v2 expansion 2026-05-17)
+26G,OOS_spec_omit,operator-spec OMIT (NIBRS v2 expansion 2026-05-17)
+270,OOS_spec_omit,operator-spec OMIT (NIBRS v2 expansion 2026-05-17)
+280,OOS_spec_omit,operator-spec OMIT (NIBRS v2 expansion 2026-05-17)
+370,OOS_spec_omit,operator-spec OMIT (NIBRS v2 expansion 2026-05-17)
+510,OOS_spec_omit,operator-spec OMIT (NIBRS v2 expansion 2026-05-17)
+64A,OOS_spec_omit,operator-spec OMIT (NIBRS v2 expansion 2026-05-17)
+64B,OOS_spec_omit,operator-spec OMIT (NIBRS v2 expansion 2026-05-17)
+720,OOS_spec_omit,operator-spec OMIT (NIBRS v2 expansion 2026-05-17)
+90A,OOS_admin,NIBRS Group B (arrest-only per federal spec); DAL exposes at incident level but treated as admin for cohort consistency
+90B,OOS_admin,NIBRS Group B (curfew/loitering/vagrancy); same rationale
+90C,OOS_admin,NIBRS Group B (disorderly conduct); same rationale
+90D,OOS_admin,NIBRS Group B (DUI); same rationale
+90E,OOS_admin,NIBRS Group B (drunkenness); same rationale
+90F,OOS_admin,NIBRS Group B (family offenses nonviolent); same rationale
+90G,OOS_admin,NIBRS Group B (liquor law); same rationale
+90H,OOS_admin,NIBRS Group B (peeping tom); same rationale
+90I,OOS_admin,NIBRS Group B (runaway); same rationale
+90J,OOS_admin,NIBRS Group B (trespass of real property); same rationale
+90Z,OOS_admin,NIBRS Group B all-other-offenses catch-all; covers DPD MISCELLANEOUS + PUBLIC INTOXICATION sub-buckets at incident level
+999,OOS_admin,DPD MISCELLANEOUS sentinel + TRAFFIC VIOLATION variants; administrative

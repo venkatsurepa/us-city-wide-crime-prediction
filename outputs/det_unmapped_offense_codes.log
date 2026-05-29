@@ -1,0 +1,44 @@
+# Detroit DPD unmapped offense_category inventory
+# Window: 2023-04-11T00:00:00+00:00 -> 2026-05-01T00:00:00+00:00
+# FeatureServer base: https://services2.arcgis.com/qvkbeam7Wirps6zC/arcgis/rest/services
+# Layers fetched: ['https://services2.arcgis.com/qvkbeam7Wirps6zC/arcgis/rest/services/RMS_Crime_Incidents_2023/FeatureServer/0', 'https://services2.arcgis.com/qvkbeam7Wirps6zC/arcgis/rest/services/RMS_Crime_Incidents_2024/FeatureServer/0', 'https://services2.arcgis.com/qvkbeam7Wirps6zC/arcgis/rest/services/RMS_Crime_Incidents_2025/FeatureServer/0', 'https://services2.arcgis.com/qvkbeam7Wirps6zC/arcgis/rest/services/RMS_Crime_Incidents_2026/FeatureServer/0']
+# Total raw rows: 266,987
+# Normalized unified rows: 216,961
+# Distinct raw offense_category values: 32
+# Unmapped row count: 49,514
+# Unmapped distinct categories: 13
+
+# Raw offense_category inventory (counts):
+offense_category,raw_count,status
+ASSAULT,52225,MAPPED
+LARCENY,38453,MAPPED
+DAMAGE TO PROPERTY,35638,MAPPED
+FRAUD,24324,UNMAPPED_OR_OOS
+AGGRAVATED ASSAULT,24312,MAPPED
+STOLEN VEHICLE,23848,MAPPED
+BURGLARY,16750,MAPPED
+WEAPONS OFFENSES,10193,MAPPED
+STOLEN PROPERTY,7891,UNMAPPED_OR_OOS
+OBSTRUCTING THE POLICE,5467,UNMAPPED_OR_OOS
+ROBBERY,3818,MAPPED
+RUNAWAY,3144,UNMAPPED_OR_OOS
+DANGEROUS DRUGS,2984,MAPPED
+OBSTRUCTING JUDICIARY,2913,UNMAPPED_OR_OOS
+SEX OFFENSES,2669,MAPPED
+FAMILY OFFENSE,2435,UNMAPPED_OR_OOS
+SEXUAL ASSAULT,1862,MAPPED
+OUIL,1496,MAPPED
+ARSON,1455,MAPPED
+OTHER,872,UNMAPPED_OR_OOS
+DISORDERLY CONDUCT,859,MAPPED
+HOMICIDE,681,MAPPED
+INVASION OF PRIVACY -OTHER,669,UNMAPPED_OR_OOS
+KIDNAPPING,565,UNMAPPED_OR_OOS
+FORGERY,488,UNMAPPED_OR_OOS
+EXTORTION,275,UNMAPPED_OR_OOS
+MISCELLANEOUS,240,UNMAPPED_OR_OOS
+HEALTH AND SAFETY,231,UNMAPPED_OR_OOS
+LIQUOR,118,MAPPED
+JUSTIFIABLE HOMICIDE,63,MAPPED
+SOLICITATION,43,MAPPED
+GAMBLING,6,MAPPED

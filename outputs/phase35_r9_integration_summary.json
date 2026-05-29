@@ -1,0 +1,211 @@
+{
+  "phase": "3.5",
+  "status": "COMPLETE",
+  "closure_date": "2026-05-19",
+  "window_start_utc": "2023-05-01T00:00:00Z",
+  "window_end_exclusive_utc": "2026-05-01T00:00:00Z",
+  "window_months": 36,
+  "cohort_cities": 12,
+  "methodology_decisions": {
+    "D-1": "r9-cell coverage = geometry-driven (centroid in cohort BG); zero-event cells kept",
+    "D-2": "centroid attribution default; area-weighted overlay for 34 boundary-straddle BGs",
+    "D-3": "Kontur per-r9 population used directly; no re-aggregation",
+    "D-4": "ADI suppression: centroid propagates parent flag; area-weighted = partial_suppression flag",
+    "D-5": "event aggregation = monthly per (h3_r9, year_month, type_unified), sparse"
+  },
+  "totals": {
+    "cohort_r9_cells": 47369,
+    "centroid_attribution_cells": 46372,
+    "area_weighted_cells": 997,
+    "events_monthly_rows": 1882711,
+    "events_monthly_event_count_sum": 3864768,
+    "cohort_total_population": 19311749,
+    "adi_suppressed_cells_total": 7224,
+    "adi_suppression_pct_cohort": 15.250480271907788
+  },
+  "cross_checks": {
+    "per_city_cell_delta_max_pct": 0.0,
+    "per_city_pop_delta_max_pct": 0.0,
+    "event_window_to_cohort_drop_pct": 0.7834088605606163,
+    "event_raw_to_cohort_drop_pct": 2.627747340998447
+  },
+  "stop_conditions": {
+    "1_event_aggregation_drop_under_5pct": "PASS",
+    "2_per_city_cell_dev_under_5pct": "PASS",
+    "3_per_city_adi_null_under_20pct": "RE-CLASSIFIED (institutional-density informative pattern, 2026-05-19 operator decision)",
+    "4_per_city_no_parent_under_5pct": "PASS",
+    "5_parquet_size_under_500mb_and_2gb": "PASS"
+  },
+  "per_city": [
+    {
+      "city_id": "BOS",
+      "r9_cells": 1276,
+      "expected_cells_phase32": 1276,
+      "cell_delta_pct": 0.0,
+      "population_kontur": 604721,
+      "expected_pop_phase32": 604721,
+      "pop_delta_pct": 0.0,
+      "events_36mo": 89908,
+      "area_weighted_cells": 0,
+      "adi_suppressed_cells": 352,
+      "adi_suppression_pct": 27.586206896551722
+    },
+    {
+      "city_id": "CHI",
+      "r9_cells": 5707,
+      "expected_cells_phase32": 5707,
+      "cell_delta_pct": 0.0,
+      "population_kontur": 2647150,
+      "expected_pop_phase32": 2647150,
+      "pop_delta_pct": 0.0,
+      "events_36mo": 665146,
+      "area_weighted_cells": 189,
+      "adi_suppressed_cells": 341,
+      "adi_suppression_pct": 5.975118275801647
+    },
+    {
+      "city_id": "DAL",
+      "r9_cells": 8052,
+      "expected_cells_phase32": 8052,
+      "cell_delta_pct": 0.0,
+      "population_kontur": 1291486,
+      "expected_pop_phase32": 1291486,
+      "pop_delta_pct": 0.0,
+      "events_36mo": 256529,
+      "area_weighted_cells": 150,
+      "adi_suppressed_cells": 374,
+      "adi_suppression_pct": 4.644808743169399
+    },
+    {
+      "city_id": "DC",
+      "r9_cells": 1716,
+      "expected_cells_phase32": 1716,
+      "cell_delta_pct": 0.0,
+      "population_kontur": 615323,
+      "expected_pop_phase32": 615323,
+      "pop_delta_pct": 0.0,
+      "events_36mo": 81905,
+      "area_weighted_cells": 0,
+      "adi_suppressed_cells": 267,
+      "adi_suppression_pct": 15.55944055944056
+    },
+    {
+      "city_id": "DEN",
+      "r9_cells": 3045,
+      "expected_cells_phase32": 3045,
+      "cell_delta_pct": 0.0,
+      "population_kontur": 622644,
+      "expected_pop_phase32": 622644,
+      "pop_delta_pct": 0.0,
+      "events_36mo": 176339,
+      "area_weighted_cells": 26,
+      "adi_suppressed_cells": 605,
+      "adi_suppression_pct": 19.868637110016422
+    },
+    {
+      "city_id": "DET",
+      "r9_cells": 3374,
+      "expected_cells_phase32": 3374,
+      "cell_delta_pct": 0.0,
+      "population_kontur": 612355,
+      "expected_pop_phase32": 612355,
+      "pop_delta_pct": 0.0,
+      "events_36mo": 209415,
+      "area_weighted_cells": 0,
+      "adi_suppressed_cells": 312,
+      "adi_suppression_pct": 9.247184350918792
+    },
+    {
+      "city_id": "MIN",
+      "r9_cells": 1366,
+      "expected_cells_phase32": 1366,
+      "cell_delta_pct": 0.0,
+      "population_kontur": 382788,
+      "expected_pop_phase32": 382788,
+      "pop_delta_pct": 0.0,
+      "events_36mo": 72270,
+      "area_weighted_cells": 0,
+      "adi_suppressed_cells": 90,
+      "adi_suppression_pct": 6.588579795021962
+    },
+    {
+      "city_id": "NYC",
+      "r9_cells": 8491,
+      "expected_cells_phase32": 8491,
+      "cell_delta_pct": 0.0,
+      "population_kontur": 8185809,
+      "expected_pop_phase32": 8185809,
+      "pop_delta_pct": 0.0,
+      "events_36mo": 1426039,
+      "area_weighted_cells": 0,
+      "adi_suppressed_cells": 2781,
+      "adi_suppression_pct": 32.752325992227064
+    },
+    {
+      "city_id": "PHI",
+      "r9_cells": 3529,
+      "expected_cells_phase32": 3529,
+      "cell_delta_pct": 0.0,
+      "population_kontur": 1481277,
+      "expected_pop_phase32": 1481277,
+      "pop_delta_pct": 0.0,
+      "events_36mo": 383807,
+      "area_weighted_cells": 0,
+      "adi_suppressed_cells": 832,
+      "adi_suppression_pct": 23.576083876452252
+    },
+    {
+      "city_id": "SAN",
+      "r9_cells": 6487,
+      "expected_cells_phase32": 6487,
+      "cell_delta_pct": 0.0,
+      "population_kontur": 1405721,
+      "expected_pop_phase32": 1405721,
+      "pop_delta_pct": 0.0,
+      "events_36mo": 152269,
+      "area_weighted_cells": 431,
+      "adi_suppressed_cells": 820,
+      "adi_suppression_pct": 12.640665947279173
+    },
+    {
+      "city_id": "SEA",
+      "r9_cells": 2920,
+      "expected_cells_phase32": 2920,
+      "cell_delta_pct": 0.0,
+      "population_kontur": 649849,
+      "expected_pop_phase32": 649849,
+      "pop_delta_pct": 0.0,
+      "events_36mo": 164148,
+      "area_weighted_cells": 201,
+      "adi_suppressed_cells": 210,
+      "adi_suppression_pct": 7.191780821917808
+    },
+    {
+      "city_id": "SFO",
+      "r9_cells": 1406,
+      "expected_cells_phase32": 1406,
+      "cell_delta_pct": 0.0,
+      "population_kontur": 812626,
+      "expected_pop_phase32": 812626,
+      "pop_delta_pct": 0.0,
+      "events_36mo": 186993,
+      "area_weighted_cells": 0,
+      "adi_suppressed_cells": 240,
+      "adi_suppression_pct": 17.069701280227594
+    }
+  ],
+  "file_manifest": {
+    "features_parquet": {
+      "path": "data/us/r9_cells/features.parquet",
+      "size_bytes": 1581394,
+      "sha256": "040d4e4364d7ff80c7a583fa3cda825ea57a45e951afcb32b6273d3944936f97",
+      "rows": 47369
+    },
+    "events_monthly_parquet": {
+      "path": "data/us/r9_cells/events_monthly.parquet",
+      "size_bytes": 3265482,
+      "sha256": "582b9a7574c1aeb02d2e106440998877a273c4cd390bc8138093248b94d5870a",
+      "rows": 1882711
+    }
+  }
+}

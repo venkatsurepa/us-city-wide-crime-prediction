@@ -1,0 +1,69 @@
+21:50:14 | INFO    | 
+======================================================================
+CITY: SFO
+======================================================================
+21:50:14 | INFO    |   v15d feature drops for sfo: none (baseline_14f for all types)
+21:50:14 | INFO    |   loaded 187,093 events from ./data/us/sfo/events_v15f.parquet
+21:50:14 | INFO    |   H3 resolution verified: res-9
+21:50:14 | INFO    | 
+  applying taxonomy for sfo (source: us_native_type)
+21:50:14 | INFO    | 
+  filtering types at >= 2,500 events
+21:50:14 | INFO    |   kept 8 types: ['larceny_theft', 'drug_weapon_public_order', 'property_destruction_vandalism', 'motor_vehicle_theft', 'burglary', 'simple_assault', 'aggravated_assault', 'robbery']
+21:50:14 | INFO    |   skipped 3 types: ['arson', 'sexual_assault', 'homicide']
+21:50:14 | INFO    | 
+  checking for partial bins
+21:50:14 | INFO    |   no partial bins detected
+21:50:14 | INFO    |   time window (monthly): 36 bins
+21:50:14 | INFO    |   split strategy: e3b_interleaved
+21:50:14 | INFO    |     e3b_interleaved: train=18 bins (yrs 1+2 ex-Q4), val=6 bins (Q4 yrs 1+2), test=12 bins (yr 3, partial OK)
+21:50:14 | INFO    |     n_train=18, n_val=6, n_test=12
+21:50:14 | INFO    | 
+  aggregating to monthly (cell, time_bin, type) counts
+21:50:14 | INFO    |   building full grid: 977 cells x 36 time bins x 8 types = 281,376 rows
+21:50:14 | INFO    |   grid: 281,376 rows
+21:50:14 | INFO    |   computing features
+21:51:23 | INFO    |     computing k-ring=1 neighbor sums
+21:51:23 | INFO    |     5,312 k-ring-1 edges, 10,132 k-ring-2 edges
+21:51:26 | INFO    |   saved features_long.parquet (281,376 rows)
+21:51:26 | INFO    | 
+  training 8 LGBs sequentially
+21:51:26 | INFO    | 
+  -> larceny_theft
+21:51:39 | INFO    |     saved outputs/experiment_r2_2_5k/v15f_runs/seed_3/sfo/lgb_models/larceny_theft.txt
+21:51:39 | INFO    |     test_pll = -1.2913, best_iter = 497
+21:51:39 | INFO    | 
+  -> drug_weapon_public_order
+21:51:51 | INFO    |     saved outputs/experiment_r2_2_5k/v15f_runs/seed_3/sfo/lgb_models/drug_weapon_public_order.txt
+21:51:51 | INFO    |     test_pll = -0.7328, best_iter = 495
+21:51:51 | INFO    | 
+  -> property_destruction_vandalism
+21:52:06 | INFO    |     saved outputs/experiment_r2_2_5k/v15f_runs/seed_3/sfo/lgb_models/property_destruction_vandalism.txt
+21:52:06 | INFO    |     test_pll = -0.7595, best_iter = 500
+21:52:06 | INFO    | 
+  -> motor_vehicle_theft
+21:52:17 | INFO    |     saved outputs/experiment_r2_2_5k/v15f_runs/seed_3/sfo/lgb_models/motor_vehicle_theft.txt
+21:52:17 | INFO    |     test_pll = -0.6554, best_iter = 494
+21:52:17 | INFO    | 
+  -> burglary
+21:52:29 | INFO    |     saved outputs/experiment_r2_2_5k/v15f_runs/seed_3/sfo/lgb_models/burglary.txt
+21:52:29 | INFO    |     test_pll = -0.6754, best_iter = 494
+21:52:29 | INFO    | 
+  -> simple_assault
+21:52:42 | INFO    |     saved outputs/experiment_r2_2_5k/v15f_runs/seed_3/sfo/lgb_models/simple_assault.txt
+21:52:42 | INFO    |     test_pll = -0.5768, best_iter = 494
+21:52:42 | INFO    | 
+  -> aggravated_assault
+21:52:53 | INFO    |     saved outputs/experiment_r2_2_5k/v15f_runs/seed_3/sfo/lgb_models/aggravated_assault.txt
+21:52:53 | INFO    |     test_pll = -0.3884, best_iter = 500
+21:52:53 | INFO    | 
+  -> robbery
+21:53:03 | INFO    |     saved outputs/experiment_r2_2_5k/v15f_runs/seed_3/sfo/lgb_models/robbery.txt
+21:53:03 | INFO    |     test_pll = -0.3074, best_iter = 500
+21:53:03 | INFO    | 
+  aggregate metrics:
+21:53:03 | INFO    |     event-weighted mean PLL: -0.8726133656545222
+21:53:03 | INFO    |   wrote outputs/experiment_r2_2_5k/v15f_runs/seed_3/sfo/summary.md
+
+DONE: sfo seed=3 elapsed 169.8s
+output: outputs/experiment_r2_2_5k/v15f_runs/seed_3/sfo/

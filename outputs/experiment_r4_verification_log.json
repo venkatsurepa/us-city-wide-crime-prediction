@@ -1,0 +1,182 @@
+{
+  "tolerance_abs": 0.005,
+  "n_entries": 25,
+  "n_failed": 0,
+  "entries": [
+    {
+      "name": "r4a:drug_weapon_public_order:calibration_ratio_mean",
+      "source_value": 1.0273504031242917,
+      "rederived_value": 1.0273504031242917,
+      "abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "name": "r4a:drug_weapon_public_order:n_test_events",
+      "source_value": 2343.0,
+      "rederived_value": 2343.0,
+      "abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "name": "r4a:larceny_theft:calibration_ratio_mean",
+      "source_value": 0.9261482426277959,
+      "rederived_value": 0.9261482426277959,
+      "abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "name": "r4a:larceny_theft:n_test_events",
+      "source_value": 4194.0,
+      "rederived_value": 4194.0,
+      "abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "name": "r4a:motor_vehicle_theft:calibration_ratio_mean",
+      "source_value": 0.794895227936423,
+      "rederived_value": 0.794895227936423,
+      "abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "name": "r4a:motor_vehicle_theft:n_test_events",
+      "source_value": 1190.0,
+      "rederived_value": 1190.0,
+      "abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "name": "r4a:property_destruction_vandalism:calibration_ratio_mean",
+      "source_value": 0.8954050330213384,
+      "rederived_value": 0.8954050330213384,
+      "abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "name": "r4a:property_destruction_vandalism:n_test_events",
+      "source_value": 1604.0,
+      "rederived_value": 1604.0,
+      "abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "name": "r4a:simple_assault:calibration_ratio_mean",
+      "source_value": 1.0412671277131884,
+      "rederived_value": 1.0412671277131884,
+      "abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "name": "r4a:simple_assault:n_test_events",
+      "source_value": 4832.0,
+      "rederived_value": 4832.0,
+      "abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "name": "r4b:pct_nh_black:overall_slope",
+      "source_value": 0.00035856362728022587,
+      "rederived_value": 0.00035856362728022587,
+      "abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "name": "r4b:pct_hispanic:overall_slope",
+      "source_value": 0.00857382555912292,
+      "rederived_value": 0.00857382555912292,
+      "abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "name": "r4b:pct_nh_asian:overall_slope",
+      "source_value": -0.005347305430322795,
+      "rederived_value": -0.005347305430322795,
+      "abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "name": "r4b:adi_natrank:overall_slope",
+      "source_value": -0.003588564707037313,
+      "rederived_value": -0.003588564707037313,
+      "abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "name": "r4b:median_hh_income:overall_slope",
+      "source_value": 0.005075528913172241,
+      "rederived_value": 0.005075528913172241,
+      "abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "name": "r4c:drug_weapon_public_order:mean_calibration",
+      "source_value": 0.9314665233986671,
+      "rederived_value": 0.9314665233986671,
+      "abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "name": "r4c:drug_weapon_public_order:pct_score_2_or_higher",
+      "source_value": 12.5,
+      "rederived_value": 12.5,
+      "abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "name": "r4c:larceny_theft:mean_calibration",
+      "source_value": 0.7758730718658561,
+      "rederived_value": 0.7758730718658561,
+      "abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "name": "r4c:larceny_theft:pct_score_2_or_higher",
+      "source_value": 33.33333333333333,
+      "rederived_value": 33.33333333333333,
+      "abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "name": "r4c:motor_vehicle_theft:mean_calibration",
+      "source_value": 0.4471992499376624,
+      "rederived_value": 0.4471992499376624,
+      "abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "name": "r4c:motor_vehicle_theft:pct_score_2_or_higher",
+      "source_value": 100.0,
+      "rederived_value": 100.0,
+      "abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "name": "r4c:property_destruction_vandalism:mean_calibration",
+      "source_value": 0.6183354762396227,
+      "rederived_value": 0.6183354762396227,
+      "abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "name": "r4c:property_destruction_vandalism:pct_score_2_or_higher",
+      "source_value": 70.0,
+      "rederived_value": 70.0,
+      "abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "name": "r4c:simple_assault:mean_calibration",
+      "source_value": 1.232197772699374,
+      "rederived_value": 1.232197772699374,
+      "abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "name": "r4c:simple_assault:pct_score_2_or_higher",
+      "source_value": 40.0,
+      "rederived_value": 40.0,
+      "abs_diff": 0.0,
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+# Four-city Boston paper `original_category` -> unified 11-axis taxonomy
+# Date: 2026-05-15
+# Phase 1 re-derivation gate: re-derive the D4 reference under the same
+# unified->K5 mapping path the US adapter uses, so smoke-test and D4
+# reference can be CI-compared apples-to-apples.
+#
+# Source vocabulary: distinct values of `original_category` in
+# ../data/boston/events.parquet (58 distinct buckets aggregated by the
+# four-city paper's pipeline from raw BPD OFFENSE_CODE descriptions).
+#
+# Target vocabulary (11 unified slugs): homicide, sexual_assault, robbery,
+#   aggravated_assault, simple_assault, burglary, larceny_theft,
+#   motor_vehicle_theft, arson, property_destruction_vandalism,
+#   drug_weapon_public_order.
+# Out-of-scope tags (drop these rows like the BOS adapter drops bucket A/B/C):
+#   OOS_admin       -- administrative/operational (Bucket A of bos_unmapped_decomposition.md)
+#   OOS_spec_omit   -- operator-spec OMIT (Bucket B: fraud/forgery/extortion/...)
+#
+# Cross-reference: each four-city description was matched to its underlying
+# BPD codes in mappings/boston_rms_to_unified.csv where possible (direct
+# string match on bpd_offense_description). Where no direct BPD-code match
+# existed (aggregated four-city descriptions), classification follows the
+# OOS rules from outputs/bos_unmapped_decomposition.md (Bucket A keyword
+# list and Bucket B operator-spec OMIT list).
+#
+# Sexual assault: absent from four-city Boston parquet (BPD privacy mask
+# excludes rape/sex-offense rows from public release). Not represented
+# in this mapping.
+original_category,unified_category,rationale
+M/V - LEAVING SCENE - PROPERTY DAMAGE,property_destruction_vandalism,BPD codes 2907/3831 map to property_destruction_vandalism in boston_rms_to_unified.csv; same semantic in unified taxonomy
+LARCENY SHOPLIFTING,larceny_theft,BPD 613 -> Larceny / theft (direct match)
+ASSAULT - SIMPLE,simple_assault,BPD 801 -> Simple assault (direct match)
+VANDALISM,property_destruction_vandalism,BPD 1402 -> Property destruction / vandalism (direct match)
+DRUGS - POSSESSION/ SALE/ MANUFACTURING/ USE,drug_weapon_public_order,BPD 1831/1832/1810/1815/... aggregated bucket; all in Drug / weapon / public order
+LARCENY THEFT FROM BUILDING,larceny_theft,BPD 617 -> Larceny / theft (direct match)
+LARCENY THEFT FROM MV - NON-ACCESSORY,larceny_theft,BPD 614 -> Larceny / theft (direct match)
+THREATS TO DO BODILY HARM,simple_assault,BPD 2647 -> Simple assault (direct match)
+LARCENY ALL OTHERS,larceny_theft,BPD 619 -> Larceny / theft (direct match)
+ASSAULT - AGGRAVATED,aggravated_assault,Aggregated bucket of BPD 401/402/403 (ASSAULT & BATTERY D/W) -> Aggravated assault
+VAL - VIOLATION OF AUTO LAW,OOS_admin,BPD 2905/2914 = Bucket C in bos_unmapped_decomposition.md; admin/non-unified (traffic-law violations outside the 11-axis crime taxonomy)
+HARASSMENT/ CRIMINAL HARASSMENT,simple_assault,BPD 2629 (HARASSMENT) / 2670 (CRIMINAL HARASSMENT) -> Simple assault (direct match)
+FRAUD - FALSE PRETENSE / SCHEME,OOS_spec_omit,BPD 1102 = Bucket B operator-spec OMIT in bos_unmapped_decomposition.md
+AUTO THEFT,motor_vehicle_theft,BPD 724 -> Motor vehicle theft (direct match)
+ROBBERY,robbery,Aggregated bucket of BPD 301/311/351/... -> Robbery (direct match on tokens)
+BURGLARY - RESIDENTIAL,burglary,Aggregated bucket of BPD 510/512/520/522/527/... -> Burglary
+LARCENY THEFT OF BICYCLE,larceny_theft,BPD 616 -> Larceny / theft (direct match)
+FRAUD - CREDIT CARD / ATM FRAUD,OOS_spec_omit,BPD 1106 = Bucket B operator-spec OMIT
+TRESPASSING,drug_weapon_public_order,BPD 2610 -> Drug / weapon / public order (direct match)
+VAL - OPERATING AFTER REV/SUSP.,OOS_admin,BPD 2914-family VAL = Bucket C admin (not a unified-taxonomy crime)
+BURGLARY - COMMERICAL,burglary,Aggregated bucket of BPD 530/540/541/542/... -> Burglary
+LANDLORD - TENANT,OOS_admin,Bucket A admin/operational per bos_unmapped_decomposition.md classification rule (LANDLORD-TENANT keyword)
+FORGERY / COUNTERFEITING,OOS_spec_omit,BPD 1001 = Bucket B operator-spec OMIT
+M/V - LEAVING SCENE - PERSONAL INJURY,property_destruction_vandalism,Matched by analogy to M/V LEAVING SCENE PROPERTY DAMAGE (both leaving-scene aftermath events); upstream rms_to_unified.csv pattern places M/V LEAVING SCENE under property_destruction_vandalism
+LICENSE PREMISE VIOLATION,drug_weapon_public_order,Liquor-license/premise codes (2201/2202/2204 family); rms_to_unified.csv places these in Drug / weapon / public order
+WEAPON VIOLATION - CARRY/ POSSESSING/ SALE/ TRAFFICKING/ OTHER,drug_weapon_public_order,BPD 1501/1502/1503/1504/1510 -> Drug / weapon / public order
+AUTO THEFT - MOTORCYCLE / SCOOTER,motor_vehicle_theft,BPD 706 -> Motor vehicle theft (direct match)
+LARCENY THEFT OF MV PARTS & ACCESSORIES,larceny_theft,BPD 615 -> Larceny / theft (direct match)
+FRAUD - WIRE,OOS_spec_omit,BPD 1109 = Bucket B operator-spec OMIT
+FRAUD - IMPERSONATION,OOS_spec_omit,BPD 1107 = Bucket B operator-spec OMIT
+DISTURBING THE PEACE/ DISORDERLY CONDUCT/ GATHERING CAUSING ANNOYANCE/ NOISY PAR,drug_weapon_public_order,BPD 2403/2405 -> Drug / weapon / public order
+STOLEN PROPERTY - BUYING / RECEIVING / POSSESSING,OOS_spec_omit,BPD 1300 = Bucket B operator-spec OMIT (STOLEN PROPERTY)
+EXTORTION OR BLACKMAIL,OOS_spec_omit,BPD 2604 = Bucket B operator-spec OMIT
+VIOLATION - CITY ORDINANCE,OOS_admin,BPD 2657 = Bucket C admin (municipal-code violation outside unified crime taxonomy)
+OPERATING UNDER THE INFLUENCE (OUI) ALCOHOL,drug_weapon_public_order,BPD 2101 -> Drug / weapon / public order (direct match)
+LIQUOR/ALCOHOL - DRINKING IN PUBLIC,drug_weapon_public_order,BPD 2646 -> Drug / weapon / public order (direct match)
+NOISY PARTY/RADIO-NO ARREST,drug_weapon_public_order,Disorderly-conduct family; rms_to_unified.csv places DISTURBING THE PEACE codes in Drug / weapon / public order
+AUTO THEFT - LEASED/RENTED VEHICLE,motor_vehicle_theft,BPD 727 -> Motor vehicle theft (direct match)
+VAL - OPERATING W/O AUTHORIZATION LAWFUL,OOS_admin,BPD 2914 = Bucket C admin
+LARCENY PICK-POCKET,larceny_theft,BPD 611 -> Larceny / theft (direct match)
+FRAUD - WELFARE,OOS_spec_omit,BPD 1108 = Bucket B operator-spec OMIT
+EMBEZZLEMENT,OOS_spec_omit,BPD 1201 = Bucket B operator-spec OMIT
+GRAFFITI,property_destruction_vandalism,BPD 1415 -> Property destruction / vandalism (direct match)
+HARBOR INCIDENT / VIOLATION,OOS_admin,BPD 3116 = Bucket C admin (harbor/maritime incidents outside unified taxonomy)
+LIQUOR LAW VIOLATION,drug_weapon_public_order,BPD 2204 -> Drug / weapon / public order (direct match)
+AFFRAY,OOS_admin,BPD 2401 = Bucket C admin (public brawl outside unified taxonomy; close to simple_assault semantically but operator policy treats as administrative)
+OTHER OFFENSE,OOS_admin,BPD 2660 = Bucket C admin (unspecified residual)
+"MURDER, NON-NEGLIGENT MANSLAUGHTER",homicide,BPD 111 -> Homicide (direct match; 79-event clean variant)
+EVADING FARE,OOS_admin,BPD 2632 = Bucket C admin (transit fare evasion outside unified taxonomy)
+BOMB THREAT,simple_assault,BPD 2648 -> Simple assault (direct match; threats family)
+ANIMAL ABUSE,OOS_spec_omit,BPD 2613 = Bucket B operator-spec OMIT (ANIMAL ABUSE)
+ARSON,arson,BPD 900 -> Arson (direct match)
+LARCENY PURSE SNATCH - NO FORCE,larceny_theft,BPD 612 -> Larceny / theft (direct match)
+DRUGS - POSSESSION OF DRUG PARAPHANALIA,drug_weapon_public_order,BPD 1825 -> Drug / weapon / public order (direct match)
+BREAKING AND ENTERING (B&E) MOTOR VEHICLE,burglary,B&E semantically = burglary (forcible entry); all B&E codes 510-547 in rms_to_unified.csv map to Burglary
+INTIMIDATING WITNESS,simple_assault,BPD 3170 -> Simple assault (direct match)
+"MURDER, NON-NEGLIGIENT MANSLAUGHTER",homicide,BPD 111 -> Homicide (direct match; spelling variant)
+Justifiable Homicide,homicide,BPD 990 = Bucket C-flagged HOMICIDE per bos_unmapped_decomposition.md; legally justified homicide is still a homicide event for spatial-temporal modeling

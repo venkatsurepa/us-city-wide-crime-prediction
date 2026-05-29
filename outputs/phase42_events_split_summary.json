@@ -1,0 +1,134 @@
+{
+  "window": [
+    "2023-05-01 00:00:00+00:00",
+    "2026-05-01 00:00:00+00:00"
+  ],
+  "split_definition": {
+    "train": "[2023-05-01, 2024-05-01) \u222a [2024-05-01, 2025-05-01), minus Q4 of each year",
+    "val": "Q4 of yr 1 [2023-10-01, 2024-01-01) \u222a Q4 of yr 2 [2024-10-01, 2025-01-01)",
+    "test": "[2025-05-01, 2026-05-01)"
+  },
+  "per_city": {
+    "BOS": {
+      "raw": 90492,
+      "kept_in_window": 90492,
+      "train": 45920,
+      "val": 15857,
+      "test": 28715,
+      "dup_triples": 621,
+      "size_bytes": 996901
+    },
+    "SEA": {
+      "raw": 168431,
+      "kept_in_window": 165242,
+      "train": 83827,
+      "val": 30057,
+      "test": 51358,
+      "dup_triples": 1764,
+      "size_bytes": 1397362
+    },
+    "MIN": {
+      "raw": 74247,
+      "kept_in_window": 72418,
+      "train": 37215,
+      "val": 12430,
+      "test": 22773,
+      "dup_triples": 258,
+      "size_bytes": 740051
+    },
+    "DEN": {
+      "raw": 185596,
+      "kept_in_window": 181158,
+      "train": 93477,
+      "val": 31639,
+      "test": 56042,
+      "dup_triples": 5640,
+      "size_bytes": 1693216
+    },
+    "CHI": {
+      "raw": 690504,
+      "kept_in_window": 678024,
+      "train": 349389,
+      "val": 115636,
+      "test": 212999,
+      "dup_triples": 3352,
+      "size_bytes": 4563094
+    },
+    "DC": {
+      "raw": 85233,
+      "kept_in_window": 83198,
+      "train": 44998,
+      "val": 16331,
+      "test": 21869,
+      "dup_triples": 171,
+      "size_bytes": 931033
+    },
+    "SFO": {
+      "raw": 191457,
+      "kept_in_window": 187093,
+      "train": 103787,
+      "val": 32022,
+      "test": 51284,
+      "dup_triples": 16702,
+      "size_bytes": 1490956
+    },
+    "PHI": {
+      "raw": 392202,
+      "kept_in_window": 384845,
+      "train": 197325,
+      "val": 65448,
+      "test": 122072,
+      "dup_triples": 2033,
+      "size_bytes": 3653186
+    },
+    "DET": {
+      "raw": 216961,
+      "kept_in_window": 212840,
+      "train": 107708,
+      "val": 36755,
+      "test": 68377,
+      "dup_triples": 3179,
+      "size_bytes": 1987481
+    },
+    "NYC": {
+      "raw": 1452331,
+      "kept_in_window": 1426525,
+      "train": 742272,
+      "val": 245254,
+      "test": 438999,
+      "dup_triples": 35666,
+      "size_bytes": 9423241
+    },
+    "DAL": {
+      "raw": 264230,
+      "kept_in_window": 259030,
+      "train": 136223,
+      "val": 45989,
+      "test": 76818,
+      "dup_triples": 69566,
+      "size_bytes": 601118
+    },
+    "SAN": {
+      "raw": 157381,
+      "kept_in_window": 154419,
+      "train": 78946,
+      "val": 26539,
+      "test": 48934,
+      "dup_triples": 18206,
+      "size_bytes": 523121
+    }
+  },
+  "cohort_totals": {
+    "raw_cross_city": 3969065,
+    "kept_in_window": 3895284,
+    "train": 2021087,
+    "val": 673957,
+    "test": 1200240
+  },
+  "phase41_preview": {
+    "train": 2005156,
+    "val": 668816,
+    "test": 1190796
+  },
+  "elapsed_s": 1.31
+}

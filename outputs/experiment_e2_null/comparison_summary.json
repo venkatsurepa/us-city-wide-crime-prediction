@@ -1,0 +1,85 @@
+{
+  "n_cells": 68,
+  "delta_calibration": {
+    "mean": 0.00479215626029747,
+    "std": 0.008444085096174921,
+    "median": 0.00440443737272006,
+    "ci95": [
+      0.002885639501780498,
+      0.006883662978766137
+    ],
+    "ci_excludes_zero": true
+  },
+  "delta_nonzero_pll": {
+    "mean": -0.009917663939061327,
+    "std": 0.010730447763101699,
+    "median": -0.0076169073751137795,
+    "ci95": [
+      -0.012359154396681626,
+      -0.0073713270368567846
+    ],
+    "ci_excludes_zero": true
+  },
+  "abs_calibration_distance_delta": {
+    "mean": -0.003822722200997146,
+    "ci95": [
+      -0.005898053764960579,
+      -0.0017928112933982068
+    ],
+    "ci_excludes_zero": true
+  },
+  "pct_cells_abs_delta_cal_lt_0.02": 94.11764705882352,
+  "pct_cells_abs_delta_cal_lt_0.05": 100.0,
+  "n_null_worse_cal": 24,
+  "n_null_worse_pll": 57,
+  "per_band_delta_pll_mean": {
+    "aggravated_assault": -0.0045,
+    "burglary": -0.0076,
+    "drug_weapon_public_order": -0.0135,
+    "larceny_theft": -0.0039,
+    "motor_vehicle_theft": -0.0154,
+    "property_destruction_vandalism": -0.0129,
+    "robbery": -0.0171,
+    "sexual_assault": -0.0004,
+    "simple_assault": -0.0085
+  },
+  "per_band_delta_cal_mean": {
+    "aggravated_assault": 0.0017,
+    "burglary": 0.0039,
+    "drug_weapon_public_order": 0.0013,
+    "larceny_theft": 0.0002,
+    "motor_vehicle_theft": 0.0125,
+    "property_destruction_vandalism": 0.0091,
+    "robbery": 0.0097,
+    "sexual_assault": -0.0029,
+    "simple_assault": 0.002
+  },
+  "per_city_delta_pll_mean": {
+    "bos": -0.0119,
+    "chi": -0.0082,
+    "dal": -0.0198,
+    "dc": -0.0203,
+    "den": -0.0058,
+    "det": -0.0027,
+    "min": -0.0051,
+    "nyc": -0.0024,
+    "phi": -0.0128,
+    "san": -0.0046,
+    "sea": -0.0073,
+    "sfo": -0.0269
+  },
+  "per_city_delta_cal_mean": {
+    "bos": 0.0063,
+    "chi": 0.0067,
+    "dal": 0.0042,
+    "dc": 0.0137,
+    "den": 0.0001,
+    "det": 0.0006,
+    "min": 0.0005,
+    "nyc": 0.0013,
+    "phi": 0.0056,
+    "san": -0.0,
+    "sea": 0.004,
+    "sfo": 0.0197
+  }
+}

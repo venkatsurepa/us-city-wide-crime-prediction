@@ -1,0 +1,73 @@
+22:13:14 | INFO    | 
+======================================================================
+CITY: DET
+======================================================================
+22:13:14 | INFO    |   v15d feature drops for det: none (baseline_14f for all types)
+22:13:14 | INFO    |   loaded 212,840 events from ./data/us/det/events_v15f.parquet
+22:13:14 | INFO    |   H3 resolution verified: res-9
+22:13:14 | INFO    | 
+  applying taxonomy for det (source: us_native_type)
+22:13:14 | INFO    | 
+  filtering types at >= 2,500 events
+22:13:14 | INFO    |   kept 9 types: ['simple_assault', 'larceny_theft', 'property_destruction_vandalism', 'aggravated_assault', 'motor_vehicle_theft', 'burglary', 'drug_weapon_public_order', 'sexual_assault', 'robbery']
+22:13:14 | INFO    |   skipped 2 types: ['arson', 'homicide']
+22:13:14 | INFO    | 
+  checking for partial bins
+22:13:14 | INFO    |   no partial bins detected
+22:13:14 | INFO    |   time window (monthly): 36 bins
+22:13:14 | INFO    |   split strategy: e3b_interleaved
+22:13:14 | INFO    |     e3b_interleaved: train=18 bins (yrs 1+2 ex-Q4), val=6 bins (Q4 yrs 1+2), test=12 bins (yr 3, partial OK)
+22:13:14 | INFO    |     n_train=18, n_val=6, n_test=12
+22:13:14 | INFO    | 
+  aggregating to monthly (cell, time_bin, type) counts
+22:13:14 | INFO    |   building full grid: 3,152 cells x 36 time bins x 9 types = 1,021,248 rows
+22:13:15 | INFO    |   grid: 1,021,248 rows
+22:13:15 | INFO    |   computing features
+22:17:15 | INFO    |     computing k-ring=1 neighbor sums
+22:17:23 | INFO    |     17,318 k-ring-1 edges, 33,186 k-ring-2 edges
+22:17:40 | INFO    |   saved features_long.parquet (1,021,248 rows)
+22:17:40 | INFO    | 
+  training 9 LGBs sequentially
+22:17:40 | INFO    | 
+  -> simple_assault
+22:17:58 | INFO    |     saved outputs/experiment_r2_2_5k/v15f_runs/seed_2/det/lgb_models/simple_assault.txt
+22:17:58 | INFO    |     test_pll = -0.7777, best_iter = 453
+22:17:58 | INFO    | 
+  -> larceny_theft
+22:18:14 | INFO    |     saved outputs/experiment_r2_2_5k/v15f_runs/seed_2/det/lgb_models/larceny_theft.txt
+22:18:14 | INFO    |     test_pll = -0.6475, best_iter = 380
+22:18:14 | INFO    | 
+  -> property_destruction_vandalism
+22:18:33 | INFO    |     saved outputs/experiment_r2_2_5k/v15f_runs/seed_2/det/lgb_models/property_destruction_vandalism.txt
+22:18:33 | INFO    |     test_pll = -0.6104, best_iter = 490
+22:18:33 | INFO    | 
+  -> aggravated_assault
+22:18:50 | INFO    |     saved outputs/experiment_r2_2_5k/v15f_runs/seed_2/det/lgb_models/aggravated_assault.txt
+22:18:50 | INFO    |     test_pll = -0.4890, best_iter = 499
+22:18:50 | INFO    | 
+  -> motor_vehicle_theft
+22:19:07 | INFO    |     saved outputs/experiment_r2_2_5k/v15f_runs/seed_2/det/lgb_models/motor_vehicle_theft.txt
+22:19:07 | INFO    |     test_pll = -0.4564, best_iter = 425
+22:19:07 | INFO    | 
+  -> burglary
+22:19:22 | INFO    |     saved outputs/experiment_r2_2_5k/v15f_runs/seed_2/det/lgb_models/burglary.txt
+22:19:22 | INFO    |     test_pll = -0.3873, best_iter = 417
+22:19:22 | INFO    | 
+  -> drug_weapon_public_order
+22:19:38 | INFO    |     saved outputs/experiment_r2_2_5k/v15f_runs/seed_2/det/lgb_models/drug_weapon_public_order.txt
+22:19:38 | INFO    |     test_pll = -0.3709, best_iter = 485
+22:19:38 | INFO    | 
+  -> sexual_assault
+22:19:52 | INFO    |     saved outputs/experiment_r2_2_5k/v15f_runs/seed_2/det/lgb_models/sexual_assault.txt
+22:19:52 | INFO    |     test_pll = -0.1362, best_iter = 498
+22:19:52 | INFO    | 
+  -> robbery
+22:20:05 | INFO    |     saved outputs/experiment_r2_2_5k/v15f_runs/seed_2/det/lgb_models/robbery.txt
+22:20:05 | INFO    |     test_pll = -0.1219, best_iter = 479
+22:20:05 | INFO    | 
+  aggregate metrics:
+22:20:05 | INFO    |     event-weighted mean PLL: -0.5777444977060233
+22:20:05 | INFO    |   wrote outputs/experiment_r2_2_5k/v15f_runs/seed_2/det/summary.md
+
+DONE: det seed=2 elapsed 411.3s
+output: outputs/experiment_r2_2_5k/v15f_runs/seed_2/det/

@@ -1,0 +1,77 @@
+20:14:08 | INFO    | 
+======================================================================
+CITY: NYC
+======================================================================
+20:14:08 | INFO    |   v15d feature drops for nyc: none (baseline_14f for all types)
+20:14:08 | INFO    |   loaded 1,426,525 events from ./data/us/nyc/events_v15f.parquet
+20:14:08 | INFO    |   H3 resolution verified: res-9
+20:14:08 | INFO    | 
+  applying taxonomy for nyc (source: us_native_type)
+20:14:08 | INFO    | 
+  filtering types at >= 10,000 events
+20:14:08 | INFO    |   kept 9 types: ['larceny_theft', 'simple_assault', 'drug_weapon_public_order', 'property_destruction_vandalism', 'aggravated_assault', 'motor_vehicle_theft', 'robbery', 'burglary', 'sexual_assault']
+20:14:08 | INFO    |   skipped 2 types: ['arson', 'homicide']
+20:14:09 | INFO    | 
+  checking for partial bins
+20:14:10 | WARNING |   DROPPED partial bins: {35: 1}
+20:14:10 | INFO    |   rows: 1,426,525 -> 1,426,388
+20:14:10 | INFO    |   re-indexed time_bin: 35 bins now [0, 34]
+20:14:10 | INFO    |   time window (monthly): 35 bins
+20:14:10 | INFO    |   split strategy: e3b_interleaved
+20:14:10 | INFO    |     e3b_interleaved: train=18 bins (yrs 1+2 ex-Q4), val=6 bins (Q4 yrs 1+2), test=11 bins (yr 3, partial OK)
+20:14:10 | INFO    |     n_train=18, n_val=6, n_test=11
+20:14:10 | INFO    | 
+  aggregating to monthly (cell, time_bin, type) counts
+20:14:10 | INFO    |   building full grid: 6,472 cells x 35 time bins x 9 types = 2,038,680 rows
+20:14:12 | INFO    |   grid: 2,038,680 rows
+20:14:12 | INFO    |   computing features
+20:22:37 | INFO    |     computing k-ring=1 neighbor sums
+20:23:03 | INFO    |     35,362 k-ring-1 edges, 67,460 k-ring-2 edges
+20:23:33 | INFO    |   saved features_long.parquet (2,038,680 rows)
+20:23:33 | INFO    | 
+  training 9 LGBs sequentially
+20:23:33 | INFO    | 
+  -> larceny_theft
+20:23:52 | INFO    |     saved outputs/experiment_e2_null/v15f_runs/seed_1/nyc/lgb_models/larceny_theft.txt
+20:23:52 | INFO    |     test_pll = -1.3216, best_iter = 500
+20:23:52 | INFO    | 
+  -> simple_assault
+20:24:15 | INFO    |     saved outputs/experiment_e2_null/v15f_runs/seed_1/nyc/lgb_models/simple_assault.txt
+20:24:15 | INFO    |     test_pll = -1.3398, best_iter = 500
+20:24:15 | INFO    | 
+  -> drug_weapon_public_order
+20:24:42 | INFO    |     saved outputs/experiment_e2_null/v15f_runs/seed_1/nyc/lgb_models/drug_weapon_public_order.txt
+20:24:42 | INFO    |     test_pll = -0.7871, best_iter = 500
+20:24:42 | INFO    | 
+  -> property_destruction_vandalism
+20:25:17 | INFO    |     saved outputs/experiment_e2_null/v15f_runs/seed_1/nyc/lgb_models/property_destruction_vandalism.txt
+20:25:17 | INFO    |     test_pll = -0.7125, best_iter = 500
+20:25:17 | INFO    | 
+  -> aggravated_assault
+20:25:50 | INFO    |     saved outputs/experiment_e2_null/v15f_runs/seed_1/nyc/lgb_models/aggravated_assault.txt
+20:25:50 | INFO    |     test_pll = -0.5883, best_iter = 500
+20:25:50 | INFO    | 
+  -> motor_vehicle_theft
+20:26:18 | INFO    |     saved outputs/experiment_e2_null/v15f_runs/seed_1/nyc/lgb_models/motor_vehicle_theft.txt
+20:26:18 | INFO    |     test_pll = -0.4717, best_iter = 500
+20:26:18 | INFO    | 
+  -> robbery
+20:26:39 | INFO    |     saved outputs/experiment_e2_null/v15f_runs/seed_1/nyc/lgb_models/robbery.txt
+20:26:39 | INFO    |     test_pll = -0.3824, best_iter = 500
+20:26:39 | INFO    | 
+  -> burglary
+20:27:01 | INFO    |     saved outputs/experiment_e2_null/v15f_runs/seed_1/nyc/lgb_models/burglary.txt
+20:27:01 | INFO    |     test_pll = -0.3655, best_iter = 500
+20:27:01 | INFO    | 
+  -> sexual_assault
+20:27:18 | INFO    |     saved outputs/experiment_e2_null/v15f_runs/seed_1/nyc/lgb_models/sexual_assault.txt
+20:27:18 | INFO    |     test_pll = -0.0393, best_iter = 500
+20:27:18 | INFO    | 
+  aggregate metrics:
+20:27:18 | INFO    |     event-weighted mean PLL: -1.0699787106099252
+20:27:18 | INFO    |   wrote outputs/experiment_e2_null/v15f_runs/seed_1/nyc/summary.md
+[E2 NULL] excluding from training: ['pct_nh_black', 'pct_hispanic', 'pct_nh_asian', 'adi_natrank', 'median_hh_income', 'adi_suppressed_int']
+[E2 NULL] BASELINE_FEATURE_COLS now 14 cols: ['log_pop_kontur', 'lag_1', 'lag_3', 'lag_6', 'rm_2', 'rm_4', 'rm_6', 'rm_12', 'quarter', 'trend_slope_6', 'nb_sum_1t', 'other_types_sum_1t', 'other_types_sum_rm_4', 'type_rank_in_cell']
+
+DONE: nyc seed=1 elapsed 790.4s
+output: outputs/experiment_e2_null/v15f_runs/seed_1/nyc/

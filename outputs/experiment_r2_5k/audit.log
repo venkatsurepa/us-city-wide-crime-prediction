@@ -1,0 +1,13 @@
+cells: 290,172  (city,band): 81
+D2 rows: 405
+D3 rows: 45  significant: 18
+
+D4 overall:
+            axis  bias_slope_overall  bias_ci_lo  bias_ci_hi  ci_excludes_zero
+    pct_nh_black           -0.012532   -0.026744    0.000630             False
+    pct_hispanic           -0.047076   -0.059586   -0.034717              True
+    pct_nh_asian           -0.008371   -0.025668    0.005364             False
+     adi_natrank           -0.041308   -0.057680   -0.025636              True
+median_hh_income            0.012597   -0.000902    0.025697             False
+
+elapsed 12585.1s

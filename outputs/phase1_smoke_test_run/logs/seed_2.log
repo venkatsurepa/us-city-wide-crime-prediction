@@ -1,0 +1,76 @@
+22:21:00 | INFO    | OVERRIDE: Boston taxonomy_source = native_nibrs
+22:21:00 | INFO    | Wave 5 ensemble: seed=2, out_dir -> ./outputs/phase1_smoke_test_run/v15f_runs/seed_2
+22:21:00 | INFO    | RESOLVED OUTPUT PATH: ./outputs/phase1_smoke_test_run/v15f_runs/seed_2
+22:21:00 | INFO    |   permission check PASSED for ./outputs/phase1_smoke_test_run/v15f_runs/seed_2
+22:21:00 | INFO    | ======================================================================
+22:21:00 | INFO    | PHASE 2.1 v15f_ensemble seed=2 -- PER-CITY-PER-TYPE LGB (granularity=monthly)
+22:21:00 | INFO    | ======================================================================
+22:21:00 | INFO    | data_dir:       ./outputs/phase1_smoke_test_run/data
+22:21:00 | INFO    | out_dir:        ./outputs/phase1_smoke_test_run/v15f_runs/seed_2
+22:21:00 | INFO    | cities:         ['boston']
+22:21:00 | INFO    | Kontur table:   rhyo.kontur_r8 (r8 parent lookup)
+22:21:00 | INFO    | min events/type: 10,000
+22:21:00 | INFO    | decay_lambda:    0.0 (uniform)
+22:21:00 | INFO    | partial-bin exc: ON
+22:21:00 | INFO    | split strategy:  paired_season
+22:21:00 | INFO    | loss objective:  poisson
+22:21:00 | INFO    | winsorize:       disabled
+22:21:00 | INFO    | lr overrides:    none
+22:21:00 | INFO    | 
+======================================================================
+CITY: BOSTON
+======================================================================
+22:21:00 | INFO    |   v15d feature drops for boston: none (baseline_14f for all types)
+22:21:00 | INFO    |   loaded 114,211 events from ./outputs/phase1_smoke_test_run/data/boston/events.parquet
+22:21:00 | INFO    |   H3 resolution verified: res-9
+22:21:00 | INFO    | 
+  applying taxonomy for boston (source: native_nibrs)
+22:21:00 | INFO    |   native NIBRS: 5 categories, 114,211 events
+22:21:00 | INFO    | 
+  filtering types at >= 10,000 events
+22:21:00 | INFO    |   kept 4 types: ['band_3', 'band_1', 'band_4', 'band_0']
+22:21:00 | INFO    |   skipped 1 types: ['band_2']
+22:21:00 | INFO    | 
+  checking for partial bins
+22:21:00 | WARNING |   DROPPED partial bins: {35: 1}
+22:21:00 | INFO    |   rows: 114,211 -> 114,200
+22:21:00 | INFO    |   re-indexed time_bin: 35 bins now [0, 34]
+22:21:00 | INFO    |   time window (monthly): 35 bins
+22:21:00 | INFO    |   split strategy: paired_season
+22:21:00 | INFO    |     paired_season: train [0,23], val [[24, 26, 28, 30, 32, 34]], test [[25, 27, 29, 31, 33]]
+22:21:00 | INFO    |     n_train=24, n_val=6, n_test=5
+22:21:00 | INFO    | 
+  aggregating to monthly (cell, time_bin, type) counts
+22:21:00 | INFO    |   building full grid: 1,024 cells x 35 time bins x 4 types = 143,360 rows
+22:21:00 | INFO    |   grid: 143,360 rows
+22:21:00 | INFO    |   computing features
+22:21:00 | INFO    |   Kontur: 1,024 r9 cells -> 197 unique r8 parents
+22:21:00 | INFO    |   Kontur: fetched 197 r8 cells with population data
+22:21:00 | INFO    |   Kontur coverage: 1,024/1,024 cells (100.0%) have population > 0
+22:21:10 | INFO    |     computing k-ring=1 neighbor sums
+22:21:10 | INFO    |     5,312 k-ring-1 edges, 9,788 k-ring-2 edges
+22:21:11 | INFO    |   saved features_long.parquet (143,360 rows)
+22:21:11 | INFO    | 
+  training 4 LGBs sequentially
+22:21:11 | INFO    | 
+  -> band_3
+22:21:13 | INFO    |     saved ./outputs/phase1_smoke_test_run/v15f_runs/seed_2/boston/lgb_models/band_3.txt
+22:21:13 | INFO    |     test_pll = -0.9669, best_iter = 430
+22:21:13 | INFO    | 
+  -> band_1
+22:21:14 | INFO    |     saved ./outputs/phase1_smoke_test_run/v15f_runs/seed_2/boston/lgb_models/band_1.txt
+22:21:14 | INFO    |     test_pll = -0.6811, best_iter = 500
+22:21:14 | INFO    | 
+  -> band_4
+22:21:16 | INFO    |     saved ./outputs/phase1_smoke_test_run/v15f_runs/seed_2/boston/lgb_models/band_4.txt
+22:21:16 | INFO    |     test_pll = -0.7101, best_iter = 482
+22:21:16 | INFO    | 
+  -> band_0
+22:21:18 | INFO    |     saved ./outputs/phase1_smoke_test_run/v15f_runs/seed_2/boston/lgb_models/band_0.txt
+22:21:18 | INFO    |     test_pll = -0.7753, best_iter = 497
+22:21:18 | INFO    | 
+  aggregate metrics:
+22:21:18 | INFO    |     event-weighted mean PLL: -0.8006712910026952
+22:21:18 | INFO    |   wrote ./outputs/phase1_smoke_test_run/v15f_runs/seed_2/boston/summary.md
+22:21:18 | INFO    | 
+DONE in 18.8s

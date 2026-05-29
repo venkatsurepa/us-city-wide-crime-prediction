@@ -1,0 +1,14 @@
+{
+  "start_iso": "2026-05-28T23:52:33.821785+00:00",
+  "nv_bg_total_clark_co": 1325,
+  "acs_clark_co": 1325,
+  "acs_pct_null_total_pop": 0.0,
+  "adi_clark_co": 1325,
+  "adi_pct_suppressed": 1.509,
+  "kontur_lvm_r9_cells": 35161,
+  "kontur_lvm_total_pop": 2880833,
+  "features_lvm_rows": 19069,
+  "features_lvm_complete_case": 16606,
+  "features_lvm_population_zero": 4467,
+  "wall_clock_sec": 12.5
+}

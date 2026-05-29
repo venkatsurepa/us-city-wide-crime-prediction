@@ -1,0 +1,39 @@
+# Seattle unmapped NIBRS offense codes
+# Window: 2023-04-11T00:00:00+00:00 -> 2026-05-01T00:00:00+00:00
+# Total raw rows: 245,493
+# Geo-resolved unified rows: 168,431
+# No-geo (policy-masked Rape/Murder) rows: 1,799
+# Unmapped row count: 59,937
+# Unmapped distinct codes: 30
+
+nibrs_offense_code,row_count
+999,24944
+90Z,7881
+90J,4920
+500,4326
+90D,3312
+26B,2702
+26F,2158
+26A,2003
+280,1888
+26E,1152
+100,672
+90C,671
+250,622
+26C,593
+210,562
+26G,360
+90F,251
+370,219
+720,164
+270,146
+-,109
+90G,68
+90A,64
+64A,47
+26D,36
+90B,33
+90H,20
+90E,7
+510,6
+64B,1

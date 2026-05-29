@@ -1,0 +1,70 @@
+{
+  "verdict": "PARTIALLY SUPPORTED (both directional, CI overlap on >=1)",
+  "density": {
+    "property": 31.08483795855558,
+    "property_ci": [
+      27.84928044594088,
+      35.4023647416495
+    ],
+    "violent": 19.67198794173461,
+    "violent_ci": [
+      8.021354234510126,
+      28.015696734438627
+    ],
+    "higher": true,
+    "ci_disjoint": false
+  },
+  "fairness_ses": {
+    "property": 9.894481806675465,
+    "property_ci": [
+      6.297517380746019,
+      12.206233431256578
+    ],
+    "violent": 8.243653567457088,
+    "violent_ci": [
+      3.519311741555195,
+      12.137658466322069
+    ],
+    "higher": true,
+    "ci_disjoint": false
+  },
+  "cohort_pct_e1": {
+    "Temporal": 49.109706985868456,
+    "Density": 26.944642445956585,
+    "Cross-type": 15.046087719017995,
+    "Fairness+SES": 7.1537411584448485,
+    "Spatial": 1.6193444182140175,
+    "ADI-suppression-flag": 0.12647727249810373
+  },
+  "cohort_pct_ref_44": {
+    "Temporal": 48.6,
+    "Density": 26.9,
+    "Cross-type": 15.0,
+    "Fairness+SES": 7.2,
+    "Spatial": 1.6,
+    "ADI-suppression-flag": 0.13
+  },
+  "max_deviation_pp": 0.5097069858684549,
+  "feature_group_map": {
+    "lag_1": "Temporal",
+    "lag_3": "Temporal",
+    "lag_6": "Temporal",
+    "rm_2": "Temporal",
+    "rm_4": "Temporal",
+    "rm_6": "Temporal",
+    "rm_12": "Temporal",
+    "quarter": "Temporal",
+    "trend_slope_6": "Temporal",
+    "log_pop_kontur": "Density",
+    "other_types_sum_1t": "Cross-type",
+    "other_types_sum_rm_4": "Cross-type",
+    "type_rank_in_cell": "Cross-type",
+    "pct_nh_black": "Fairness+SES",
+    "pct_hispanic": "Fairness+SES",
+    "pct_nh_asian": "Fairness+SES",
+    "adi_natrank": "Fairness+SES",
+    "median_hh_income": "Fairness+SES",
+    "adi_suppressed_int": "ADI-suppression-flag",
+    "nb_sum_1t": "Spatial"
+  }
+}

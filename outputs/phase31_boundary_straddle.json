@@ -1,0 +1,172 @@
+[
+  {
+    "geoid": "530339901000",
+    "assigned_city": "SEA",
+    "frac_in_city": 0.3856362757939633
+  },
+  {
+    "geoid": "530330263001",
+    "assigned_city": "SEA",
+    "frac_in_city": 0.0013165424548531588
+  },
+  {
+    "geoid": "530330265001",
+    "assigned_city": "SEA",
+    "frac_in_city": 0.4068895378423753
+  },
+  {
+    "geoid": "080050872001",
+    "assigned_city": "DEN",
+    "frac_in_city": 0.0
+  },
+  {
+    "geoid": "080590120502",
+    "assigned_city": "DEN",
+    "frac_in_city": 0.0
+  },
+  {
+    "geoid": "170310314005",
+    "assigned_city": "CHI",
+    "frac_in_city": 0.5413253086665365
+  },
+  {
+    "geoid": "170314314003",
+    "assigned_city": "CHI",
+    "frac_in_city": 0.34494486160221305
+  },
+  {
+    "geoid": "170310301041",
+    "assigned_city": "CHI",
+    "frac_in_city": 0.582278946939162
+  },
+  {
+    "geoid": "170438400002",
+    "assigned_city": "CHI",
+    "frac_in_city": 0.5659076193870013
+  },
+  {
+    "geoid": "170310701013",
+    "assigned_city": "CHI",
+    "frac_in_city": 0.5308966947833395
+  },
+  {
+    "geoid": "170317706022",
+    "assigned_city": "CHI",
+    "frac_in_city": 0.3664136605523505
+  },
+  {
+    "geoid": "170318233041",
+    "assigned_city": "CHI",
+    "frac_in_city": 0.4003673101045137
+  },
+  {
+    "geoid": "170310306042",
+    "assigned_city": "CHI",
+    "frac_in_city": 0.571811726095369
+  },
+  {
+    "geoid": "060730079101",
+    "assigned_city": "SAN",
+    "frac_in_city": 0.5538717990593416
+  },
+  {
+    "geoid": "060730081021",
+    "assigned_city": "SAN",
+    "frac_in_city": 0.49508420995591107
+  },
+  {
+    "geoid": "060730075022",
+    "assigned_city": "SAN",
+    "frac_in_city": 0.5300775488031488
+  },
+  {
+    "geoid": "060730081013",
+    "assigned_city": "SAN",
+    "frac_in_city": 0.505090723294531
+  },
+  {
+    "geoid": "060730031073",
+    "assigned_city": "SAN",
+    "frac_in_city": 0.2921655094411835
+  },
+  {
+    "geoid": "060730166061",
+    "assigned_city": "SAN",
+    "frac_in_city": 0.27851606132990403
+  },
+  {
+    "geoid": "060730080061",
+    "assigned_city": "SAN",
+    "frac_in_city": 0.35585075000930355
+  },
+  {
+    "geoid": "060730073041",
+    "assigned_city": "SAN",
+    "frac_in_city": 0.44334922952947864
+  },
+  {
+    "geoid": "060730100152",
+    "assigned_city": "SAN",
+    "frac_in_city": 0.5921927992084899
+  },
+  {
+    "geoid": "060730072003",
+    "assigned_city": "SAN",
+    "frac_in_city": 0.5037899386088323
+  },
+  {
+    "geoid": "060730100161",
+    "assigned_city": "SAN",
+    "frac_in_city": 0.36791967708856615
+  },
+  {
+    "geoid": "060730082022",
+    "assigned_city": "SAN",
+    "frac_in_city": 0.2047460390728579
+  },
+  {
+    "geoid": "481130136241",
+    "assigned_city": "DAL",
+    "frac_in_city": 0.5471831722220526
+  },
+  {
+    "geoid": "481130181351",
+    "assigned_city": "DAL",
+    "frac_in_city": 0.5505030271235692
+  },
+  {
+    "geoid": "481130165112",
+    "assigned_city": "DAL",
+    "frac_in_city": 0.5634173345615268
+  },
+  {
+    "geoid": "481130136285",
+    "assigned_city": "DAL",
+    "frac_in_city": 0.39238259869561704
+  },
+  {
+    "geoid": "481130181472",
+    "assigned_city": "DAL",
+    "frac_in_city": 0.5340185581702028
+  },
+  {
+    "geoid": "481130170052",
+    "assigned_city": "DAL",
+    "frac_in_city": 0.4924752588859253
+  },
+  {
+    "geoid": "481130181373",
+    "assigned_city": "DAL",
+    "frac_in_city": 0.45993838965812117
+  },
+  {
+    "geoid": "481130166351",
+    "assigned_city": "DAL",
+    "frac_in_city": 0.0
+  },
+  {
+    "geoid": "481130181502",
+    "assigned_city": "DAL",
+    "frac_in_city": 0.16934950254126854
+  }
+]

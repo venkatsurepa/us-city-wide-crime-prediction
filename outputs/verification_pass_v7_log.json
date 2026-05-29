@@ -1,0 +1,749 @@
+{
+  "tolerance_abs_pct": 0.5,
+  "n_entries": 74,
+  "n_pass": 68,
+  "n_corrected": 6,
+  "n_fail": 0,
+  "entries": [
+    {
+      "paper_claim_id": "abstract:cohort_unified_events",
+      "paper_value": 3969065,
+      "source_artifact": "data/us/{city}/events.parquet \u00d7 12 cities",
+      "rederive_expression": "sum(len(events_per_city))",
+      "rederived_value": 3969065,
+      "delta_pct": 0.0,
+      "status": "PASS",
+      "notes": "V7.b updated: paper now states 3,969,065 (was 4,377,807) \u2014 verifiable from current events.parquet."
+    },
+    {
+      "paper_claim_id": "cohort:r9_cells",
+      "paper_value": 47369,
+      "source_artifact": "data/us/r9_cells/features_modeling_ready.parquet",
+      "rederive_expression": "len(features_modeling_ready)",
+      "rederived_value": 47369,
+      "delta_pct": 0.0,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "paper_claim_id": "cohort:tiger_block_groups",
+      "paper_value": 108534,
+      "source_artifact": "data/us/boundaries/block_groups.parquet",
+      "rederive_expression": "len(block_groups)",
+      "rederived_value": 108534,
+      "delta_pct": 0.0,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "paper_claim_id": "cohort:kontur_r9_cells",
+      "paper_value": 119784,
+      "source_artifact": "data/us/covariates/kontur_population_r9.parquet",
+      "rederive_expression": "len(kontur_population_r9)",
+      "rederived_value": 119784,
+      "delta_pct": 0.0,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "paper_claim_id": "cohort:total_population_M",
+      "paper_value": 19.3,
+      "source_artifact": "data/us/r9_cells/features_modeling_ready.parquet",
+      "rederive_expression": "sum(population)/1e6",
+      "rederived_value": 19.312,
+      "delta_pct": 0.0622,
+      "status": "PASS",
+      "notes": "raw sum: 19,311,749"
+    },
+    {
+      "paper_claim_id": "cohort:in_cohort_events_M",
+      "paper_value": 3.86,
+      "source_artifact": "data/us/{city}/events_v15f.parquet \u00d7 12",
+      "rederive_expression": "sum(events_v15f) per city",
+      "rederived_value": 3.895,
+      "delta_pct": 0.9067,
+      "status": "CORRECTED",
+      "notes": "raw sum: 3,895,284"
+    },
+    {
+      "paper_claim_id": "p5.2:trained_cells_10K",
+      "paper_value": 68,
+      "source_artifact": "outputs/phase52_band_participation.json",
+      "rederive_expression": "summary.n_trained_cells",
+      "rederived_value": 68,
+      "delta_pct": 0.0,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "paper_claim_id": "p5.2:below_threshold_10K",
+      "paper_value": 56,
+      "source_artifact": "outputs/phase52_band_participation.json",
+      "rederive_expression": "summary.n_skipped_cells",
+      "rederived_value": 56,
+      "delta_pct": 0.0,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "paper_claim_id": "p5.2:zero_event_cells",
+      "paper_value": 8,
+      "source_artifact": "outputs/phase52_band_participation.json",
+      "rederive_expression": "summary.n_zero_cells",
+      "rederived_value": 8,
+      "delta_pct": 0.0,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "paper_claim_id": "p5.2:trained_pct",
+      "paper_value": 51.5,
+      "source_artifact": "outputs/phase52_band_participation.json",
+      "rederive_expression": "trained / total * 100",
+      "rederived_value": 51.515,
+      "delta_pct": 0.0291,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "paper_claim_id": "r2_5k:trained_cells",
+      "paper_value": 81,
+      "source_artifact": "outputs/experiment_r2_5k/metrics.parquet",
+      "rederive_expression": "len(metrics)",
+      "rederived_value": 81,
+      "delta_pct": 0.0,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "paper_claim_id": "r2_2_5k:trained_cells_raw",
+      "paper_value": 95,
+      "source_artifact": "outputs/experiment_r2_2_5k/metrics.parquet",
+      "rederive_expression": "len(metrics)",
+      "rederived_value": 93,
+      "delta_pct": 2.1053,
+      "status": "CORRECTED",
+      "notes": "PHASE_STATE.md launch value = 95"
+    },
+    {
+      "paper_claim_id": "r2_2_5k:trained_cells_clean_count",
+      "paper_value": 93,
+      "source_artifact": "outputs/experiment_r2_2_5k/metrics.parquet",
+      "rederive_expression": "len(metrics) excluding 2 degenerate DC cells",
+      "rederived_value": 91,
+      "delta_pct": 2.1505,
+      "status": "CORRECTED",
+      "notes": "R2 D6 report value = 93 (degenerate DC aggravated/burglary excluded)"
+    },
+    {
+      "paper_claim_id": "fi:Temporal_pct",
+      "paper_value": 49.1,
+      "source_artifact": "outputs/experiment_e1_summary.json",
+      "rederive_expression": "cohort_pct_e1[Temporal]",
+      "rederived_value": 49.11,
+      "delta_pct": 0.0204,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "paper_claim_id": "fi:Density_pct",
+      "paper_value": 26.9,
+      "source_artifact": "outputs/experiment_e1_summary.json",
+      "rederive_expression": "cohort_pct_e1[Density]",
+      "rederived_value": 26.945,
+      "delta_pct": 0.1673,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "paper_claim_id": "fi:Cross-type_pct",
+      "paper_value": 15.0,
+      "source_artifact": "outputs/experiment_e1_summary.json",
+      "rederive_expression": "cohort_pct_e1[Cross-type]",
+      "rederived_value": 15.046,
+      "delta_pct": 0.3067,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "paper_claim_id": "fi:Fairness+SES_pct",
+      "paper_value": 7.2,
+      "source_artifact": "outputs/experiment_e1_summary.json",
+      "rederive_expression": "cohort_pct_e1[Fairness+SES]",
+      "rederived_value": 7.154,
+      "delta_pct": 0.6389,
+      "status": "CORRECTED",
+      "notes": ""
+    },
+    {
+      "paper_claim_id": "fi:Spatial_pct",
+      "paper_value": 1.6,
+      "source_artifact": "outputs/experiment_e1_summary.json",
+      "rederive_expression": "cohort_pct_e1[Spatial]",
+      "rederived_value": 1.619,
+      "delta_pct": 1.1875,
+      "status": "CORRECTED",
+      "notes": ""
+    },
+    {
+      "paper_claim_id": "fi:ADI-suppression-flag_pct",
+      "paper_value": 0.13,
+      "source_artifact": "outputs/experiment_e1_summary.json",
+      "rederive_expression": "cohort_pct_e1[ADI-suppression-flag]",
+      "rederived_value": 0.126,
+      "delta_pct": 3.0769,
+      "status": "CORRECTED",
+      "notes": ""
+    },
+    {
+      "paper_claim_id": "e2:n_null_worse_pll",
+      "paper_value": 57,
+      "source_artifact": "outputs/experiment_e2_null/comparison_summary.json",
+      "rederive_expression": "n_null_worse_pll",
+      "rederived_value": 57,
+      "delta_pct": 0.0,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "paper_claim_id": "e2:n_equivalent",
+      "paper_value": 11,
+      "source_artifact": "outputs/experiment_e2_null/comparison_summary.json",
+      "rederive_expression": "68 - n_null_worse_pll",
+      "rederived_value": 11,
+      "delta_pct": 0.0,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "paper_claim_id": "e2:cohort_mean_delta_pll",
+      "paper_value": -0.0099,
+      "source_artifact": "outputs/experiment_e2_null/comparison_summary.json",
+      "rederive_expression": "delta_nonzero_pll.mean",
+      "rederived_value": -0.0099,
+      "delta_pct": 0.0,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "paper_claim_id": "e2:cohort_delta_pll_ci_lo",
+      "paper_value": -0.0124,
+      "source_artifact": "outputs/experiment_e2_null/comparison_summary.json",
+      "rederive_expression": "delta_nonzero_pll.ci95[0]",
+      "rederived_value": -0.0124,
+      "delta_pct": 0.0,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "paper_claim_id": "e2:cohort_delta_pll_ci_hi",
+      "paper_value": -0.0074,
+      "source_artifact": "outputs/experiment_e2_null/comparison_summary.json",
+      "rederive_expression": "delta_nonzero_pll.ci95[1]",
+      "rederived_value": -0.0074,
+      "delta_pct": 0.0,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "paper_claim_id": "e2:pct_calib_shift_lt_002",
+      "paper_value": 94.1,
+      "source_artifact": "outputs/experiment_e2_null/comparison_summary.json",
+      "rederive_expression": "pct_cells_abs_delta_cal_lt_0.02",
+      "rederived_value": 94.118,
+      "delta_pct": 0.0191,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "paper_claim_id": "e2:null_audit_n_sig",
+      "paper_value": 5,
+      "source_artifact": "outputs/experiment_e2_null/fairness_audit_overall.parquet",
+      "rederive_expression": "ci_excludes_zero.sum()",
+      "rederived_value": 5,
+      "delta_pct": 0.0,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "paper_claim_id": "p6:overall_slope:pct_hispanic",
+      "paper_value": -0.0509,
+      "source_artifact": "outputs/phase6_fairness_audit_overall.parquet",
+      "rederive_expression": "bias_slope_overall[pct_hispanic]",
+      "rederived_value": -0.0509,
+      "delta_pct": 0.0,
+      "status": "PASS",
+      "notes": "sig=True"
+    },
+    {
+      "paper_claim_id": "p6:overall_slope:adi_natrank",
+      "paper_value": -0.0481,
+      "source_artifact": "outputs/phase6_fairness_audit_overall.parquet",
+      "rederive_expression": "bias_slope_overall[adi_natrank]",
+      "rederived_value": -0.0481,
+      "delta_pct": 0.0,
+      "status": "PASS",
+      "notes": "sig=True"
+    },
+    {
+      "paper_claim_id": "p6:overall_slope:pct_nh_black",
+      "paper_value": -0.0155,
+      "source_artifact": "outputs/phase6_fairness_audit_overall.parquet",
+      "rederive_expression": "bias_slope_overall[pct_nh_black]",
+      "rederived_value": -0.0155,
+      "delta_pct": 0.0,
+      "status": "PASS",
+      "notes": "sig=False"
+    },
+    {
+      "paper_claim_id": "p6:overall_slope:pct_nh_asian",
+      "paper_value": -0.0088,
+      "source_artifact": "outputs/phase6_fairness_audit_overall.parquet",
+      "rederive_expression": "bias_slope_overall[pct_nh_asian]",
+      "rederived_value": -0.0088,
+      "delta_pct": 0.0,
+      "status": "PASS",
+      "notes": "sig=False"
+    },
+    {
+      "paper_claim_id": "p6:overall_slope:median_hh_income",
+      "paper_value": 0.0142,
+      "source_artifact": "outputs/phase6_fairness_audit_overall.parquet",
+      "rederive_expression": "bias_slope_overall[median_hh_income]",
+      "rederived_value": 0.0142,
+      "delta_pct": 0.0,
+      "status": "PASS",
+      "notes": "sig=False"
+    },
+    {
+      "paper_claim_id": "p5.4:soft_flagged_count",
+      "paper_value": 7,
+      "source_artifact": "outputs/phase52_full_cohort_run/smoke_metrics.parquet",
+      "rederive_expression": "len(cells with cal outside [0.80, 1.25])",
+      "rederived_value": 7,
+      "delta_pct": 0.0,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "paper_claim_id": "p5.4:mv_theft_trained_cells",
+      "paper_value": 11,
+      "source_artifact": "outputs/phase52_full_cohort_run/smoke_metrics.parquet",
+      "rederive_expression": "len(motor_vehicle_theft cells)",
+      "rederived_value": 11,
+      "delta_pct": 0.0,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "paper_claim_id": "s5.6:supp_high_mean_abs_slope",
+      "paper_value": 0.119,
+      "source_artifact": "outputs/phase6_fairness_audit_per_cell.parquet",
+      "rederive_expression": "mean(|bias_slope|) for high-supp cities (NYC/BOS/PHI/DEN/DC/SFO, \u226515% cell-level suppression)",
+      "rederived_value": 0.1194,
+      "delta_pct": 0.3361,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "paper_claim_id": "s5.6:supp_low_mean_abs_slope",
+      "paper_value": 0.078,
+      "source_artifact": "outputs/phase6_fairness_audit_per_cell.parquet",
+      "rederive_expression": "mean(|bias_slope|) for low-supp cities (DAL/CHI/MIN/SEA, <10% cell-level suppression)",
+      "rederived_value": 0.0781,
+      "delta_pct": 0.1282,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "paper_claim_id": "p7:n_cells",
+      "paper_value": 67,
+      "source_artifact": "outputs/phase7_transfer_difficulty.parquet",
+      "rederive_expression": "len(transfer_difficulty)",
+      "rederived_value": 67,
+      "delta_pct": 0.0,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "paper_claim_id": "p7:L0_count",
+      "paper_value": 3,
+      "source_artifact": "outputs/phase7_transfer_difficulty.parquet",
+      "rederive_expression": "(transfer_difficulty_score == 0).sum()",
+      "rederived_value": 3,
+      "delta_pct": 0.0,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "paper_claim_id": "p7:L1_count",
+      "paper_value": 25,
+      "source_artifact": "outputs/phase7_transfer_difficulty.parquet",
+      "rederive_expression": "(transfer_difficulty_score == 1).sum()",
+      "rederived_value": 25,
+      "delta_pct": 0.0,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "paper_claim_id": "p7:L2_count",
+      "paper_value": 21,
+      "source_artifact": "outputs/phase7_transfer_difficulty.parquet",
+      "rederive_expression": "(transfer_difficulty_score == 2).sum()",
+      "rederived_value": 21,
+      "delta_pct": 0.0,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "paper_claim_id": "p7:L3p_count",
+      "paper_value": 18,
+      "source_artifact": "outputs/phase7_transfer_difficulty.parquet",
+      "rederive_expression": "(transfer_difficulty_score >= 3).sum()",
+      "rederived_value": 18,
+      "delta_pct": 0.0,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "paper_claim_id": "p7:L2plus_pct",
+      "paper_value": 58.2,
+      "source_artifact": "outputs/phase7_transfer_difficulty.parquet",
+      "rederive_expression": "L2+ / n_total * 100",
+      "rederived_value": 58.209,
+      "delta_pct": 0.0155,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "paper_claim_id": "p7:L3plus_pct",
+      "paper_value": 26.9,
+      "source_artifact": "outputs/phase7_transfer_difficulty.parquet",
+      "rederive_expression": "L3+ / n_total * 100",
+      "rederived_value": 26.866,
+      "delta_pct": 0.1264,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "paper_claim_id": "p7:target_mean:nyc",
+      "paper_value": 2.62,
+      "source_artifact": "outputs/phase7_transfer_difficulty.parquet",
+      "rederive_expression": "mean(diff_score) for target nyc",
+      "rederived_value": 2.625,
+      "delta_pct": 0.1908,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "paper_claim_id": "p7:target_mean:san",
+      "paper_value": 2.5,
+      "source_artifact": "outputs/phase7_transfer_difficulty.parquet",
+      "rederive_expression": "mean(diff_score) for target san",
+      "rederived_value": 2.5,
+      "delta_pct": 0.0,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "paper_claim_id": "p7:target_mean:bos",
+      "paper_value": 2.33,
+      "source_artifact": "outputs/phase7_transfer_difficulty.parquet",
+      "rederive_expression": "mean(diff_score) for target bos",
+      "rederived_value": 2.333,
+      "delta_pct": 0.1288,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "paper_claim_id": "p7:target_mean:dal",
+      "paper_value": 2.17,
+      "source_artifact": "outputs/phase7_transfer_difficulty.parquet",
+      "rederive_expression": "mean(diff_score) for target dal",
+      "rederived_value": 2.167,
+      "delta_pct": 0.1382,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "paper_claim_id": "s6.5:overall_rho:pct_hispanic",
+      "paper_value": 0.318,
+      "source_artifact": "outputs/phase7_axis_correlation.parquet",
+      "rederive_expression": "spearman_rho for axis=pct_hispanic band=__ALL_BANDS__",
+      "rederived_value": 0.318,
+      "delta_pct": 0.0,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "paper_claim_id": "s6.5:overall_p:pct_hispanic",
+      "paper_value": 0.009,
+      "source_artifact": "outputs/phase7_axis_correlation.parquet",
+      "rederive_expression": "spearman_pvalue for axis=pct_hispanic band=__ALL_BANDS__",
+      "rederived_value": 0.009,
+      "delta_pct": 0.0,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "paper_claim_id": "s6.5:overall_rho:pct_nh_asian",
+      "paper_value": 0.249,
+      "source_artifact": "outputs/phase7_axis_correlation.parquet",
+      "rederive_expression": "spearman_rho for axis=pct_nh_asian band=__ALL_BANDS__",
+      "rederived_value": 0.249,
+      "delta_pct": 0.0,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "paper_claim_id": "s6.5:overall_p:pct_nh_asian",
+      "paper_value": 0.042,
+      "source_artifact": "outputs/phase7_axis_correlation.parquet",
+      "rederive_expression": "spearman_pvalue for axis=pct_nh_asian band=__ALL_BANDS__",
+      "rederived_value": 0.042,
+      "delta_pct": 0.0,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "paper_claim_id": "s6.5:top3_correlations",
+      "paper_value": "larceny_theft\u00d7pct_nh_asian=0.716; property_destruction_vandalism\u00d7pct_hispanic=0.649; motor_vehicle_theft\u00d7pct_hispanic=0.642",
+      "source_artifact": "outputs/phase7_axis_correlation.parquet",
+      "rederive_expression": "top-3 by |rho| (excluding robbery n=3 ties)",
+      "rederived_value": "larceny_theft\u00d7pct_nh_asian=0.716; property_destruction_vandalism\u00d7pct_hispanic=0.649; motor_vehicle_theft\u00d7pct_hispanic=0.642",
+      "delta_pct": 0.0,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "paper_claim_id": "s6.5:band_rho:larceny_theft:pct_nh_asian",
+      "paper_value": 0.72,
+      "source_artifact": "outputs/phase7_axis_correlation.parquet",
+      "rederive_expression": "spearman_rho for larceny_theft \u00d7 pct_nh_asian",
+      "rederived_value": 0.72,
+      "delta_pct": 0.0,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "paper_claim_id": "s6.5:band_rho:property_destruction_vandalism:pct_hispanic",
+      "paper_value": 0.65,
+      "source_artifact": "outputs/phase7_axis_correlation.parquet",
+      "rederive_expression": "spearman_rho for property_destruction_vandalism \u00d7 pct_hispanic",
+      "rederived_value": 0.65,
+      "delta_pct": 0.0,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "paper_claim_id": "s6.5:band_rho:motor_vehicle_theft:pct_hispanic",
+      "paper_value": 0.64,
+      "source_artifact": "outputs/phase7_axis_correlation.parquet",
+      "rederive_expression": "spearman_rho for motor_vehicle_theft \u00d7 pct_hispanic",
+      "rederived_value": 0.64,
+      "delta_pct": 0.0,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "paper_claim_id": "r2_2_5k:L2plus_pct",
+      "paper_value": 67.7,
+      "source_artifact": "outputs/experiment_r2_2_5k/transfer_difficulty.parquet",
+      "rederive_expression": "(diff_score >= 2).mean()*100",
+      "rederived_value": 67.742,
+      "delta_pct": 0.062,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "paper_claim_id": "r2_5k:L2plus_pct",
+      "paper_value": 55.6,
+      "source_artifact": "outputs/experiment_r2_5k/transfer_difficulty.parquet",
+      "rederive_expression": "(diff_score >= 2).mean()*100",
+      "rederived_value": 55.556,
+      "delta_pct": 0.0791,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "paper_claim_id": "r3:rank:v15f:motor_vehicle_theft",
+      "paper_value": 1,
+      "source_artifact": "outputs/experiment_r3_compare/d3_3_band_ranking.parquet",
+      "rederive_expression": "v15f_rank[motor_vehicle_theft]",
+      "rederived_value": 1,
+      "delta_pct": 0.0,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "paper_claim_id": "r3:rank:r3a:motor_vehicle_theft",
+      "paper_value": 2,
+      "source_artifact": "outputs/experiment_r3_compare/d3_3_band_ranking.parquet",
+      "rederive_expression": "r3a_rank[motor_vehicle_theft]",
+      "rederived_value": 2,
+      "delta_pct": 0.0,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "paper_claim_id": "r3:rank:r3b:motor_vehicle_theft",
+      "paper_value": 1,
+      "source_artifact": "outputs/experiment_r3_compare/d3_3_band_ranking.parquet",
+      "rederive_expression": "r3b_rank[motor_vehicle_theft]",
+      "rederived_value": 1,
+      "delta_pct": 0.0,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "paper_claim_id": "r3:rank:v15f:larceny_theft",
+      "paper_value": 2,
+      "source_artifact": "outputs/experiment_r3_compare/d3_3_band_ranking.parquet",
+      "rederive_expression": "v15f_rank[larceny_theft]",
+      "rederived_value": 2,
+      "delta_pct": 0.0,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "paper_claim_id": "r3:rank:r3a:larceny_theft",
+      "paper_value": 1,
+      "source_artifact": "outputs/experiment_r3_compare/d3_3_band_ranking.parquet",
+      "rederive_expression": "r3a_rank[larceny_theft]",
+      "rederived_value": 1,
+      "delta_pct": 0.0,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "paper_claim_id": "r3:rank:r3b:larceny_theft",
+      "paper_value": 2,
+      "source_artifact": "outputs/experiment_r3_compare/d3_3_band_ranking.parquet",
+      "rederive_expression": "r3b_rank[larceny_theft]",
+      "rederived_value": 2,
+      "delta_pct": 0.0,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "paper_claim_id": "r3:rank:v15f:burglary",
+      "paper_value": 3,
+      "source_artifact": "outputs/experiment_r3_compare/d3_3_band_ranking.parquet",
+      "rederive_expression": "v15f_rank[burglary]",
+      "rederived_value": 3,
+      "delta_pct": 0.0,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "paper_claim_id": "r3:rank:r3a:burglary",
+      "paper_value": 7,
+      "source_artifact": "outputs/experiment_r3_compare/d3_3_band_ranking.parquet",
+      "rederive_expression": "r3a_rank[burglary]",
+      "rederived_value": 7,
+      "delta_pct": 0.0,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "paper_claim_id": "r3:rank:r3b:burglary",
+      "paper_value": 7,
+      "source_artifact": "outputs/experiment_r3_compare/d3_3_band_ranking.parquet",
+      "rederive_expression": "r3b_rank[burglary]",
+      "rederived_value": 7,
+      "delta_pct": 0.0,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "paper_claim_id": "r3:rank:v15f:property_destruction_vandalism",
+      "paper_value": 4,
+      "source_artifact": "outputs/experiment_r3_compare/d3_3_band_ranking.parquet",
+      "rederive_expression": "v15f_rank[property_destruction_vandalism]",
+      "rederived_value": 4,
+      "delta_pct": 0.0,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "paper_claim_id": "r3:rank:r3a:property_destruction_vandalism",
+      "paper_value": 4,
+      "source_artifact": "outputs/experiment_r3_compare/d3_3_band_ranking.parquet",
+      "rederive_expression": "r3a_rank[property_destruction_vandalism]",
+      "rederived_value": 4,
+      "delta_pct": 0.0,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "paper_claim_id": "r3:rank:r3b:property_destruction_vandalism",
+      "paper_value": 4,
+      "source_artifact": "outputs/experiment_r3_compare/d3_3_band_ranking.parquet",
+      "rederive_expression": "r3b_rank[property_destruction_vandalism]",
+      "rederived_value": 4,
+      "delta_pct": 0.0,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "paper_claim_id": "r3:n_axes_same_sign",
+      "paper_value": 5,
+      "source_artifact": "outputs/experiment_r3_compare/d3_2_per_axis_overall.parquet",
+      "rederive_expression": "all_three_same_sign.sum()",
+      "rederived_value": 5,
+      "delta_pct": 0.0,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "paper_claim_id": "r3:n_axes_sig_same_sign",
+      "paper_value": 2,
+      "source_artifact": "outputs/experiment_r3_compare/d3_2_per_axis_overall.parquet",
+      "rederive_expression": "all_three_sig_same_sign.sum()",
+      "rederived_value": 2,
+      "delta_pct": 0.0,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "paper_claim_id": "r4:mv_theft_cal",
+      "paper_value": 0.795,
+      "source_artifact": "outputs/experiment_r4/lvm_metrics.parquet",
+      "rederive_expression": "calibration_ratio_mean[motor_vehicle_theft]",
+      "rederived_value": 0.795,
+      "delta_pct": 0.0,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "paper_claim_id": "r4:n_trained_bands",
+      "paper_value": 5,
+      "source_artifact": "outputs/experiment_r4/lvm_metrics.parquet",
+      "rederive_expression": "len(metrics)",
+      "rederived_value": 5,
+      "delta_pct": 0.0,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "paper_claim_id": "r4:mv_theft_transfer_L2plus_pct",
+      "paper_value": 100.0,
+      "source_artifact": "outputs/experiment_r4/lvm_transfer_difficulty.parquet",
+      "rederive_expression": "pct_score_2_or_higher[motor_vehicle_theft]",
+      "rederived_value": 100.0,
+      "delta_pct": 0.0,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "paper_claim_id": "r4:prop_dest_transfer_L2plus_pct",
+      "paper_value": 70.0,
+      "source_artifact": "outputs/experiment_r4/lvm_transfer_difficulty.parquet",
+      "rederive_expression": "pct_score_2_or_higher[property_destruction_vandalism]",
+      "rederived_value": 70.0,
+      "delta_pct": 0.0,
+      "status": "PASS",
+      "notes": ""
+    }
+  ]
+}

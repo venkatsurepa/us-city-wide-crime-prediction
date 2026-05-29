@@ -1,0 +1,105 @@
+# San Diego PD ibr_offense -> unified 11-category taxonomy
+# Date: 2026-05-17
+# Phase 2.5 — built from SAN per-year bulk-CSV dictionary.
+#
+# Source: seshat.datasd.org/police_nibrs/pd_nibrs_dictionary.csv. The
+# dictionary enumerates the published `ibr_offense` codespace: NIBRS
+# Group A codes (09A-39D, 40A-720) PLUS NIBRS Group B codes 90A-90Z.
+# DAL Phase 2.4 established the cohort policy for Group B exposed at
+# incident level: classified as OOS_admin to keep cohort consistent
+# with SEA / SAN-historic patterns where Group B is not published.
+#
+# This file is a thin SAN-specific overlay over
+# mappings/nibrs_groupA_to_unified.csv (v2). The NIBRS v2 CSV is NOT
+# edited; this file replicates the same dispositions for Group A codes
+# and adds SAN-specific OOS_admin rows for Group B + empty/null.
+# Method matches `dal_offense_to_unified.csv` (Phase 2.4) and supports
+# the methodology paper §8.9 candidate (Group-B-as-incident-level
+# cohort divergence).
+#
+# §4 keyword scan applied at construction. No Bucket A/B row label
+# matches an in-taxonomy crime keyword.
+#
+# Spatial uncertainty: 80m per registry.cities SAN.notes (block-level
+# rounding with geocode_status flag M/T/U; U-status rows have empty
+# lat/lng and are dropped in normalize).
+#
+# Mapping discipline:
+# - Group A in-taxonomy: same as nibrs_groupA_to_unified.csv (v2).
+# - Group A OOS_spec_omit: 100/210/250/26A-G/270/280/370/510/64A/B/720
+#   (same as NIBRS v2 expansion).
+# - Group B (90A-Z): OOS_admin per cohort consistency (DAL precedent).
+# - Empty/null ibr_offense: OOS_admin (handle in adapter — empty rows
+#   are recoded to 999 sentinel-equivalent; here we add an explicit
+#   empty-string row).
+#
+# Group B operator note: SAN exposes Group B incident-level publication.
+# If a future operator decision wants public-order Group B 90C/D/G/J
+# to be included as drug_weapon_public_order, the changes are local to
+# this CSV. The cohort consistency choice is preserved here.
+
+san_ibr_offense,unified_category,rationale
+09A,Homicide,direct (NIBRS Group A; Murder & Nonnegligent Manslaughter)
+09B,Homicide,direct (NIBRS Group A; Negligent Manslaughter)
+09C,Homicide,direct (NIBRS Group A; Justifiable Homicide)
+11A,Sexual assault,direct (NIBRS Group A; Rape)
+11B,Sexual assault,direct (NIBRS Group A; Sodomy)
+11C,Sexual assault,direct (NIBRS Group A; Sexual Assault With An Object)
+11D,Sexual assault,direct (NIBRS Group A; Fondling)
+36A,Sexual assault,direct (NIBRS Group A; Incest)
+36B,Sexual assault,direct (NIBRS Group A; Statutory Rape)
+120,Robbery,direct (NIBRS Group A)
+13A,Aggravated assault,direct (NIBRS Group A; Aggravated Assault)
+13B,Simple assault,direct (NIBRS Group A; Simple Assault)
+13C,Simple assault,NIBRS 13C Intimidation -> simple_assault per NIBRS CSV header rationale
+220,Burglary,direct (NIBRS Group A; Burglary/Breaking & Entering)
+23A,Larceny / theft,direct (NIBRS Group A; Pocket-picking)
+23B,Larceny / theft,direct (NIBRS Group A; Purse-snatching)
+23C,Larceny / theft,direct (NIBRS Group A; Shoplifting)
+23D,Larceny / theft,direct (NIBRS Group A; Theft From Building)
+23E,Larceny / theft,direct (NIBRS Group A; Theft From Coin-Operated Machine)
+23F,Larceny / theft,direct (NIBRS Group A; Theft From Motor Vehicle)
+23G,Larceny / theft,direct (NIBRS Group A; Theft of Motor Vehicle Parts)
+23H,Larceny / theft,direct (NIBRS Group A; All Other Larceny)
+240,Motor vehicle theft,direct (NIBRS Group A)
+200,Arson,direct (NIBRS Group A)
+290,Property destruction / vandalism,direct (NIBRS Group A; Destruction/Damage/Vandalism)
+35A,Drug / weapon / public order,direct (NIBRS Group A; Drug/Narcotic Violations)
+35B,Drug / weapon / public order,direct (NIBRS Group A; Drug Equipment Violations)
+520,Drug / weapon / public order,direct (NIBRS Group A; Weapon Law Violations)
+40A,Drug / weapon / public order,direct (NIBRS Group A; Prostitution)
+40B,Drug / weapon / public order,direct (NIBRS Group A; Assisting/Promoting Prostitution)
+40C,Drug / weapon / public order,direct (NIBRS Group A; Purchasing Prostitution)
+39A,Drug / weapon / public order,direct (NIBRS Group A; Betting/Wagering)
+39B,Drug / weapon / public order,direct (NIBRS Group A; Operating/Promoting/Assisting Gambling)
+39C,Drug / weapon / public order,direct (NIBRS Group A; Gambling Equipment Violation)
+39D,Drug / weapon / public order,SAN-published Group A NIBRS 39D (Sports Tampering); public-order
+100,OOS_spec_omit,operator-spec OMIT (NIBRS Group A; Kidnapping/Abduction)
+210,OOS_spec_omit,operator-spec OMIT (NIBRS Group A; Extortion/Blackmail)
+250,OOS_spec_omit,operator-spec OMIT (NIBRS Group A; Counterfeiting/Forgery)
+26A,OOS_spec_omit,operator-spec OMIT (NIBRS Group A; Fraud-False Pretenses)
+26B,OOS_spec_omit,operator-spec OMIT (NIBRS Group A; Fraud-Credit Card)
+26C,OOS_spec_omit,operator-spec OMIT (NIBRS Group A; Fraud-Impersonation)
+26D,OOS_spec_omit,operator-spec OMIT (NIBRS Group A; Fraud-Welfare)
+26E,OOS_spec_omit,operator-spec OMIT (NIBRS Group A; Fraud-Wire)
+26F,OOS_spec_omit,operator-spec OMIT (NIBRS Group A; Fraud-Identity)
+26G,OOS_spec_omit,operator-spec OMIT (NIBRS Group A; Fraud-Hacking)
+270,OOS_spec_omit,operator-spec OMIT (NIBRS Group A; Embezzlement)
+280,OOS_spec_omit,operator-spec OMIT (NIBRS Group A; Stolen Property Offenses)
+370,OOS_spec_omit,operator-spec OMIT (NIBRS Group A; Pornography/Obscene Material)
+510,OOS_spec_omit,operator-spec OMIT (NIBRS Group A; Bribery)
+64A,OOS_spec_omit,operator-spec OMIT (NIBRS Group A; Human Trafficking-Commercial Sex)
+64B,OOS_spec_omit,operator-spec OMIT (NIBRS Group A; Human Trafficking-Servitude)
+720,OOS_spec_omit,operator-spec OMIT (NIBRS Group A; Animal Cruelty)
+90A,OOS_admin,NIBRS Group B (Bad Checks); cohort-consistency policy
+90B,OOS_admin,NIBRS Group B (Curfew/Loitering/Vagrancy); cohort-consistency policy
+90C,OOS_admin,NIBRS Group B (Disorderly Conduct); cohort-consistency policy
+90D,OOS_admin,NIBRS Group B (DUI); cohort-consistency policy
+90E,OOS_admin,NIBRS Group B (Drunkenness); cohort-consistency policy
+90F,OOS_admin,NIBRS Group B (Family Offenses Nonviolent); cohort-consistency policy
+90G,OOS_admin,NIBRS Group B (Liquor Law); cohort-consistency policy
+90H,OOS_admin,NIBRS Group B (Peeping Tom); cohort-consistency policy
+90I,OOS_admin,NIBRS Group B (Runaway); cohort-consistency policy
+90J,OOS_admin,NIBRS Group B (Trespass of Real Property); cohort-consistency policy
+90Z,OOS_admin,NIBRS Group B all-other-offenses catch-all
+,OOS_admin,empty/null ibr_offense

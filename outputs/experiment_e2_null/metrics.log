@@ -1,0 +1,16 @@
+run-dir=outputs/experiment_e2_null/v15f_runs  feature-set=null (14 cols)
+  bos: 3 bands
+  sea: 5 bands
+  min: 2 bands
+  den: 6 bands
+  dc: 2 bands
+  sfo: 6 bands
+  san: 6 bands
+  dal: 6 bands
+  det: 7 bands
+  phi: 8 bands
+  chi: 8 bands
+  nyc: 9 bands
+total (city,band,seed): 340
+wrote outputs/experiment_e2_null/null_metrics.parquet (68 rows)
+calibration outside [0.3,3.0]: 0

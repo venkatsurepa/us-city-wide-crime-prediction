@@ -1,0 +1,53 @@
+19:36:37 | INFO    | 
+======================================================================
+CITY: BOS
+======================================================================
+19:36:37 | INFO    |   v15d feature drops for bos: none (baseline_14f for all types)
+19:36:37 | INFO    |   loaded 90,492 events from ./data/us/bos/events_v15f.parquet
+19:36:37 | INFO    |   H3 resolution verified: res-9
+19:36:37 | INFO    | 
+  applying taxonomy for bos (source: us_native_type)
+19:36:37 | INFO    | 
+  filtering types at >= 10,000 events
+19:36:37 | INFO    |   kept 3 types: ['larceny_theft', 'property_destruction_vandalism', 'simple_assault']
+19:36:37 | INFO    |   skipped 7 types: ['drug_weapon_public_order', 'aggravated_assault', 'motor_vehicle_theft', 'burglary', 'robbery', 'homicide', 'arson']
+19:36:37 | INFO    | 
+  checking for partial bins
+19:36:37 | WARNING |   DROPPED partial bins: {35: 1}
+19:36:37 | INFO    |   rows: 90,492 -> 90,484
+19:36:37 | INFO    |   re-indexed time_bin: 35 bins now [0, 34]
+19:36:37 | INFO    |   time window (monthly): 35 bins
+19:36:37 | INFO    |   split strategy: e3b_interleaved
+19:36:37 | INFO    |     e3b_interleaved: train=18 bins (yrs 1+2 ex-Q4), val=6 bins (Q4 yrs 1+2), test=11 bins (yr 3, partial OK)
+19:36:37 | INFO    |     n_train=18, n_val=6, n_test=11
+19:36:37 | INFO    | 
+  aggregating to monthly (cell, time_bin, type) counts
+19:36:37 | INFO    |   building full grid: 986 cells x 35 time bins x 3 types = 103,530 rows
+19:36:37 | INFO    |   grid: 103,530 rows
+19:36:37 | INFO    |   computing features
+19:36:53 | INFO    |     computing k-ring=1 neighbor sums
+19:36:53 | INFO    |     5,068 k-ring-1 edges, 9,316 k-ring-2 edges
+19:36:54 | INFO    |   saved features_long.parquet (103,530 rows)
+19:36:54 | INFO    | 
+  training 3 LGBs sequentially
+19:36:54 | INFO    | 
+  -> larceny_theft
+19:37:07 | INFO    |     saved outputs/experiment_e2_null/v15f_runs/seed_3/bos/lgb_models/larceny_theft.txt
+19:37:07 | INFO    |     test_pll = -0.7079, best_iter = 433
+19:37:07 | INFO    | 
+  -> property_destruction_vandalism
+19:37:17 | INFO    |     saved outputs/experiment_e2_null/v15f_runs/seed_3/bos/lgb_models/property_destruction_vandalism.txt
+19:37:17 | INFO    |     test_pll = -0.7577, best_iter = 424
+19:37:17 | INFO    | 
+  -> simple_assault
+19:37:27 | INFO    |     saved outputs/experiment_e2_null/v15f_runs/seed_3/bos/lgb_models/simple_assault.txt
+19:37:27 | INFO    |     test_pll = -0.6471, best_iter = 449
+19:37:27 | INFO    | 
+  aggregate metrics:
+19:37:27 | INFO    |     event-weighted mean PLL: -0.7092328585383629
+19:37:27 | INFO    |   wrote outputs/experiment_e2_null/v15f_runs/seed_3/bos/summary.md
+[E2 NULL] excluding from training: ['pct_nh_black', 'pct_hispanic', 'pct_nh_asian', 'adi_natrank', 'median_hh_income', 'adi_suppressed_int']
+[E2 NULL] BASELINE_FEATURE_COLS now 14 cols: ['log_pop_kontur', 'lag_1', 'lag_3', 'lag_6', 'rm_2', 'rm_4', 'rm_6', 'rm_12', 'quarter', 'trend_slope_6', 'nb_sum_1t', 'other_types_sum_1t', 'other_types_sum_rm_4', 'type_rank_in_cell']
+
+DONE: bos seed=3 elapsed 50.1s
+output: outputs/experiment_e2_null/v15f_runs/seed_3/bos/

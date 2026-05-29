@@ -1,0 +1,39 @@
+# DC MPD OFFENSE -> unified 11-category taxonomy
+# Date: 2026-05-17
+# Phase 2.2 — built at runtime from FEEDS/MPD/FeatureServer/{4,5,6,7,41}
+# OFFENSE groupBy stats.
+#
+# Source: DC Open Data — Crime Incidents per year
+#   FeatureServer base: https://maps2.dcgis.dc.gov/dcgis/rest/services/FEEDS/MPD/FeatureServer/
+#   Per-year layer ids resolved 2026-05-17 via opendata.dc.gov DCAT:
+#     2022 -> layer 4   2023 -> layer 5   2024 -> layer 6
+#     2025 -> layer 7   2026 -> layer 41
+#
+# Inventory: 9 distinct OFFENSE values across all per-year layers in
+# the 36-month window. DC MPD publishes only Part-I-equivalent offenses
+# on this feed (parallel to Minneapolis's UCR Part-I-only publication).
+# No simple_assault, drug_weapon_public_order, or
+# property_destruction_vandalism rows are present — those are not
+# omissions of the mapping; they are not in the source feed at all.
+#
+# Mapping discipline:
+# - 1:1 OFFENSE -> unified slug (no admin/spec_omit codes in the source).
+# - THEFT F/AUTO is "theft from auto" = larceny from MV, not MV theft.
+#   This is per MPD's own categorization: MV theft is a separate row.
+#
+# §4 keyword scan: nothing in this 9-row mapping lands in OOS_admin or
+# OOS_spec_omit; every published OFFENSE is in-taxonomy for unified-11.
+# Recorded as a clean mapping at build time.
+#
+# Spatial uncertainty: 80m (block-rounded; see registry.cities DC.notes).
+
+dc_offense,unified_category,rationale
+HOMICIDE,Homicide,direct
+SEX ABUSE,Sexual assault,MPD label for forcible sex offenses (NIBRS 11A-D family)
+ROBBERY,Robbery,direct
+ASSAULT W/DANGEROUS WEAPON,Aggravated assault,MPD ADW = aggravated assault (NIBRS 13A family)
+BURGLARY,Burglary,direct
+THEFT/OTHER,Larceny / theft,larceny-theft excluding from-auto and MV-theft
+THEFT F/AUTO,Larceny / theft,theft FROM motor vehicle (NIBRS 23F); not MV theft
+MOTOR VEHICLE THEFT,Motor vehicle theft,direct (NIBRS 240)
+ARSON,Arson,direct

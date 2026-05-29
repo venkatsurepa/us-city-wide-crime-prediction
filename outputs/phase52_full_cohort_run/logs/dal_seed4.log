@@ -1,0 +1,61 @@
+22:17:56 | INFO    | 
+======================================================================
+CITY: DAL
+======================================================================
+22:17:56 | INFO    |   v15d feature drops for dal: none (baseline_14f for all types)
+22:17:56 | INFO    |   loaded 259,030 events from ./data/us/dal/events_v15f.parquet
+22:17:56 | INFO    |   H3 resolution verified: res-9
+22:17:56 | INFO    | 
+  applying taxonomy for dal (source: us_native_type)
+22:17:56 | INFO    | 
+  filtering types at >= 10,000 events
+22:17:56 | INFO    |   kept 6 types: ['motor_vehicle_theft', 'larceny_theft', 'drug_weapon_public_order', 'property_destruction_vandalism', 'burglary', 'simple_assault']
+22:17:56 | INFO    |   skipped 4 types: ['aggravated_assault', 'robbery', 'arson', 'homicide']
+22:17:56 | INFO    | 
+  checking for partial bins
+22:17:56 | INFO    |   no partial bins detected
+22:17:56 | INFO    |   time window (monthly): 36 bins
+22:17:56 | INFO    |   split strategy: e3b_interleaved
+22:17:56 | INFO    |     e3b_interleaved: train=18 bins (yrs 1+2 ex-Q4), val=6 bins (Q4 yrs 1+2), test=12 bins (yr 3, partial OK)
+22:17:56 | INFO    |     n_train=18, n_val=6, n_test=12
+22:17:56 | INFO    | 
+  aggregating to monthly (cell, time_bin, type) counts
+22:17:56 | INFO    |   building full grid: 6,109 cells x 36 time bins x 6 types = 1,319,544 rows
+22:17:57 | INFO    |   grid: 1,319,544 rows
+22:17:57 | INFO    |   computing features
+22:20:08 | INFO    |     computing k-ring=1 neighbor sums
+22:20:18 | INFO    |     32,076 k-ring-1 edges, 61,234 k-ring-2 edges
+22:20:29 | INFO    |   saved features_long.parquet (1,319,544 rows)
+22:20:29 | INFO    | 
+  training 6 LGBs sequentially
+22:20:29 | INFO    | 
+  -> motor_vehicle_theft
+22:20:40 | INFO    |     saved ./outputs/phase52_full_cohort_run/v15f_runs/seed_4/dal/lgb_models/motor_vehicle_theft.txt
+22:20:40 | INFO    |     test_pll = -0.5690, best_iter = 498
+22:20:40 | INFO    | 
+  -> larceny_theft
+22:20:50 | INFO    |     saved ./outputs/phase52_full_cohort_run/v15f_runs/seed_4/dal/lgb_models/larceny_theft.txt
+22:20:50 | INFO    |     test_pll = -0.5566, best_iter = 480
+22:20:50 | INFO    | 
+  -> drug_weapon_public_order
+22:21:00 | INFO    |     saved ./outputs/phase52_full_cohort_run/v15f_runs/seed_4/dal/lgb_models/drug_weapon_public_order.txt
+22:21:00 | INFO    |     test_pll = -0.3349, best_iter = 500
+22:21:00 | INFO    | 
+  -> property_destruction_vandalism
+22:21:12 | INFO    |     saved ./outputs/phase52_full_cohort_run/v15f_runs/seed_4/dal/lgb_models/property_destruction_vandalism.txt
+22:21:12 | INFO    |     test_pll = -0.2739, best_iter = 500
+22:21:12 | INFO    | 
+  -> burglary
+22:21:24 | INFO    |     saved ./outputs/phase52_full_cohort_run/v15f_runs/seed_4/dal/lgb_models/burglary.txt
+22:21:24 | INFO    |     test_pll = -0.2294, best_iter = 500
+22:21:24 | INFO    | 
+  -> simple_assault
+22:21:33 | INFO    |     saved ./outputs/phase52_full_cohort_run/v15f_runs/seed_4/dal/lgb_models/simple_assault.txt
+22:21:33 | INFO    |     test_pll = -0.1836, best_iter = 499
+22:21:33 | INFO    | 
+  aggregate metrics:
+22:21:33 | INFO    |     event-weighted mean PLL: -0.4516456329805073
+22:21:33 | INFO    |   wrote ./outputs/phase52_full_cohort_run/v15f_runs/seed_4/dal/summary.md
+
+DONE: dal seed=4 elapsed 216.9s
+output: ./outputs/phase52_full_cohort_run/v15f_runs/seed_4/dal/

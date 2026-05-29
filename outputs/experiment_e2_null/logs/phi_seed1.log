@@ -1,0 +1,71 @@
+19:59:45 | INFO    | 
+======================================================================
+CITY: PHI
+======================================================================
+19:59:45 | INFO    |   v15d feature drops for phi: none (baseline_14f for all types)
+19:59:45 | INFO    |   loaded 384,845 events from ./data/us/phi/events_v15f.parquet
+19:59:45 | INFO    |   H3 resolution verified: res-9
+19:59:45 | INFO    | 
+  applying taxonomy for phi (source: us_native_type)
+19:59:45 | INFO    | 
+  filtering types at >= 10,000 events
+19:59:45 | INFO    |   kept 8 types: ['larceny_theft', 'simple_assault', 'motor_vehicle_theft', 'property_destruction_vandalism', 'aggravated_assault', 'drug_weapon_public_order', 'burglary', 'robbery']
+19:59:45 | INFO    |   skipped 3 types: ['sexual_assault', 'arson', 'homicide']
+19:59:45 | INFO    | 
+  checking for partial bins
+19:59:45 | INFO    |   no partial bins detected
+19:59:45 | INFO    |   time window (monthly): 36 bins
+19:59:45 | INFO    |   split strategy: e3b_interleaved
+19:59:45 | INFO    |     e3b_interleaved: train=18 bins (yrs 1+2 ex-Q4), val=6 bins (Q4 yrs 1+2), test=12 bins (yr 3, partial OK)
+19:59:45 | INFO    |     n_train=18, n_val=6, n_test=12
+19:59:45 | INFO    | 
+  aggregating to monthly (cell, time_bin, type) counts
+19:59:45 | INFO    |   building full grid: 3,054 cells x 36 time bins x 8 types = 879,552 rows
+19:59:45 | INFO    |   grid: 879,552 rows
+19:59:45 | INFO    |   computing features
+20:02:27 | INFO    |     computing k-ring=1 neighbor sums
+20:02:31 | INFO    |     16,728 k-ring-1 edges, 32,190 k-ring-2 edges
+20:02:43 | INFO    |   saved features_long.parquet (879,552 rows)
+20:02:43 | INFO    | 
+  training 8 LGBs sequentially
+20:02:43 | INFO    | 
+  -> larceny_theft
+20:03:00 | INFO    |     saved outputs/experiment_e2_null/v15f_runs/seed_1/phi/lgb_models/larceny_theft.txt
+20:03:00 | INFO    |     test_pll = -1.0720, best_iter = 500
+20:03:00 | INFO    | 
+  -> simple_assault
+20:03:19 | INFO    |     saved outputs/experiment_e2_null/v15f_runs/seed_1/phi/lgb_models/simple_assault.txt
+20:03:19 | INFO    |     test_pll = -0.8844, best_iter = 495
+20:03:19 | INFO    | 
+  -> motor_vehicle_theft
+20:03:36 | INFO    |     saved outputs/experiment_e2_null/v15f_runs/seed_1/phi/lgb_models/motor_vehicle_theft.txt
+20:03:36 | INFO    |     test_pll = -0.6992, best_iter = 499
+20:03:36 | INFO    | 
+  -> property_destruction_vandalism
+20:03:50 | INFO    |     saved outputs/experiment_e2_null/v15f_runs/seed_1/phi/lgb_models/property_destruction_vandalism.txt
+20:03:50 | INFO    |     test_pll = -0.6228, best_iter = 422
+20:03:50 | INFO    | 
+  -> aggravated_assault
+20:04:10 | INFO    |     saved outputs/experiment_e2_null/v15f_runs/seed_1/phi/lgb_models/aggravated_assault.txt
+20:04:10 | INFO    |     test_pll = -0.4243, best_iter = 493
+20:04:10 | INFO    | 
+  -> drug_weapon_public_order
+20:04:27 | INFO    |     saved outputs/experiment_e2_null/v15f_runs/seed_1/phi/lgb_models/drug_weapon_public_order.txt
+20:04:27 | INFO    |     test_pll = -0.3357, best_iter = 500
+20:04:27 | INFO    | 
+  -> burglary
+20:04:47 | INFO    |     saved outputs/experiment_e2_null/v15f_runs/seed_1/phi/lgb_models/burglary.txt
+20:04:47 | INFO    |     test_pll = -0.3113, best_iter = 496
+20:04:47 | INFO    | 
+  -> robbery
+20:05:03 | INFO    |     saved outputs/experiment_e2_null/v15f_runs/seed_1/phi/lgb_models/robbery.txt
+20:05:03 | INFO    |     test_pll = -0.2513, best_iter = 496
+20:05:03 | INFO    | 
+  aggregate metrics:
+20:05:03 | INFO    |     event-weighted mean PLL: -0.8059422431104882
+20:05:03 | INFO    |   wrote outputs/experiment_e2_null/v15f_runs/seed_1/phi/summary.md
+[E2 NULL] excluding from training: ['pct_nh_black', 'pct_hispanic', 'pct_nh_asian', 'adi_natrank', 'median_hh_income', 'adi_suppressed_int']
+[E2 NULL] BASELINE_FEATURE_COLS now 14 cols: ['log_pop_kontur', 'lag_1', 'lag_3', 'lag_6', 'rm_2', 'rm_4', 'rm_6', 'rm_12', 'quarter', 'trend_slope_6', 'nb_sum_1t', 'other_types_sum_1t', 'other_types_sum_rm_4', 'type_rank_in_cell']
+
+DONE: phi seed=1 elapsed 319.0s
+output: outputs/experiment_e2_null/v15f_runs/seed_1/phi/

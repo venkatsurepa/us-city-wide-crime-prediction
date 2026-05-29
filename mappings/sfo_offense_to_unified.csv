@@ -1,0 +1,82 @@
+# San Francisco PD incident_category -> unified 11-category taxonomy
+# Date: 2026-05-17
+# Phase 2.3 — built at runtime from Socrata wg3w-h783 groupBy stats.
+#
+# Source: data.sfgov.org/resource/wg3w-h783.json (Police Department
+# Incident Reports: 2018 to Present). Mapping keys on
+# `incident_category` (top-level SFPD categorization). The `Assault`
+# category is sub-split via `incident_subcategory` into Simple Assault
+# vs Aggravated Assault — handled in normalize() via tuple lookup,
+# parallel to Chicago's (primary_type, description) backup-lookup
+# pattern (chi_iucr_to_unified.csv §primary+secondary).
+#
+# Inventory: 50 distinct incident_category values in the 36-month
+# window (2023-05 -> 2026-05). 323,682 rows pre-normalize.
+#
+# Mapping discipline:
+# - Bucket A (OOS_admin): SFPD admin/operational categories that do
+#   not correspond to crime events.
+# - Bucket B (OOS_spec_omit): financial-fraud and trafficking categories
+#   outside the 11-cat scope per operator brief.
+# - Mapped (in-taxonomy): 11-cat slugs.
+#
+# Sex offense handling: 'Sex Offense' top-level maps to Sexual assault
+# at the category level; the (Sex Offense, Prostitution) subcategory
+# tuple is rerouted to drug_weapon_public_order in normalize().
+#
+# §4 keyword scan: applied at construction. No in-taxonomy keyword
+# (theft/weapon/drug/burglar/robbery/arson/homicide/murder/assault/
+# damage/criminal-mischief/narcotic) appears in any Bucket A or B row
+# label. Mapping is clean at build time.
+
+sfo_incident_category,unified_category,rationale
+Larceny Theft,Larceny / theft,direct
+Other Miscellaneous,OOS_admin,non-classifiable / catch-all
+Malicious Mischief,Property destruction / vandalism,SFPD label for vandalism
+Assault,Simple assault,SFPD top-level; subcategory splits to aggravated via tuple lookup in normalize
+Burglary,Burglary,direct
+Motor Vehicle Theft,Motor vehicle theft,direct
+Recovered Vehicle,OOS_admin,recovery event not a crime
+Non-Criminal,OOS_admin,SFPD label for non-crime incident
+Warrant,OOS_admin,administrative
+Fraud,OOS_spec_omit,operator-spec OMIT (financial fraud)
+Drug Offense,Drug / weapon / public order,direct
+Lost Property,OOS_admin,non-crime report
+Missing Person,OOS_admin,non-crime report
+Robbery,Robbery,direct
+Suspicious Occ,OOS_admin,SFPD investigative tag not a crime
+Disorderly Conduct,Drug / weapon / public order,public-order
+Offences Against The Family And Children,OOS_admin,family-court referrals not part of incident-level scope
+Miscellaneous Investigation,OOS_admin,non-crime investigative
+Traffic Violation Arrest,OOS_admin,traffic
+Other,OOS_admin,non-classifiable
+Other Offenses,OOS_admin,non-classifiable subcategorization
+Weapons Offense,Drug / weapon / public order,direct
+Weapons Carrying Etc,Drug / weapon / public order,direct (concealed-carry style)
+Stolen Property,OOS_spec_omit,operator-spec OMIT (NIBRS 280)
+Case Closure,OOS_admin,administrative
+Forgery And Counterfeiting,OOS_spec_omit,operator-spec OMIT (NIBRS 250)
+Courtesy Report,OOS_admin,administrative
+Arson,Arson,direct
+Traffic Collision,OOS_admin,traffic
+Vandalism,Property destruction / vandalism,direct
+,OOS_admin,empty category label
+Fire Report,OOS_admin,non-crime
+Embezzlement,OOS_spec_omit,operator-spec OMIT (NIBRS 270)
+Sex Offense,Sexual assault,SFPD top-level; Prostitution subcategory rerouted in normalize
+Prostitution,Drug / weapon / public order,public-order (UK precedent)
+Civil Sidewalks,OOS_admin,SF-specific ordinance / not a crime category
+Vehicle Impounded,OOS_admin,administrative
+Suicide,OOS_admin,not a crime in SF jurisdiction
+Vehicle Misplaced,OOS_admin,administrative
+Drug Violation,Drug / weapon / public order,direct
+Rape,Sexual assault,direct
+Homicide,Homicide,direct
+Liquor Laws,Drug / weapon / public order,public-order
+Suspicious,OOS_admin,SFPD investigative tag
+"Human Trafficking (A), Commercial Sex Acts",OOS_spec_omit,operator-spec OMIT (NIBRS 64A)
+Motor Vehicle Theft?,Motor vehicle theft,SFPD label typo
+Gambling,Drug / weapon / public order,public-order
+Weapons Offence,Drug / weapon / public order,alt spelling of Weapons Offense
+"Human Trafficking, Commercial Sex Acts",OOS_spec_omit,operator-spec OMIT (NIBRS 64A) alt label
+"Human Trafficking (B), Involuntary Servitude",OOS_spec_omit,operator-spec OMIT (NIBRS 64B)

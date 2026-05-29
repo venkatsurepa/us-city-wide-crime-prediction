@@ -1,0 +1,394 @@
+# CHANGELOG
+# 2026-05-15  Phase 1 smoke-test gate audit applied (operator approved):
+#   - Boston: 17 reclassifications; root cause of band_3 PLL divergence was
+#     SICK ASSIST family misclassification (22,473 events). See
+#     outputs/mapping_csv_audit.md for the per-row rationale table.
+#   - Minneapolis: 1 reclassification (ABSVAR placeholder -> OOS_admin).
+#   Seattle (NIBRS Group A) unchanged - audit found clean.
+#
+# Boston PD RMS offense codes -> unified 11-category taxonomy
+# Date: 2026-05-15
+# Phase 0 closure (T6) — US 16-city ingestion plan v2.
+#
+# Source: data.boston.gov RMS_Offense_Codes lookup XLSX
+#   Package: https://data.boston.gov/api/3/action/package_show?id=crime-incident-reports-august-2015-to-date-source-new-system
+#   Resource id: 3aeccf51-a231-4555-ba21-74572b4c33d6
+#   Direct download (302 -> S3): https://data.boston.gov/dataset/6220d948-eae2-4e4b-8723-2dc8e67722a3/resource/3aeccf51-a231-4555-ba21-74572b4c33d6/download/rmsoffensecodes.xlsx
+# Path taken: PATH A (canonical RMS_Offense_Codes lookup file). 576 BPD codes total in lookup.
+# Path B (extract distinct OFFENSE_CODE/OFFENSE_DESCRIPTION pairs from the
+# crime-incident-reports CSV) was not required — Path A succeeded.
+#
+# Unified 11-category taxonomy (us_16city_ingestion_plan_v2 §4):
+#   Homicide / Sexual assault / Robbery / Aggravated assault / Simple assault /
+#   Burglary / Larceny / theft / Motor vehicle theft / Arson /
+#   Property destruction / vandalism / Drug / weapon / public order
+#
+# Mapping discipline (per four-city paper §2.4 K5<->HO14 precedent):
+# - Conservative: when an offense could map to multiple categories, the more
+#   specific or more severe category was selected.
+# - Order precedence: Robbery before Larceny; Burglary before Larceny; Motor vehicle
+#   theft before generic Larceny; Aggravated assault before Simple assault.
+# - ADW / A.D.W. / weapon-bearing assault -> Aggravated assault.
+# - Intimidation / threats / stalking / harassment -> Simple assault (per NIBRS 13C precedent).
+# - Vandalism / mischief / property damage / graffiti -> Property destruction / vandalism.
+# - Drug, weapon, prostitution, gambling, disorderly conduct, liquor-law, trespass,
+#   curfew, vagrancy, riot, disturbing-the-peace -> Drug / weapon / public order.
+#
+# Out-of-scope omissions (NOT rows in this file; adapter MUST drop these on read):
+# - Financial/fraud/forgery/counterfeit/embezzlement/stolen-property/identity-theft
+# - Kidnapping / abduction / custodial interference
+# - Pornography / obscene material
+# - Animal cruelty
+# - Human trafficking
+# - Administrative/investigative codes: warrants, fugitive returns, missing persons,
+#   runaways, sudden-death/sick-assist, MV-accident/traffic/hit-and-run, protective
+#   custody, found property, etc. — not 11-cat incident events.
+#
+# Phase 0 starter mapping caveat: this maps the canonical RMS_Offense_Codes lookup
+# (last_modified 2017-03-15). Mark43 RMS (in production since 2019-09) has added
+# offense codes that may NOT all appear here. The Phase 1 BOS adapter MUST log
+# every unmapped OFFENSE_CODE observed in the live CSV and either extend this file
+# with explicit additions OR drop those rows with "unmapped_code" provenance.
+
+bpd_offense_code,bpd_offense_description,unified_category
+612,LARCENY PURSE SNATCH - NO FORCE,Larceny / theft
+613,LARCENY SHOPLIFTING,Larceny / theft
+615,LARCENY THEFT OF MV PARTS & ACCESSORIES,Larceny / theft
+1731,INCEST,Sexual assault
+2646,LIQUOR - DRINKING IN PUBLIC,Drug / weapon / public order
+2204,LIQUOR LAW VIOLATION,Drug / weapon / public order
+123,MANSLAUGHTER - NON-VEHICLE - NEGLIGENCE,Homicide
+121,MANSLAUGHTER - VEHICLE - NEGLIGENCE,Homicide
+111,"MURDER, NON-NEGLIGIENT MANSLAUGHTER",Homicide
+1711,OPEN & GROSS LEWDNESS,Drug / weapon / public order
+2007,VIOL. OF RESTRAINING ORDER W NO ARREST,Drug / weapon / public order
+2102,OPERATING UNDER THE INFLUENCE DRUGS,Drug / weapon / public order
+2616,POSSESSION OF BURGLARIOUS TOOLS,Burglary
+3106,PROPERTY - ACCIDENTAL DAMAGE,OOS_admin
+1603,PROSTITUTION - ASSISTING OR PROMOTING,Drug / weapon / public order
+1605,PROSTITUTION - COMMON NIGHTWALKER,Drug / weapon / public order
+1601,PROSTITUTION,Drug / weapon / public order
+1602,PROSTITUTION - SOLICITING,Drug / weapon / public order
+242,RAPE - ATTEMPT - SODOMY,Sexual assault
+254,RAPE - COMPLETE - FONDLING,Sexual assault
+271,RAPE - COMPLETE - OTHER,Sexual assault
+244,RAPE - ATTEMPT - FONDLING,Sexual assault
+251,RAPE - COMPLETE - FORCIBLE,Sexual assault
+241,RAPE - ATTEMPT - FORCIBLE,Sexual assault
+243,RAPE - ATTEMPT - SEXUAL ASSAULT W/ OBJECT,Sexual assault
+261,RAPE - ATTEMPT - OTHER,Sexual assault
+252,RAPE - COMPLETE - SODOMY,Sexual assault
+253,RAPE - COMPLETE - SEXUAL ASSAULT W/ OBJECT,Sexual assault
+301,ROBBERY - STREET,Robbery
+311,ROBBERY - COMMERCIAL,Robbery
+351,ROBBERY - BANK,Robbery
+361,ROBBERY - OTHER,Robbery
+371,ROBBERY - HOME INVASION,Robbery
+381,ROBBERY - CAR JACKING,Robbery
+1730,SEXUAL ASSAULT INVESTIGATION,OOS_admin
+801,ASSAULT - SIMPLE,Simple assault
+804,STALKING,Simple assault
+1704,STATUTORY RAPE,Sexual assault
+2647,THREATS TO DO BODILY HARM,Simple assault
+2610,TRESPASSING,Drug / weapon / public order
+1402,VANDALISM,Property destruction / vandalism
+1415,GRAFFITI,Property destruction / vandalism
+2006,VIOL. OF RESTRAINING ORDER W ARREST,Drug / weapon / public order
+802,ASSAULT SIMPLE - BATTERY,Simple assault
+423,ASSAULT - AGGRAVATED,Simple assault
+413,ASSAULT - AGGRAVATED - BATTERY,Simple assault
+724,AUTO THEFT,Motor vehicle theft
+727,AUTO THEFT - LEASED/RENTED VEHICLE,Motor vehicle theft
+706,AUTO THEFT - MOTORCYCLE / SCOOTER,Motor vehicle theft
+541,BURGLARY - COMMERICAL - ATTEMPT,Burglary
+540,BURGLARY - COMMERICAL - FORCE,Burglary
+562,BURGLARY - OTHER - NO FORCE,Burglary
+561,BURGLARY - OTHER - ATTEMPT,Burglary
+542,BURGLARY - COMMERICAL - NO FORCE,Burglary
+521,BURGLARY - RESIDENTIAL - ATTEMPT,Burglary
+520,BURGLARY - RESIDENTIAL - FORCE,Burglary
+522,BURGLARY - RESIDENTIAL - NO FORCE,Burglary
+560,BURGLARY - OTHER - FORCE,Burglary
+2672,BIOLOGICAL THREATS,Simple assault
+2648,BOMB THREAT,Simple assault
+2004,CHILD ABANDONMENT (NO ASSAULT),Simple assault
+2003,CHILD ENDANGERMENT (NO ASSAULT),Simple assault
+2617,CONSPIRACY EXCEPT DRUG LAW,Drug / weapon / public order
+2670,CRIMINAL HARASSMENT,Simple assault
+2405,DISORDERLY CONDUCT,Drug / weapon / public order
+1825,DRUGS - POSSESSION OF DRUG PARAPHANALIA,Drug / weapon / public order
+1815,DRUGS - POSSESSION,Drug / weapon / public order
+1832,DRUGS - SICK ASSIST - OTHER HARMFUL DRUG,OOS_admin
+1831,DRUGS - SICK ASSIST - OTHER NARCOTIC,OOS_admin
+2609,DRUGS - GLUE INHALATION,Drug / weapon / public order
+1810,DRUGS - SALE / MANUFACTURING,Drug / weapon / public order
+1830,DRUGS - SICK ASSIST - HEROIN,OOS_admin
+2618,EXPLOSIVES - POSSESSION OR USE,Drug / weapon / public order
+1721,FAILURE TO REGISTER AS A SEX OFFENDER,Sexual assault
+3016,FIREARM/WEAPON - ACCIDENTAL INJURY / DEATH,OOS_admin
+1501,"WEAPON - FIREARM - CARRYING / POSSESSING, ETC",Drug / weapon / public order
+3203,FIREARM/WEAPON - LOST,OOS_admin
+1503,"WEAPON - OTHER - CARRYING / POSSESSING, ETC",Drug / weapon / public order
+1502,WEAPON - FIREARM - SALE / TRAFFICKING,Drug / weapon / public order
+1901,GAMBLING - BETTING / WAGERING,Drug / weapon / public order
+1702,INDECENT ASSAULT AND BATTERY,Sexual assault
+1703,INDECENT EXPOSURE / LEWD AND LASCIVIOUS,Sexual assault
+3170,INTIMIDATING WITNESS,Simple assault
+616,LARCENY THEFT OF BICYCLE,Larceny / theft
+618,LARCENY THEFT FROM COIN-OP MACHINE,Larceny / theft
+617,LARCENY THEFT FROM BUILDING,Larceny / theft
+614,LARCENY THEFT FROM MV - NON-ACCESSORY,Larceny / theft
+619,LARCENY ALL OTHERS,Larceny / theft
+611,LARCENY PICK-POCKET,Larceny / theft
+900,ARSON,Arson
+1504,WEAPON - OTHER - OTHER VIOLATION,Drug / weapon / public order
+1510,WEAPON - FIREARM - OTHER VIOLATION,Drug / weapon / public order
+1902,GAMBLING - OPERATING/PROMOTING/ASSISTING,Drug / weapon / public order
+1903,GAMBLING - EQUIP VIOLATIONS,Drug / weapon / public order
+1904,GAMBLING - SPORTS TAMPERING,Drug / weapon / public order
+2101,OPERATING UNDER THE INFLUENCE ALCOHOL,Drug / weapon / public order
+2629,HARASSMENT,Simple assault
+3831,M/V - LEAVING SCENE - PROPERTY DAMAGE,Property destruction / vandalism
+111,MURDER NON-NEGLIGIENT MANSLAUGHTER,Homicide
+121,MANSLAUGHTER - VEHICLE - NEGLIGENCE,Homicide
+122,MANSLAUGHTER - TRAIN ETC. VICTIM NON-NEGLIGENCE,Homicide
+123,MANSLAUGHTER - NON-VEHICLE - NEGLIGENCE,Homicide
+124,MANSLAUGHTER - VEHICLE - NEGLIGENCE OF VICTIM,Homicide
+125,MANSLAUGHTER - TRAIN ETC. VICTIM NEGLIGENCE,Homicide
+222,RAPE - FEMALE ATTEMPT FORCE,Sexual assault
+230,RAPE - FEMALE - ATTEMPT FORCE - UNDER 16,Sexual assault
+236,RAPE - FEMALE - DRUGGING,Sexual assault
+211,RAPE - FEMALE - FORCE,Sexual assault
+232,RAPE - FEMALE FORCE - UNDER 16,Sexual assault
+233,RAPE - FEMALE - FORCE UNDER 16 DSS/DA REFFERRAL,Sexual assault
+224,RAPE - FEMALE/MALE - ATTEMPT FORCE - UNNATURAL ACT,Sexual assault
+213,RAPE - FEMALE/MALE - FORCE - UNNATURAL ACT,Sexual assault
+223,RAPE - MALE - ATTEMPT FORCE,Sexual assault
+231,RAPE - MALE - ATTEMPT FORCE - UNDER 16,Sexual assault
+237,RAPE - MALE - DRUGGING,Sexual assault
+212,RAPE - MALE - FORCE,Sexual assault
+234,RAPE - MALE - FORCE - UNDER 16,Sexual assault
+235,RAPE - MALE - FORCE - UNDER 16 DSS/DA REFERRAL,Sexual assault
+301,ROBBERY - FIREARM - BANK,Robbery
+302,ROBBERY - FIREARM - BUSINESS,Robbery
+304,ROBBERY - FIREARM - GAS STATION,Robbery
+303,ROBBERY - FIREARM - CHAIN STORE,Robbery
+305,ROBBERY - FIREARM  - MISCELLANEOUS,Robbery
+306,ROBBERY - FIREARM - RESIDENCE,Robbery
+307,ROBBERY - FIREARM - STREET,Robbery
+308,ROBBERY - FIREARM - TAXI,Robbery
+309,ROBBERY - KNIFE - BANK,Robbery
+310,ROBBERY - KNIFE - BUSINESS,Robbery
+311,ROBBERY - KNIFE - CHAIN STORE,Robbery
+312,ROBBERY - KNIFE - GAS STATION,Robbery
+313,ROBBERY - KNIFE - MISCELLANEOUS,Robbery
+314,ROBBERY - KNIFE- RESIDENCE,Robbery
+315,ROBBERY - KNIFE - STREET,Robbery
+316,ROBBERY - KNIFE - TAXI,Robbery
+317,ROBBERY - OTHER WEAPON - BANK,Robbery
+318,ROBBERY - OTHER WEAPON - BUSINESS,Robbery
+319,ROBBERY - OTHER WEAPON - CHAIN STORE,Robbery
+320,ROBBERY - OTHER WEAPON - GAS STATION,Robbery
+321,ROBBERY - OTHER WEAPON - MISCELLANEOUS,Robbery
+322,ROBBERY - OTHER WEAPON - RESIDENCE,Robbery
+323,ROBBERY - OTHER WEAPON - STREET,Robbery
+324,ROBBERY - OTHER WEAPON - TAXI,Robbery
+333,ROBBERY - UNARMED - BANK,Robbery
+334,ROBBERY - UNARMED - BUSINESS,Robbery
+335,ROBBERY - UNARMED - CHAIN STORE,Robbery
+336,ROBBERY - UNARMED - GAS STATION,Robbery
+337,ROBBERY - UNARMED - MISCELLANEOUS,Robbery
+338,ROBBERY - UNARMED - RESIDENCE,Robbery
+339,ROBBERY - UNARMED - STREET,Robbery
+340,ROBBERY - UNARMED - TAXI,Robbery
+341,ROBBERY ATTEMPT - FIREARM - BANK,Robbery
+342,ROBBERY ATTEMPT - FIREARM - BUSINESS,Robbery
+343,ROBBERY ATTEMPT - FIREARM - CHAIN STORE,Robbery
+344,ROBBERY ATTEMPT - FIREARM - GAS STATION,Robbery
+345,ROBBERY ATTEMPT - FIREARM - MISCELLANEOUS,Robbery
+346,ROBBERY ATTEMPT - FIREARM - RESIDENCE,Robbery
+347,ROBBERY ATTEMPT - FIREARM - STREET,Robbery
+348,ROBBERY ATTEMPT - FIREARM - TAXI,Robbery
+349,ROBBERY ATTEMPT - KNIFE - BANK,Robbery
+350,ROBBERY ATTEMPT - KNIFE - BUSINESS,Robbery
+351,ROBBERY ATTEMPT - KNIFE - CHAIN STORE,Robbery
+352,ROBBERY ATTEMPT - KNIFE - GAS STATION,Robbery
+353,ROBBERY ATTEMPT - KNIFE - MISCELLANEOUS,Robbery
+354,ROBBERY ATTEMPT - KNIFE - RESIDENCE,Robbery
+355,ROBBERY ATTEMPT - KNIFE - STREET,Robbery
+356,ROBBERY ATTEMPT - KNIFE - TAXI,Robbery
+357,ROBBERY ATTEMPT - OTHER WEAPON - BANK,Robbery
+358,ROBBERY ATTEMPT - OTHER WEAPON - BUSINESS,Robbery
+359,ROBBERY ATTEMPT - OTHER WEAPON - CHAIN STORE,Robbery
+360,ROBBERY ATTEMPT - OTHER WEAPON - GAS STATION,Robbery
+361,ROBBERY ATTEMPT - OTHER WEAPON - MISCELLANEOUS,Robbery
+362,ROBBERY ATTEMPT - OTHER WEAPON - RESIDENCE,Robbery
+363,ROBBERY ATTEMPT - OTHER WEAPON - STREET,Robbery
+364,ROBBERY ATTEMPT - OTHER WEAPON - TAXI,Robbery
+401,ASSAULT & BATTERY D/W - GUN,Aggravated assault
+402,ASSAULT & BATTERY D/W - KNIFE,Aggravated assault
+403,ASSAULT & BATTERY D/W - OTHER,Aggravated assault
+411,ASSAULT D/W - GUN,Aggravated assault
+412,ASSAULT D/W - KNIFE,Aggravated assault
+413,ASSAULT D/W - OTHER,Aggravated assault
+421,ASSAULT & BATTERY D/W - GUN ON POLICE OFFICER,Aggravated assault
+422,ASSAULT & BATTERY D/W - KNIFE ON POLICE OFFICER,Aggravated assault
+423,ASSAULT & BATTERY D/W - OTHER ON POLICE OFFICER,Aggravated assault
+431,ASSAULT D/W - GUN ON POLICE OFFICER,Aggravated assault
+432,ASSAULT D/W - KNIFE ON POLICE OFFICER,Aggravated assault
+433,ASSAULT D/W - OTHER ON POLICE OFFICER,Aggravated assault
+520,B&E RESIDENCE DAY - FORCE,Burglary
+521,B&E RESIDENCE DAY - ATTEMPT FORCE,Burglary
+522,B&E RESIDENCE DAY - NO FORCE,Burglary
+527,B&E RESIDENCE DAY - NO PROP TAKEN,Burglary
+510,B&E RESIDENCE NIGHT - FORCE,Burglary
+511,B&E RESIDENCE NIGHT - ATTEMPT FORCE,Burglary
+512,B&E RESIDENCE NIGHT - NO FORCE,Burglary
+517,B&E RESIDENCE NIGHT - NO PROP TAKEN,Burglary
+540,B&E NON-RESIDENCE DAY - FORCIBLE,Burglary
+541,B&E NON-RESIDENCE DAY - ATTEMPT FORCE,Burglary
+542,B&E NON-RESIDENCE DAY - NO FORCE,Burglary
+543,B&E NON-RESIDENCE DAY - NO PROP TAKEN,Burglary
+547,B&E NON-RESIDENCE DAY - NO PROP TAKEN,Burglary
+530,B&E NON-RESIDENCE NIGHT - FORCE,Burglary
+531,B&E NON-RESIDENCE NIGHT - ATTEMPT FORCE,Burglary
+532,B&E NON-RESIDENCE NIGHT - NO FORCE,Burglary
+537,B&E NON-RESIDENCE NIGHT - NO PROP TAKEN,Burglary
+616,LARCENY BICYCLE $200 & OVER,Larceny / theft
+626,LARCENY BICYCLE $50 TO $199,Larceny / theft
+636,LARCENY BICYCLE UNDER $50,Larceny / theft
+618,LARCENY FROM COIN MACHINE $200 AND OVER,Larceny / theft
+628,LARCENY FROM COIN MACHINE $50 TO $199,Larceny / theft
+638,LARCENY FROM COIN MACHINE UNDER $50,Larceny / theft
+617,LARCENY IN A BUILDING $200 & OVER,Larceny / theft
+627,LARCENY IN A BUILDING $50 TO $199,Larceny / theft
+637,LARCENY IN A BUILDING UNDER $50,Larceny / theft
+614,LARCENY NON-ACCESSORY FROM VEH. $200 & OVER,Larceny / theft
+624,LARCENY NON-ACCESSORY FROM VEH. $50 TO $199,Larceny / theft
+634,LARCENY NON-ACCESSORY FROM VEH. UNDER $50,Larceny / theft
+619,LARCENY OTHER $200 & OVER,Larceny / theft
+629,LARCENY OTHER $50 TO $199,Larceny / theft
+639,LARCENY OTHER UNDER $50,Larceny / theft
+621,LARCENY PICK-POCKET $50 TO $199,Larceny / theft
+611,LARCENY PICK-POCKET $200 & OVER,Larceny / theft
+631,LARCENY PICK-POCKET UNDER $50,Larceny / theft
+612,LARCENY PURSE SNATCH INCL.NO FORCE $200 & OVER,Larceny / theft
+622,LARCENY PURSE SNATCH INCL.NO FORCE $50 TO $199,Larceny / theft
+632,LARCENY PURSE SNATCH INCL.NO FORCE UNDER $50,Larceny / theft
+613,LARCENY SHOPLIFTING $200 & OVER,Larceny / theft
+623,LARCENY SHOPLIFTING $50 TO $199,Larceny / theft
+633,LARCENY SHOPLIFTING UNDER $50,Larceny / theft
+615,LARCENY VEH. ACCESSORY $200 & OVER,Larceny / theft
+625,LARCENY VEH. ACCESSORY $50 & $199,Larceny / theft
+635,LARCENY VEH. ACESSORY UNDER $50,Larceny / theft
+649,LARCENY MOTOR VEHICLE PLATES,Larceny / theft
+723,ATTEMPTED AUTO THEFT,Motor vehicle theft
+724,AUTO THEFT,Motor vehicle theft
+727,AUTO THEFT LEASE/RENT VEHICLE,Motor vehicle theft
+735,AUTO THEFT - OUTSIDE - RECOVERED IN BOSTON,Motor vehicle theft
+770,AUTO THEFT - RECOVERED IN BY POLICE,Motor vehicle theft
+780,AUTO THEFT - RECOVERED IN BY OTHER,Motor vehicle theft
+790,AUTO THEFT - RECOVERED OUTSIDE,Motor vehicle theft
+801,SIMPLE ASSAULT,Simple assault
+802,ASSAULT & BATTERY,Simple assault
+901,ARSON - SINGLE DWELLING,Arson
+902,ARSON - MULTIPLE DWELLING,Arson
+905,ARSON - OTHER COMMERCIAL,Arson
+906,ARSON - COMMUNITY/PUB.STRUC.,Arson
+907,ARSON - ALL OTHER STRUCTURES,Arson
+920,ARSON - MOTOR VEHICLES,Arson
+930,ARSON - OTHER,Arson
+2648,BOMB THREAT,Simple assault
+2672,BIOLOGICAL THREATS,Simple assault
+2617,CONSPIRACY EXCEPT DRUG LAW,Drug / weapon / public order
+3305,DEMONSTRATIONS/RIOT,Drug / weapon / public order
+2405,DISORDERLY PERSON,Drug / weapon / public order
+2403,DISTURBING THE PEACE,Drug / weapon / public order
+1870,DRUGS - CONSP TO VIOL CONTROLLED SUBSTANCE,Drug / weapon / public order
+2609,DRUGS - GLUE INHALATION,Drug / weapon / public order
+1874,DRUGS - OTHER,Drug / weapon / public order
+1842,"DRUGS - POSS CLASS A - HEROIN, ETC.",Drug / weapon / public order
+1841,DRUGS - POSS CLASS A - INTENT TO MFR DIST DISP,Drug / weapon / public order
+1849,"DRUGS - POSS CLASS B - COCAINE, ETC.",Drug / weapon / public order
+1848,DRUGS - POSS CLASS B - INTENT TO MFR DIST DISP,Drug / weapon / public order
+1858,DRUGS - POSS  CLASS C,Drug / weapon / public order
+1855,DRUGS - POSS CLASS C - INTENT TO MFR DIST DISP,Drug / weapon / public order
+1864,DRUGS - POSS CLASS D - INTENT MFR DIST DISP,Drug / weapon / public order
+1863,"DRUGS - POSS CLASS D - MARIJUANA, ETC.",Drug / weapon / public order
+1866,DRUGS - POSS CLASS E INTENT TO MF DIST DISP,Drug / weapon / public order
+1868,DRUGS - POSS. HYPODERMIC NEEDLE,Drug / weapon / public order
+1843,DRUGS - PRESENT AT HEROIN,OOS_admin
+3023,DRUGS - SICK ASSIST - HARMFUL DRUG,OOS_admin
+3021,DRUGS - SICK ASSIST - HEROIN,OOS_admin
+1875,DRUGS - SICK ASSIST - METH,OOS_admin
+3022,DRUGS - SICK ASSIST - OTHER NARCOTICS,OOS_admin
+1847,DRUGS - TRAFFICKING IN COCAINE,Drug / weapon / public order
+1840,DRUGS - TRAFFICKING IN HEROIN,Drug / weapon / public order
+1873,DRUGS - UTTERING PRESC CONT SUBSTANCE,Drug / weapon / public order
+2618,EXPLOSIVES - POSSESSION OR USE,Drug / weapon / public order
+1721,FAILURE TO REGISTER AS A SEX OFFENDER,Sexual assault
+3017,FIREARM/WEAPON - ACCIDENTAL DEATH,OOS_admin
+3016,FIREARM/WEAPON - ACCIDENTAL INJURY,OOS_admin
+1501,FIREARM/WEAPON - CARRY - SELL - RENT,Drug / weapon / public order
+3119,FIREARM/WEAPON - FOUND OR CONFISCATED,OOS_admin
+3203,FIREARM/WEAPON - LOST,OOS_admin
+3204,FIREARM/WEAPON - LOST THEN LOCATED,OOS_admin
+1503,FIREARM/WEAPON - POSSESSION OF DANGEROUS,Drug / weapon / public order
+1502,FIREARM/WEAPON - VIOLATION,Drug / weapon / public order
+3151,HARASSING PHONE CALLS,Simple assault
+3170,INTIMIDATING WITNESS,Simple assault
+1710,LEWD & LACIVIOUS SPEECH & BEHAVIOR,Sexual assault
+2646,LIQUOR - DRINKING IN PUBLIC,Drug / weapon / public order
+2202,LIQUOR - ILLEGAL SALES - KEEPING - EXPOSING,Drug / weapon / public order
+2201,LIQUOR - INVOLVING MINORS,Drug / weapon / public order
+2204,LIQUOR - VIOLATION,Drug / weapon / public order
+2907,M/V - LEAVING SCENE - PROPERTY DAMAGE,Property destruction / vandalism
+1711,OPEN & GROSS LEWDNESS,Drug / weapon / public order
+2101,OPERATING UNDER INFLUENCE - ALCOHOL,Drug / weapon / public order
+2102,OPERATING UNDER INFLUENCE - DRUGS,Drug / weapon / public order
+2616,POSSESSION OF BURGLARIOUS TOOLS,Burglary
+3106,PROPERTY - ACCIDENTAL DAMAGE,OOS_admin
+1605,PROSTITUTE - COMMON NIGHTWALKER,Drug / weapon / public order
+1603,PROSTITUTE - DERIVING SUPPORT,Drug / weapon / public order
+1601,PROSTITUTION,Drug / weapon / public order
+1602,PROSTITUTION - SOLICITING,Drug / weapon / public order
+1607,PROSTITUTION/VICE - OTHER,Drug / weapon / public order
+1723,SEARCH WARRANT - RAPE INVESTIGATION,OOS_admin
+1720,SEX OFFENSE - OTHER,Sexual assault
+1704,STATUTORY RAPE,Sexual assault
+2647,THREATS TO DO BODILY HARM,Simple assault
+2610,TRESPASSING,Drug / weapon / public order
+1402,VANDALISM,Property destruction / vandalism
+1415,VANDALISM - GRAFFITI,Property destruction / vandalism
+2006,VIOLATION - RESTRAINING ORDER,Drug / weapon / public order
+1401,WILFUL & MAL. DESTRUCTION OF PROPERTY W/ARREST,Property destruction / vandalism
+701,AUTO THEFT TRUCK - RECOVERED IN BY POLICE,Motor vehicle theft
+702,AUTO THEFT TRUCK - RECOVERED IN BY OTHER,Motor vehicle theft
+704,AUTO THEFT TRUCK,Motor vehicle theft
+711,AUTO THEFT OTHER - RECOVERED IN BY POLICE,Motor vehicle theft
+712,AUTO THEFT OTHER - RECOVERED IN BY OTHER,Motor vehicle theft
+713,AUTO THEFT OTHER - RECOVERED OUTSIDE,Motor vehicle theft
+714,AUTO THEFT OTHER,Motor vehicle theft
+715,AUTO THEFT OTHER - OUTSIDE RECOVERED IN BOS,Motor vehicle theft
+804,STALKING,Simple assault
+900,ARSON,Arson
+706,AUTO THEFT - MOTORCYCLE,Motor vehicle theft
+1720,SEX OFFENSE - OTHER,Sexual assault
+1843,DRUGS - POSS CLASS B - INTENT TO MFR DIST DISP,Drug / weapon / public order
+1844,DRUGS - POSS CLASS C,Drug / weapon / public order
+1845,DRUGS - POSS CLASS D,Drug / weapon / public order
+1846,DRUGS - POSS CLASS E,Drug / weapon / public order
+3305,DEMONSTRATIONS / RIOT,Drug / weapon / public order
+2403,DISTURBING THE PEACE,Drug / weapon / public order
+1870,DRUGS - CONSP TO VIOL CONT SUB ACT,Drug / weapon / public order
+1874,DRUGS - OTHER,Drug / weapon / public order
+1842,"DRUGS - POSS CLASS A - HEROIN, ETC.",Drug / weapon / public order
+1841,DRUGS - POSS CLASS A - INTENT TO MFR DIST DISP,Drug / weapon / public order
+1849,"DRUGS - POSS CLASS B - COCAINE, ETC.",Drug / weapon / public order
+3119,FIREARM/WEAPON - FOUND OR CONFISCATED,OOS_admin
+1847,DRUGS - POSS CLASS C - INTENT TO MFR DIST DISP,Drug / weapon / public order
+1848,DRUGS - POSS CLASS D - INTENT TO MFR DIST DISP,Drug / weapon / public order
+1850,DRUGS - POSS CLASS E - INTENT TO MFR DIST DISP,Drug / weapon / public order
+1805,DRUGS - CLASS A TRAFFICKING OVER 18 GRAMS,Drug / weapon / public order
+1806,DRUGS - CLASS B TRAFFICKING OVER 18 GRAMS,Drug / weapon / public order
+1807,DRUGS - CLASS D TRAFFICKING OVER 50 GRAMS,Drug / weapon / public order

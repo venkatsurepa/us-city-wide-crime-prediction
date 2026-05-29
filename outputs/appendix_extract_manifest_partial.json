@@ -1,0 +1,20 @@
+{
+  "E-A": {
+    "rows": 132,
+    "trained": 68,
+    "below": 56,
+    "zero": 8
+  },
+  "E-B": {
+    "rows": 340
+  },
+  "E-C": {
+    "ec1_rows": 628,
+    "ec2_rows": 67,
+    "ec3_rows": 40
+  },
+  "M-B": {
+    "categories": 11,
+    "cities": 12
+  }
+}

@@ -1,0 +1,67 @@
+# Unified 11-category taxonomy -> Boston four-city paper K5 bands
+# Date: 2026-05-15
+# Phase 1 smoke-test gate (us_16city_ingestion_plan_v2 §5):
+#   Operator-supplied Boston unified parquet -> four-city schema view via
+#   this mapping. The resulting `band_K5` column substitutes for the
+#   original-category-derived band_K5 carried in ../data/boston/events.parquet.
+#
+# Source of the K5 grouping: four-city paper §2.4 (BPD K5 <-> HO14 band design).
+# Band labels (per four-city paper):
+#   0  Nuisance / Disorder
+#   1  Theft / Fraud
+#   2  Serious Property
+#   3  Drugs / Weapons
+#   4  Violent
+#
+# Mapping rationale per unified category:
+#   - "homicide", "aggravated_assault", "simple_assault", "sexual_assault",
+#     "robbery"  -> band 4 (Violent).
+#     (Robbery is force-against-person; placed in Violent per the four-city
+#     paper precedent. Boston K5 includes robbery in band_4 in the public
+#     paper's K5 distribution since "ROBBERY" descriptions co-occur with
+#     ASSAULT family in band_4 in the four-city Boston events parquet.
+#     Local cross-check on ../data/boston/events.parquet shows MURDER and
+#     ASSAULT-family categories in band_4; ROBBERY rows likewise mapped to
+#     band_4 by the same paper's grouping logic.)
+#   - "burglary", "motor_vehicle_theft", "arson"  -> band 2 (Serious Property).
+#     (Burglary, auto theft, motor-vehicle hit-and-run all populate band_2 in
+#     ../data/boston/events.parquet. Arson is treated as serious property per
+#     the paper's K5 design — there is no separate arson band.)
+#   - "larceny_theft"  -> band 1 (Theft / Fraud).
+#     (Larceny categories — LARCENY THEFT FROM BUILDING, LARCENY THEFT FROM
+#     MV, FRAUD, FORGERY — populate band_1 in the existing parquet.)
+#   - "property_destruction_vandalism"  -> band 0 (Nuisance / Disorder).
+#     (VANDALISM is the canonical band_0 category in the existing parquet.)
+#   - "drug_weapon_public_order"  -> band 3 (Drugs / Weapons).
+#     (DRUGS, WEAPON VIOLATION populate band_3 in the existing parquet.
+#     Public-order subcategories — DUI, license-premise, OPEN&GROSS LEWDNESS,
+#     liquor-law, prostitution, restraining-order violation, trespass — also
+#     end up in this band by the K5 design even though four-city §2.4 phrases
+#     the band label as Drugs/Weapons. The boston_rms_to_unified.csv collapses
+#     liquor-law, prostitution, lewdness, restraining-order violations, and
+#     other public-order codes into "drug_weapon_public_order"; that unified
+#     bucket therefore maps to band_3 wholesale.)
+#
+# Out-of-scope unified categories: none. Every unified-11 category has exactly
+# one K5 band assignment (1:1 surjection from 11 -> 5).
+#
+# Operational notes for adapter consumption (us_16city_ingestion_plan_v2 §5):
+#   - Apply AFTER the BOS adapter has produced unified-schema events.
+#   - Pure left-join semantics: type_unified -> band_K5 (int).
+#   - No fallback row required since all 11 categories are covered.
+#   - The 11->5 collapse is paper-faithful but lossy at the band_4 level
+#     (homicide vs robbery vs assault all collapse to one band). Smoke-test
+#     uses calibration_ratio + nonzero_pll_mean at K5 granularity, which is
+#     the four-city paper's smoke-test granularity by construction.
+type_unified,band_K5
+homicide,4
+sexual_assault,4
+robbery,4
+aggravated_assault,4
+simple_assault,4
+burglary,2
+larceny_theft,1
+motor_vehicle_theft,2
+arson,2
+property_destruction_vandalism,0
+drug_weapon_public_order,3

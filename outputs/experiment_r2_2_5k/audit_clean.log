@@ -1,0 +1,12 @@
+cells after dropping degenerate: 91
+
+D4 overall (degenerate-excluded):
+            axis  bias_slope_overall  bias_ci_lo  bias_ci_hi  ci_excludes_zero
+    pct_nh_black           -0.011317   -0.024562    0.003104             False
+    pct_hispanic           -0.044119   -0.056511   -0.032731              True
+    pct_nh_asian           -0.007803   -0.023586    0.006935             False
+     adi_natrank           -0.039423   -0.054909   -0.024261              True
+median_hh_income            0.010923   -0.001356    0.023529             False
+
+elapsed 7498.9s
+CLEAN_AUDIT_EXIT=0

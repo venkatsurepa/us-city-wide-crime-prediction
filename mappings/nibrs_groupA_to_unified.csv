@@ -1,0 +1,126 @@
+# NIBRS Group A offense codes -> unified 11-category taxonomy
+# Date: 2026-05-15 (initial), 2026-05-17 (v2 OOS_spec_omit expansion)
+# Phase 0 closure (T5) — US 16-city ingestion plan v2.
+#
+# CHANGELOG
+# 2026-05-17 v2 expansion: 14 OOS_spec_omit rows added for explicit
+#   self-documentation, matching the Boston RMS CSV pattern. The codes
+#   listed in the "Omitted Group A offenses" header comment below were
+#   previously implicit-OMIT (rows simply not in the CSV, so the adapter
+#   normalize() dropped them as unmapped). They are now explicit rows
+#   with unified_category=OOS_spec_omit so that downstream Bucket B
+#   counting (§3 framework) attributes them correctly rather than
+#   counting them in Bucket C (genuine taxonomy gap). Operator decision D
+#   (Phase 2.2 closure, 2026-05-17). Amortizes across SEA (Phase 1
+#   ingest, 24.4% unmapped previously) and SAN (Phase 2.5 once
+#   BulkCSVAdapter is built).
+#
+# Primary source: Seattle Police "Crime Data" canonical NIBRS code list
+#   https://data.seattle.gov/api/views/tazs-3rd5.json  (column metadata)
+#   https://data.seattle.gov/resource/tazs-3rd5.json   ($group on nibrs_offense_code)
+# Seattle PD is a NIBRS-submitting agency and exposes the canonical FBI code list
+# verbatim via the nibrs_offense_code field; the codes below were extracted from
+# the live $group query on 2026-05-15.
+#
+# Secondary corroboration (not parseable via WebFetch but referenced for the
+# operator brief):
+#   FBI BJS Group A/B Offense Listing PDF
+#   https://bjs.ojp.gov/sites/g/files/xyckuh236/files/media/document/offensea_offenseb.pdf
+#   Wikipedia "National Incident-Based Reporting System" (24 Group A categories
+#   by name — matches Seattle's code list one-to-one in category structure).
+#
+# Unified 11-category taxonomy (us_16city_ingestion_plan_v2 §4):
+#   1. Homicide
+#   2. Sexual assault
+#   3. Robbery
+#   4. Aggravated assault
+#   5. Simple assault
+#   6. Burglary
+#   7. Larceny / theft
+#   8. Motor vehicle theft
+#   9. Arson
+#  10. Property destruction / vandalism
+#  11. Drug / weapon / public order
+#
+# Mapping notes:
+# - 13C Intimidation -> Simple assault. NIBRS classifies intimidation as a
+#   non-physical assault (verbal threats causing fear of bodily harm without
+#   weapon display); severity-tier clusters with simple assault, not aggravated.
+# - 40A/40B/40C Prostitution offenses -> Drug / weapon / public order. Grouped
+#   with public-order per the UK precedent referenced in the operator brief
+#   (consensual-vice classification; severity tier matches drug/weapon/public-order
+#   rather than violent or property categories).
+# - 39A/39B/39C Gambling offenses -> Drug / weapon / public order. Same
+#   public-order grouping rationale.
+# - 35A/35B Drug offenses -> Drug / weapon / public order. Standard.
+# - 520 Weapon Law Violations -> Drug / weapon / public order. Standard.
+#
+# Omitted Group A offenses (out of 11-category scope; not loaded by adapters):
+# - 100 Kidnapping/Abduction. Out of scope per operator brief.
+# - 210 Extortion/Blackmail. Financial/coercive — not in 11-cat.
+# - 250 Counterfeiting/Forgery, 26A-26G Fraud subtypes, 270 Embezzlement,
+#   280 Stolen Property Offenses. Financial/fraud — out of scope.
+# - 370 Pornography/Obscene Material. Out of scope (sex-offense-adjacent but
+#   non-contact; operator brief did not include in 11-cat).
+# - 510 Bribery. Out of scope.
+# - 64A/64B Human Trafficking. Out of scope per operator brief.
+# - 720 Animal Cruelty. Out of scope (Group A but unrelated to person/property
+#   safety modeling for this cohort).
+#
+# Group B offenses (90A-90Z, 500) are intentionally omitted entirely — Group B
+# offenses are recorded only at arrest in NIBRS and lack the incident-level
+# spatial granularity required for r9-cell-resolution event modeling.
+#
+# 999 "Not Reportable to NIBRS" is omitted — sentinel value, not an offense.
+nibrs_offense_code,nibrs_offense_name,unified_category
+09A,Murder & Nonnegligent Manslaughter,Homicide
+09B,Negligent Manslaughter,Homicide
+09C,Justifiable Homicide,Homicide
+11A,Rape,Sexual assault
+11B,Sodomy,Sexual assault
+11C,Sexual Assault With An Object,Sexual assault
+11D,Fondling,Sexual assault
+36A,Incest,Sexual assault
+36B,Statutory Rape,Sexual assault
+120,Robbery,Robbery
+13A,Aggravated Assault,Aggravated assault
+13B,Simple Assault,Simple assault
+13C,Intimidation,Simple assault
+220,Burglary/Breaking & Entering,Burglary
+23A,Pocket-picking,Larceny / theft
+23B,Purse-snatching,Larceny / theft
+23C,Shoplifting,Larceny / theft
+23D,Theft From Building,Larceny / theft
+23E,Theft From Coin-Operated Machine or Device,Larceny / theft
+23F,Theft From Motor Vehicle,Larceny / theft
+23G,Theft of Motor Vehicle Parts or Accessories,Larceny / theft
+23H,All Other Larceny,Larceny / theft
+240,Motor Vehicle Theft,Motor vehicle theft
+200,Arson,Arson
+290,Destruction/Damage/Vandalism of Property,Property destruction / vandalism
+35A,Drug/Narcotic Violations,Drug / weapon / public order
+35B,Drug Equipment Violations,Drug / weapon / public order
+520,Weapon Law Violations,Drug / weapon / public order
+40A,Prostitution,Drug / weapon / public order
+40B,Assisting or Promoting Prostitution,Drug / weapon / public order
+40C,Purchasing Prostitution,Drug / weapon / public order
+39A,Betting/Wagering,Drug / weapon / public order
+39B,Operating/Promoting/Assisting Gambling,Drug / weapon / public order
+39C,Gambling Equipment Violation,Drug / weapon / public order
+100,Kidnapping/Abduction,OOS_spec_omit
+210,Extortion/Blackmail,OOS_spec_omit
+250,Counterfeiting/Forgery,OOS_spec_omit
+26A,Fraud - False Pretenses/Swindle/Confidence Game,OOS_spec_omit
+26B,Fraud - Credit Card/Automatic Teller Machine,OOS_spec_omit
+26C,Fraud - Impersonation,OOS_spec_omit
+26D,Fraud - Welfare,OOS_spec_omit
+26E,Fraud - Wire,OOS_spec_omit
+26F,Fraud - Identity Theft,OOS_spec_omit
+26G,Fraud - Hacking/Computer Invasion,OOS_spec_omit
+270,Embezzlement,OOS_spec_omit
+280,Stolen Property Offenses,OOS_spec_omit
+370,Pornography/Obscene Material,OOS_spec_omit
+510,Bribery,OOS_spec_omit
+64A,Human Trafficking - Commercial Sex Acts,OOS_spec_omit
+64B,Human Trafficking - Involuntary Servitude,OOS_spec_omit
+720,Animal Cruelty,OOS_spec_omit

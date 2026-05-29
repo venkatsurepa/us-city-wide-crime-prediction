@@ -1,0 +1,115 @@
+{
+  "wall_clock_seconds": 428.97,
+  "bands": [
+    "aggravated_assault",
+    "burglary",
+    "drug_weapon_public_order",
+    "larceny_theft",
+    "motor_vehicle_theft",
+    "property_destruction_vandalism",
+    "robbery",
+    "simple_assault"
+  ],
+  "axes": [
+    "pct_nh_black",
+    "pct_hispanic",
+    "pct_nh_asian",
+    "adi_natrank",
+    "median_hh_income"
+  ],
+  "svi_steps": 30000,
+  "svi_lr": 0.01,
+  "n_posterior_samples": 1000,
+  "diagnostics": [
+    {
+      "band": "aggravated_assault",
+      "final_elbo_loss": 76148.34375,
+      "elbo_tail_mean": 76162.868546875,
+      "elbo_tail_std": 12.527234125368102,
+      "elbo_tail_relstd": 0.0001644795471123586,
+      "n_svi_steps": 30000,
+      "n_posterior_samples": 1000,
+      "converged": true,
+      "wall_seconds": 82.94
+    },
+    {
+      "band": "burglary",
+      "final_elbo_loss": 86640.7890625,
+      "elbo_tail_mean": 86644.347828125,
+      "elbo_tail_std": 16.093195338684787,
+      "elbo_tail_relstd": 0.00018573854777704138,
+      "n_svi_steps": 30000,
+      "n_posterior_samples": 1000,
+      "converged": true,
+      "wall_seconds": 79.16
+    },
+    {
+      "band": "drug_weapon_public_order",
+      "final_elbo_loss": 212730.578125,
+      "elbo_tail_mean": 212690.50002083334,
+      "elbo_tail_std": 16.344363889628656,
+      "elbo_tail_relstd": 7.684576362379938e-05,
+      "n_svi_steps": 30000,
+      "n_posterior_samples": 1000,
+      "converged": true,
+      "wall_seconds": 52.19
+    },
+    {
+      "band": "larceny_theft",
+      "final_elbo_loss": 673881.3125,
+      "elbo_tail_mean": 673915.8882291666,
+      "elbo_tail_std": 29.914182564107154,
+      "elbo_tail_relstd": 4.4388599655532636e-05,
+      "n_svi_steps": 30000,
+      "n_posterior_samples": 1000,
+      "converged": true,
+      "wall_seconds": 39.49
+    },
+    {
+      "band": "motor_vehicle_theft",
+      "final_elbo_loss": 194948.5625,
+      "elbo_tail_mean": 195047.908328125,
+      "elbo_tail_std": 111.21498133963813,
+      "elbo_tail_relstd": 0.000570193150456879,
+      "n_svi_steps": 30000,
+      "n_posterior_samples": 1000,
+      "converged": true,
+      "wall_seconds": 44.65
+    },
+    {
+      "band": "property_destruction_vandalism",
+      "final_elbo_loss": 160683.5625,
+      "elbo_tail_mean": 160698.46024479167,
+      "elbo_tail_std": 19.010029472591594,
+      "elbo_tail_relstd": 0.00011829627641505494,
+      "n_svi_steps": 30000,
+      "n_posterior_samples": 1000,
+      "converged": true,
+      "wall_seconds": 41.82
+    },
+    {
+      "band": "robbery",
+      "final_elbo_loss": 42139.16796875,
+      "elbo_tail_mean": 42151.842979166664,
+      "elbo_tail_std": 15.117951245978626,
+      "elbo_tail_relstd": 0.00035865457302663127,
+      "n_svi_steps": 30000,
+      "n_posterior_samples": 1000,
+      "converged": true,
+      "wall_seconds": 30.6
+    },
+    {
+      "band": "simple_assault",
+      "final_elbo_loss": 238597.390625,
+      "elbo_tail_mean": 238645.01272916666,
+      "elbo_tail_std": 43.89671493156886,
+      "elbo_tail_relstd": 0.00018394147201972473,
+      "n_svi_steps": 30000,
+      "n_posterior_samples": 1000,
+      "converged": true,
+      "wall_seconds": 51.77
+    }
+  ],
+  "n_metrics_rows": 67,
+  "all_converged": true
+}

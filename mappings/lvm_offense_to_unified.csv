@@ -1,0 +1,95 @@
+# LVMPD NIBRSOffenseCode -> unified 11-category taxonomy.
+# Source: opendata.lvmpd.com Reported NIBRS Crimes dataset (Weekly_Public_Crimes
+#   FeatureServer, hosted at services.arcgis.com/jjSk6t82vIntwDbs).
+# Date: 2026-05-29 (Phase R4 cohort expansion).
+#
+# Coverage strategy: LVMPD publishes standard NIBRS Group A codes (matching
+# the cohort-shared `nibrs_groupA_to_unified.csv` v2 expansion of 2026-05-17)
+# plus three LVMPD-specific extensions handled below.
+#
+# 1. NIBRS Group A codes: all 49 codes present in LVMPD's distribution match
+#    the cohort's NIBRS Group A mapping (SEA + SAN reference). This file
+#    reproduces those rows in full for LVMPD self-documentation, with a `note`
+#    column flagging the few non-standard LVMPD codes.
+#
+# 2. NIBRS Group B codes (90X family): LVMPD publishes 8 Group B codes
+#    (90B/90C/90D/90F/90G/90H/90J/90Z), totaling ~22% of LVMPD's published
+#    events. Per the cohort decision (Phase 2.4, DAL precedent), Group B
+#    events do not fit the cohort's NIBRS-Group-A scope and are categorised
+#    as OOS_admin (Bucket A administrative drops). This is a substantive
+#    cohort-fact about LVMPD's publication, not a mapping gap.
+#
+# 3. LVMPD-specific aggregate "11": LVMPD publishes some sex-offence rows
+#    with bare code "11" (no sub-letter) rather than the standard 11A/11B/
+#    11C/11D. Verified manually 2026-05-29 via direct REST query
+#    (OffenseCategory = "SEX OFFENSE", CrimeAgainst = "Person",
+#    OffenseGroup = "A"). Mapped to `Sexual assault` consistent with the
+#    11A/11B/11C/11D family.
+#
+# 4. "39D" (n=1): NIBRS standard 39A/39B/39C cover all gambling codes; 39D
+#    is not in the NIBRS spec. LVMPD publishes a single instance — mapped to
+#    `Drug / weapon / public order` consistent with 39A/39B/39C/39E.
+#
+# Columns: nibrs_offense_code, lvm_offense_name, unified_category, note
+nibrs_offense_code,lvm_offense_name,unified_category,note
+09A,Murder & Nonnegligent Manslaughter,Homicide,
+09B,Negligent Manslaughter,Homicide,
+09C,Justifiable Homicide,Homicide,
+11A,Rape,Sexual assault,
+11B,Sodomy,Sexual assault,
+11C,Sexual Assault With An Object,Sexual assault,
+11D,Fondling,Sexual assault,
+11,Sex Offense (LVMPD aggregate),Sexual assault,LVMPD-specific aggregate parent code; verified 2026-05-29
+36A,Incest,Sexual assault,
+36B,Statutory Rape,Sexual assault,
+120,Robbery,Robbery,
+13A,Aggravated Assault,Aggravated assault,
+13B,Simple Assault,Simple assault,
+13C,Intimidation,Simple assault,
+220,Burglary/Breaking & Entering,Burglary,
+23A,Pocket-picking,Larceny / theft,
+23B,Purse-snatching,Larceny / theft,
+23C,Shoplifting,Larceny / theft,
+23D,Theft From Building,Larceny / theft,
+23E,Theft From Coin-Operated Machine or Device,Larceny / theft,
+23F,Theft From Motor Vehicle,Larceny / theft,
+23G,Theft of Motor Vehicle Parts or Accessories,Larceny / theft,
+23H,All Other Larceny,Larceny / theft,
+240,Motor Vehicle Theft,Motor vehicle theft,
+200,Arson,Arson,
+290,Destruction/Damage/Vandalism of Property,Property destruction / vandalism,
+35A,Drug/Narcotic Violations,Drug / weapon / public order,
+35B,Drug Equipment Violations,Drug / weapon / public order,
+520,Weapon Law Violations,Drug / weapon / public order,
+40A,Prostitution,Drug / weapon / public order,
+40B,Assisting or Promoting Prostitution,Drug / weapon / public order,
+40C,Purchasing Prostitution,Drug / weapon / public order,
+39A,Betting/Wagering,Drug / weapon / public order,
+39B,Operating/Promoting/Assisting Gambling,Drug / weapon / public order,
+39C,Gambling Equipment Violation,Drug / weapon / public order,
+39D,Sports Tampering (LVMPD usage),Drug / weapon / public order,LVMPD-specific; n=1 in 36-mo window
+100,Kidnapping/Abduction,OOS_spec_omit,
+210,Extortion/Blackmail,OOS_spec_omit,
+250,Counterfeiting/Forgery,OOS_spec_omit,
+26A,Fraud - False Pretenses/Swindle/Confidence Game,OOS_spec_omit,
+26B,Fraud - Credit Card/Automatic Teller Machine,OOS_spec_omit,
+26C,Fraud - Impersonation,OOS_spec_omit,
+26D,Fraud - Welfare,OOS_spec_omit,
+26E,Fraud - Wire,OOS_spec_omit,
+26F,Fraud - Identity Theft,OOS_spec_omit,
+26G,Fraud - Hacking/Computer Invasion,OOS_spec_omit,
+270,Embezzlement,OOS_spec_omit,
+280,Stolen Property Offenses,OOS_spec_omit,
+370,Pornography/Obscene Material,OOS_spec_omit,
+510,Bribery,OOS_spec_omit,
+64A,Human Trafficking - Commercial Sex Acts,OOS_spec_omit,
+64B,Human Trafficking - Involuntary Servitude,OOS_spec_omit,
+720,Animal Cruelty,OOS_spec_omit,
+90B,Curfew/Loitering/Vagrancy Violations (Group B),OOS_admin,LVMPD publishes Group B
+90C,Disorderly Conduct (Group B),OOS_admin,LVMPD publishes Group B
+90D,Driving Under the Influence (Group B),OOS_admin,LVMPD publishes Group B
+90F,Family Offenses - Nonviolent (Group B),OOS_admin,LVMPD publishes Group B
+90G,Liquor Law Violations (Group B),OOS_admin,LVMPD publishes Group B
+90H,Peeping Tom (Group B),OOS_admin,LVMPD publishes Group B
+90J,Trespass of Real Property (Group B),OOS_admin,LVMPD publishes Group B
+90Z,All Other Offenses (Group B),OOS_admin,LVMPD publishes Group B

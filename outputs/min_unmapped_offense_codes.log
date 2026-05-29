@@ -1,0 +1,55 @@
+# Minneapolis unmapped MPD offense codes
+# Window: 2023-04-11T00:00:00+00:00 -> 2026-05-01T00:00:00+00:00
+# FeatureServer URLs (per-year, 2023-2026):
+#   https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Police_Incidents_2023/FeatureServer/0
+#   https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Police_Incidents_2024/FeatureServer/0
+#   https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Police_Incidents_2025/FeatureServer/0
+#   https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Police_Incidents_2026/FeatureServer/0
+# Total raw rows: 74,247
+# Normalized unified rows: 74,247
+# Distinct raw offense codes: 40
+# Unmapped row count: 0
+# Unmapped distinct codes: 0
+
+# Mapped offense codes (inventory, counts in raw):
+min_offense_code,raw_count,status
+AUTOTH,18346,MAPPED
+TFMV,12329,MAPPED
+THEFT,11062,MAPPED
+BURGD,5615,MAPPED
+BIKETF,3695,MAPPED
+TMVP,3430,MAPPED
+ASLT2,3341,MAPPED
+SHOPLF,2638,MAPPED
+BURGB,2056,MAPPED
+ROBPAG,1853,MAPPED
+DASTR,1406,MAPPED
+DASLT2,1313,MAPPED
+ROBPER,1170,MAPPED
+THFTSW,1151,MAPPED
+CSCR,1110,MAPPED
+CARJCK,728,MAPPED
+ASLT3,569,MAPPED
+TBLDG,499,MAPPED
+ASLT4,342,MAPPED
+ARSON,308,MAPPED
+DASLT3,271,MAPPED
+ROBBIZ,267,MAPPED
+TFPER,225,MAPPED
+MURDR,196,MAPPED
+ONLTHT,81,MAPPED
+ADLTTN,50,MAPPED
+WLKOFF,48,MAPPED
+ASLT1,48,MAPPED
+MVTHFT,35,MAPPED
+COMPUT,11,MAPPED
+PETIT,11,MAPPED
+DASLT1,9,MAPPED
+ABSVAR,8,MAPPED
+COINOP,7,MAPPED
+JHOMIC,6,MAPPED
+POCKET,5,MAPPED
+DISARM,3,MAPPED
+SCRAP,2,MAPPED
+NOPAY,2,MAPPED
+CARGO,1,MAPPED

@@ -1,0 +1,2 @@
+run-dir=outputs/experiment_e2_null/v15f_runs  feature-set=null (14 cols)
+wrote outputs/experiment_e2_null/residuals_per_cell.parquet  (2,973,330 rows; 68 cells)

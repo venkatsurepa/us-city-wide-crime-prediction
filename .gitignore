@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+.env
+.venv/
+venv/
+data/us/*/events_raw_*.parquet
+data/us/covariates/raw/
+data/us/boundaries/raw/
+outputs/*/v15f_runs/
+outputs/experiment_r4/lvm_v15f_runs/
+outputs/strengthening_training.log
+.ipynb_checkpoints/
+*.swp
+*~
+rhyo_us_paper_data_v1.0.tar.gz

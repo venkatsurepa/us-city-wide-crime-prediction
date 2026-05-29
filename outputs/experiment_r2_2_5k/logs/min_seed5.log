@@ -1,0 +1,57 @@
+21:39:57 | INFO    | 
+======================================================================
+CITY: MIN
+======================================================================
+21:39:57 | INFO    |   v15d feature drops for min: none (baseline_14f for all types)
+21:39:57 | INFO    |   loaded 72,418 events from ./data/us/min/events_v15f.parquet
+21:39:58 | INFO    |   H3 resolution verified: res-9
+21:39:58 | INFO    | 
+  applying taxonomy for min (source: us_native_type)
+21:39:58 | INFO    | 
+  filtering types at >= 2,500 events
+21:39:58 | INFO    |   kept 5 types: ['larceny_theft', 'motor_vehicle_theft', 'burglary', 'aggravated_assault', 'robbery']
+21:39:58 | INFO    |   skipped 3 types: ['sexual_assault', 'arson', 'homicide']
+21:39:58 | INFO    | 
+  checking for partial bins
+21:39:58 | INFO    |   no partial bins detected
+21:39:58 | INFO    |   time window (monthly): 36 bins
+21:39:58 | INFO    |   split strategy: e3b_interleaved
+21:39:58 | INFO    |     e3b_interleaved: train=18 bins (yrs 1+2 ex-Q4), val=6 bins (Q4 yrs 1+2), test=12 bins (yr 3, partial OK)
+21:39:58 | INFO    |     n_train=18, n_val=6, n_test=12
+21:39:58 | INFO    | 
+  aggregating to monthly (cell, time_bin, type) counts
+21:39:58 | INFO    |   building full grid: 1,268 cells x 36 time bins x 5 types = 228,240 rows
+21:39:58 | INFO    |   grid: 228,240 rows
+21:39:58 | INFO    |   computing features
+21:40:51 | INFO    |     computing k-ring=1 neighbor sums
+21:40:52 | INFO    |     6,872 k-ring-1 edges, 13,074 k-ring-2 edges
+21:40:56 | INFO    |   saved features_long.parquet (228,240 rows)
+21:40:56 | INFO    | 
+  training 5 LGBs sequentially
+21:40:56 | INFO    | 
+  -> larceny_theft
+21:41:09 | INFO    |     saved outputs/experiment_r2_2_5k/v15f_runs/seed_5/min/lgb_models/larceny_theft.txt
+21:41:09 | INFO    |     test_pll = -0.7917, best_iter = 481
+21:41:09 | INFO    | 
+  -> motor_vehicle_theft
+21:41:23 | INFO    |     saved outputs/experiment_r2_2_5k/v15f_runs/seed_5/min/lgb_models/motor_vehicle_theft.txt
+21:41:23 | INFO    |     test_pll = -0.6645, best_iter = 464
+21:41:23 | INFO    | 
+  -> burglary
+21:41:34 | INFO    |     saved outputs/experiment_r2_2_5k/v15f_runs/seed_5/min/lgb_models/burglary.txt
+21:41:34 | INFO    |     test_pll = -0.3973, best_iter = 467
+21:41:34 | INFO    | 
+  -> aggravated_assault
+21:41:46 | INFO    |     saved outputs/experiment_r2_2_5k/v15f_runs/seed_5/min/lgb_models/aggravated_assault.txt
+21:41:46 | INFO    |     test_pll = -0.3153, best_iter = 491
+21:41:46 | INFO    | 
+  -> robbery
+21:41:56 | INFO    |     saved outputs/experiment_r2_2_5k/v15f_runs/seed_5/min/lgb_models/robbery.txt
+21:41:56 | INFO    |     test_pll = -0.2004, best_iter = 459
+21:41:56 | INFO    | 
+  aggregate metrics:
+21:41:56 | INFO    |     event-weighted mean PLL: -0.6412054650677605
+21:41:56 | INFO    |   wrote outputs/experiment_r2_2_5k/v15f_runs/seed_5/min/summary.md
+
+DONE: min seed=5 elapsed 118.3s
+output: outputs/experiment_r2_2_5k/v15f_runs/seed_5/min/

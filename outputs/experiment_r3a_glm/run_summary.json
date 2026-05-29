@@ -1,0 +1,26 @@
+{
+  "n_cells_attempted": 68,
+  "n_cells_converged": 68,
+  "n_cells_failed": 0,
+  "wall_clock_seconds": 7.62,
+  "axes": [
+    "pct_nh_black",
+    "pct_hispanic",
+    "pct_nh_asian",
+    "adi_natrank",
+    "median_hh_income"
+  ],
+  "adi_flag": "adi_suppressed_int",
+  "n_bootstrap": 1000,
+  "train_months": 18,
+  "test_months": 12,
+  "calibration_ratio_summary": {
+    "n_in_85_115": 39,
+    "n_in_80_125": 52,
+    "n_outside_3_30": 0,
+    "n_outside_05_20": 0,
+    "min": 0.48429111170995603,
+    "max": 1.4511499558397547,
+    "median": 0.9036933422158892
+  }
+}

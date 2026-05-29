@@ -1,0 +1,43 @@
+# Philadelphia PD unmapped text_general_code inventory
+# Window: 2023-04-11T00:00:00+00:00 -> 2026-05-01T00:00:00+00:00
+# Endpoint: https://phl.carto.com/api/v2/sql
+# Carto table: incidents_part1_part2
+# Total raw rows: 483,869
+# Normalized unified rows: 392,202
+# Distinct raw text_general_code values: 31
+# Unmapped row count: 77,388
+# Unmapped distinct codes: 6
+
+# Raw text_general_code inventory (counts):
+text_general_code,raw_count,status
+Thefts,116217,MAPPED
+Other Assaults,81704,MAPPED
+Motor Vehicle Theft,50034,MAPPED
+All Other Offenses,45978,UNMAPPED_OR_OOS
+Vandalism/Criminal Mischief,43240,MAPPED
+Theft from Vehicle,32434,MAPPED
+Fraud,25545,UNMAPPED_OR_OOS
+Aggravated Assault No Firearm,16568,MAPPED
+Burglary Residential,10358,MAPPED
+Weapon Violations,8194,MAPPED
+Aggravated Assault Firearm,8121,MAPPED
+Narcotic / Drug Law Violations,8055,MAPPED
+Robbery No Firearm,7488,MAPPED
+Robbery Firearm,5176,MAPPED
+Burglary Non-Residential,4720,MAPPED
+Receiving Stolen Property,3871,UNMAPPED_OR_OOS
+Other Sex Offenses (Not Commercialized),3296,MAPPED
+DRIVING UNDER THE INFLUENCE,2674,MAPPED
+Disorderly Conduct,2038,MAPPED
+Arson,2001,MAPPED
+Rape,1776,MAPPED
+Offenses Against Family and Children,1008,UNMAPPED_OR_OOS
+Homicide - Criminal,822,MAPPED
+Prostitution and Commercialized Vice,774,MAPPED
+Embezzlement,566,UNMAPPED_OR_OOS
+Forgery and Counterfeiting,420,UNMAPPED_OR_OOS
+Vagrancy/Loitering,297,MAPPED
+Public Drunkenness,211,MAPPED
+Liquor Law Violations,192,MAPPED
+Gambling Violations,89,MAPPED
+Homicide - Justifiable,2,MAPPED

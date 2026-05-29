@@ -1,0 +1,581 @@
+{
+  "difficulty_distribution": {
+    "0": 3,
+    "1": 25,
+    "2": 21,
+    "3": 18
+  },
+  "per_target_mean_difficulty": {
+    "bos": 2.3333333333333335,
+    "chi": 1.5,
+    "dal": 2.1666666666666665,
+    "dc": 1.0,
+    "den": 1.5,
+    "det": 1.1428571428571428,
+    "min": 1.5,
+    "nyc": 2.625,
+    "phi": 1.875,
+    "san": 2.5,
+    "sea": 1.6,
+    "sfo": 1.3333333333333333
+  },
+  "hard_cells": [
+    {
+      "target_city": "bos",
+      "band": "property_destruction_vandalism",
+      "baseline_cal": 1.005622180224032,
+      "baseline_pll": -1.8811369758229024,
+      "n_sources": 9,
+      "cal_degradation_mean": 0.6049214364509266,
+      "cal_degradation_max": 1.0354193042836828,
+      "pll_degradation_mean": 1.084053084936857,
+      "pll_degradation_max": 1.7657649627495908,
+      "transfer_difficulty_score": 3
+    },
+    {
+      "target_city": "nyc",
+      "band": "motor_vehicle_theft",
+      "baseline_cal": 0.9071291126205943,
+      "baseline_pll": -1.9426817351025754,
+      "n_sources": 10,
+      "cal_degradation_mean": 0.5850866191798706,
+      "cal_degradation_max": 0.7669067465545438,
+      "pll_degradation_mean": -0.3212794434560903,
+      "pll_degradation_max": 0.047575837583687886,
+      "transfer_difficulty_score": 3
+    },
+    {
+      "target_city": "den",
+      "band": "drug_weapon_public_order",
+      "baseline_cal": 0.9762720344219943,
+      "baseline_pll": -2.6123490537218177,
+      "n_sources": 7,
+      "cal_degradation_mean": 0.28616476358661513,
+      "cal_degradation_max": 0.4955311035819788,
+      "pll_degradation_mean": 0.5632069004947818,
+      "pll_degradation_max": 1.005287099249074,
+      "transfer_difficulty_score": 3
+    },
+    {
+      "target_city": "dal",
+      "band": "simple_assault",
+      "baseline_cal": 0.90591894098519,
+      "baseline_pll": -2.794377325848195,
+      "n_sources": 9,
+      "cal_degradation_mean": 0.3756987941815548,
+      "cal_degradation_max": 0.4973513239565981,
+      "pll_degradation_mean": -0.3329525629987761,
+      "pll_degradation_max": -0.11888676185999492,
+      "transfer_difficulty_score": 3
+    },
+    {
+      "target_city": "dal",
+      "band": "property_destruction_vandalism",
+      "baseline_cal": 0.9460072141399994,
+      "baseline_pll": -2.548580815513243,
+      "n_sources": 9,
+      "cal_degradation_mean": 0.330973495338794,
+      "cal_degradation_max": 0.5186656026614552,
+      "pll_degradation_mean": -0.32320787099236875,
+      "pll_degradation_max": -0.13545554149063443,
+      "transfer_difficulty_score": 3
+    },
+    {
+      "target_city": "dal",
+      "band": "motor_vehicle_theft",
+      "baseline_cal": 0.8251617560552532,
+      "baseline_pll": -3.510533217680912,
+      "n_sources": 10,
+      "cal_degradation_mean": -0.014825953639075207,
+      "cal_degradation_max": 0.2851559377216516,
+      "pll_degradation_mean": 0.7006677785505093,
+      "pll_degradation_max": 1.394885116993997,
+      "transfer_difficulty_score": 3
+    },
+    {
+      "target_city": "dal",
+      "band": "burglary",
+      "baseline_cal": 1.0157327154263454,
+      "baseline_pll": -3.1431946131596242,
+      "n_sources": 7,
+      "cal_degradation_mean": 0.3130348579987382,
+      "cal_degradation_max": 0.48660345301989705,
+      "pll_degradation_mean": -0.06357287901668382,
+      "pll_degradation_max": 0.43618904252733737,
+      "transfer_difficulty_score": 3
+    },
+    {
+      "target_city": "san",
+      "band": "larceny_theft",
+      "baseline_cal": 0.9927524352207548,
+      "baseline_pll": -2.229090910931918,
+      "n_sources": 11,
+      "cal_degradation_mean": 0.29286400830395987,
+      "cal_degradation_max": 0.5994135936603403,
+      "pll_degradation_mean": -0.19331427897977563,
+      "pll_degradation_max": 0.25367981608097967,
+      "transfer_difficulty_score": 3
+    },
+    {
+      "target_city": "san",
+      "band": "motor_vehicle_theft",
+      "baseline_cal": 0.7928524907602297,
+      "baseline_pll": -2.4349010946422935,
+      "n_sources": 10,
+      "cal_degradation_mean": 0.29305415822061176,
+      "cal_degradation_max": 0.5159413389390306,
+      "pll_degradation_mean": -0.19618528588860898,
+      "pll_degradation_max": 0.20403309227210675,
+      "transfer_difficulty_score": 3
+    },
+    {
+      "target_city": "san",
+      "band": "property_destruction_vandalism",
+      "baseline_cal": 0.9001342738686073,
+      "baseline_pll": -2.314050347016618,
+      "n_sources": 9,
+      "cal_degradation_mean": 0.2559311877632575,
+      "cal_degradation_max": 0.5824141742863211,
+      "pll_degradation_mean": -0.19390453585896494,
+      "pll_degradation_max": 0.18653174220687152,
+      "transfer_difficulty_score": 3
+    },
+    {
+      "target_city": "san",
+      "band": "simple_assault",
+      "baseline_cal": 0.9842784584507285,
+      "baseline_pll": -2.3698222025385047,
+      "n_sources": 9,
+      "cal_degradation_mean": 0.32027412791678317,
+      "cal_degradation_max": 0.6236113106722747,
+      "pll_degradation_mean": -0.10128779291396503,
+      "pll_degradation_max": 0.5875404283794734,
+      "transfer_difficulty_score": 3
+    },
+    {
+      "target_city": "sea",
+      "band": "burglary",
+      "baseline_cal": 0.9838408522884476,
+      "baseline_pll": -2.2218444390880743,
+      "n_sources": 7,
+      "cal_degradation_mean": 0.5929519021570153,
+      "cal_degradation_max": 1.1993429117769132,
+      "pll_degradation_mean": 0.5435373275274531,
+      "pll_degradation_max": 1.0119636341005256,
+      "transfer_difficulty_score": 3
+    },
+    {
+      "target_city": "phi",
+      "band": "burglary",
+      "baseline_cal": 0.8992188391983855,
+      "baseline_pll": -2.2215860268412717,
+      "n_sources": 7,
+      "cal_degradation_mean": 0.2733875981024963,
+      "cal_degradation_max": 0.5430140816647698,
+      "pll_degradation_mean": -0.1893883104394968,
+      "pll_degradation_max": 0.40609639347131354,
+      "transfer_difficulty_score": 3
+    },
+    {
+      "target_city": "nyc",
+      "band": "robbery",
+      "baseline_cal": 0.9158704664868518,
+      "baseline_pll": -1.9120038855611206,
+      "n_sources": 2,
+      "cal_degradation_mean": 0.32628772687942775,
+      "cal_degradation_max": 0.3476653851503183,
+      "pll_degradation_mean": -0.15889864546500454,
+      "pll_degradation_max": -0.08961796853105142,
+      "transfer_difficulty_score": 3
+    },
+    {
+      "target_city": "nyc",
+      "band": "burglary",
+      "baseline_cal": 0.8892635319821283,
+      "baseline_pll": -2.113741643736997,
+      "n_sources": 7,
+      "cal_degradation_mean": 0.5275805627998928,
+      "cal_degradation_max": 0.7383429293152046,
+      "pll_degradation_mean": -0.29967597615492697,
+      "pll_degradation_max": -0.014208895127980625,
+      "transfer_difficulty_score": 3
+    },
+    {
+      "target_city": "nyc",
+      "band": "larceny_theft",
+      "baseline_cal": 0.9656402718013473,
+      "baseline_pll": -2.0900695864762167,
+      "n_sources": 11,
+      "cal_degradation_mean": 0.353364250663878,
+      "cal_degradation_max": 0.717208458422679,
+      "pll_degradation_mean": 1.4815216267842863,
+      "pll_degradation_max": 6.676452137552262,
+      "transfer_difficulty_score": 3
+    },
+    {
+      "target_city": "nyc",
+      "band": "simple_assault",
+      "baseline_cal": 0.9761033452415528,
+      "baseline_pll": -2.027529952307927,
+      "n_sources": 9,
+      "cal_degradation_mean": 0.40745589367565466,
+      "cal_degradation_max": 1.3129026366411436,
+      "pll_degradation_mean": 1.2074370364646851,
+      "pll_degradation_max": 3.6909079195836547,
+      "transfer_difficulty_score": 3
+    },
+    {
+      "target_city": "phi",
+      "band": "aggravated_assault",
+      "baseline_cal": 0.9773461593161678,
+      "baseline_pll": -1.9405790505668334,
+      "n_sources": 4,
+      "cal_degradation_mean": 0.24084160960454665,
+      "cal_degradation_max": 0.4651324115164197,
+      "pll_degradation_mean": -0.10043832614737941,
+      "pll_degradation_max": 0.18140899149892764,
+      "transfer_difficulty_score": 3
+    },
+    {
+      "target_city": "chi",
+      "band": "property_destruction_vandalism",
+      "baseline_cal": 0.9950199795693513,
+      "baseline_pll": -1.9037826997796263,
+      "n_sources": 9,
+      "cal_degradation_mean": 0.17797205821401135,
+      "cal_degradation_max": 0.49196235771776353,
+      "pll_degradation_mean": 0.016157420917543193,
+      "pll_degradation_max": 0.1970486381434946,
+      "transfer_difficulty_score": 2
+    },
+    {
+      "target_city": "bos",
+      "band": "simple_assault",
+      "baseline_cal": 0.957462711264226,
+      "baseline_pll": -1.9071629070865908,
+      "n_sources": 9,
+      "cal_degradation_mean": 0.28086294041216964,
+      "cal_degradation_max": 1.1004351890021769,
+      "pll_degradation_mean": 0.2550233394372947,
+      "pll_degradation_max": 1.344752671231448,
+      "transfer_difficulty_score": 2
+    },
+    {
+      "target_city": "bos",
+      "band": "larceny_theft",
+      "baseline_cal": 0.9885322858154391,
+      "baseline_pll": -2.179854936320338,
+      "n_sources": 11,
+      "cal_degradation_mean": 0.18028094244297446,
+      "cal_degradation_max": 0.4630599231633781,
+      "pll_degradation_mean": 0.027134914576281508,
+      "pll_degradation_max": 0.4555043427148764,
+      "transfer_difficulty_score": 2
+    },
+    {
+      "target_city": "chi",
+      "band": "motor_vehicle_theft",
+      "baseline_cal": 0.9111499591483417,
+      "baseline_pll": -1.8178530447733976,
+      "n_sources": 10,
+      "cal_degradation_mean": 0.19336907454767122,
+      "cal_degradation_max": 0.4932391082460067,
+      "pll_degradation_mean": -0.06669440320453482,
+      "pll_degradation_max": 0.2632097209688873,
+      "transfer_difficulty_score": 2
+    },
+    {
+      "target_city": "chi",
+      "band": "aggravated_assault",
+      "baseline_cal": 0.9340984809653736,
+      "baseline_pll": -1.872569035360398,
+      "n_sources": 4,
+      "cal_degradation_mean": 0.17069677076409098,
+      "cal_degradation_max": 0.3289349776249608,
+      "pll_degradation_mean": 0.08514721737408865,
+      "pll_degradation_max": 0.2898255082139971,
+      "transfer_difficulty_score": 2
+    },
+    {
+      "target_city": "chi",
+      "band": "robbery",
+      "baseline_cal": 0.6995476013403615,
+      "baseline_pll": -2.103274175904823,
+      "n_sources": 2,
+      "cal_degradation_mean": -0.21873832464996523,
+      "cal_degradation_max": -0.20646593703544658,
+      "pll_degradation_mean": 0.36966647421965226,
+      "pll_degradation_max": 0.4462603472860698,
+      "transfer_difficulty_score": 2
+    },
+    {
+      "target_city": "nyc",
+      "band": "property_destruction_vandalism",
+      "baseline_cal": 0.8891271513875996,
+      "baseline_pll": -1.7565750362728232,
+      "n_sources": 9,
+      "cal_degradation_mean": 0.4228797375198787,
+      "cal_degradation_max": 0.7546048301425692,
+      "pll_degradation_mean": 0.34945944610211943,
+      "pll_degradation_max": 3.2286152243166355,
+      "transfer_difficulty_score": 2
+    },
+    {
+      "target_city": "nyc",
+      "band": "aggravated_assault",
+      "baseline_cal": 0.9669460390082409,
+      "baseline_pll": -1.9331834191938042,
+      "n_sources": 4,
+      "cal_degradation_mean": 0.4394705736494159,
+      "cal_degradation_max": 0.7609938168653299,
+      "pll_degradation_mean": 0.41350077642107297,
+      "pll_degradation_max": 1.512695907218875,
+      "transfer_difficulty_score": 2
+    },
+    {
+      "target_city": "min",
+      "band": "motor_vehicle_theft",
+      "baseline_cal": 0.9144503629238306,
+      "baseline_pll": -1.8401966371494325,
+      "n_sources": 10,
+      "cal_degradation_mean": 0.18351964964543505,
+      "cal_degradation_max": 0.6894387920375159,
+      "pll_degradation_mean": 0.307231675698031,
+      "pll_degradation_max": 0.639224207999527,
+      "transfer_difficulty_score": 2
+    },
+    {
+      "target_city": "den",
+      "band": "burglary",
+      "baseline_cal": 0.9145915397960873,
+      "baseline_pll": -2.2460439023151317,
+      "n_sources": 7,
+      "cal_degradation_mean": 0.2487837266378007,
+      "cal_degradation_max": 0.5464705966662422,
+      "pll_degradation_mean": 0.3081561544220684,
+      "pll_degradation_max": 0.6506177884208646,
+      "transfer_difficulty_score": 2
+    },
+    {
+      "target_city": "chi",
+      "band": "simple_assault",
+      "baseline_cal": 1.0043970033484717,
+      "baseline_pll": -1.7886865114818449,
+      "n_sources": 9,
+      "cal_degradation_mean": 0.3652353725650768,
+      "cal_degradation_max": 1.5803762785599647,
+      "pll_degradation_mean": 0.36747916152580673,
+      "pll_degradation_max": 1.2644627704768305,
+      "transfer_difficulty_score": 2
+    },
+    {
+      "target_city": "det",
+      "band": "burglary",
+      "baseline_cal": 0.9168821241924034,
+      "baseline_pll": -2.340310388358758,
+      "n_sources": 7,
+      "cal_degradation_mean": 0.24528961400572571,
+      "cal_degradation_max": 0.7651216243267791,
+      "pll_degradation_mean": 0.36427548597911813,
+      "pll_degradation_max": 0.859921189324306,
+      "transfer_difficulty_score": 2
+    },
+    {
+      "target_city": "nyc",
+      "band": "drug_weapon_public_order",
+      "baseline_cal": 0.9469728454510677,
+      "baseline_pll": -1.955130384006924,
+      "n_sources": 7,
+      "cal_degradation_mean": 0.32707036162621994,
+      "cal_degradation_max": 0.5902087322945401,
+      "pll_degradation_mean": 0.4267632413650758,
+      "pll_degradation_max": 0.9941387492310545,
+      "transfer_difficulty_score": 2
+    },
+    {
+      "target_city": "san",
+      "band": "aggravated_assault",
+      "baseline_cal": 0.9628683404925242,
+      "baseline_pll": -2.6844911783514376,
+      "n_sources": 4,
+      "cal_degradation_mean": 0.17974398876499031,
+      "cal_degradation_max": 0.4906268166102614,
+      "pll_degradation_mean": 0.03541209561696279,
+      "pll_degradation_max": 0.34656441823165984,
+      "transfer_difficulty_score": 2
+    },
+    {
+      "target_city": "phi",
+      "band": "property_destruction_vandalism",
+      "baseline_cal": 0.9394057577556847,
+      "baseline_pll": -1.7797917000744021,
+      "n_sources": 9,
+      "cal_degradation_mean": 0.1635726399762652,
+      "cal_degradation_max": 0.49993597566809567,
+      "pll_degradation_mean": -0.05317997446781354,
+      "pll_degradation_max": 0.165225034237644,
+      "transfer_difficulty_score": 2
+    },
+    {
+      "target_city": "phi",
+      "band": "motor_vehicle_theft",
+      "baseline_cal": 1.0262371579648206,
+      "baseline_pll": -1.8016889069674282,
+      "n_sources": 10,
+      "cal_degradation_mean": 0.19957774489021807,
+      "cal_degradation_max": 0.45601296103390665,
+      "pll_degradation_mean": -0.04545156967965371,
+      "pll_degradation_max": 0.29645757104459447,
+      "transfer_difficulty_score": 2
+    },
+    {
+      "target_city": "phi",
+      "band": "larceny_theft",
+      "baseline_cal": 0.9880251602654779,
+      "baseline_pll": -1.9891999578479864,
+      "n_sources": 11,
+      "cal_degradation_mean": 0.10105819743946852,
+      "cal_degradation_max": 0.2599677696809386,
+      "pll_degradation_mean": 0.2765471922263654,
+      "pll_degradation_max": 0.8803126572681288,
+      "transfer_difficulty_score": 2
+    },
+    {
+      "target_city": "phi",
+      "band": "drug_weapon_public_order",
+      "baseline_cal": 1.0009138289998538,
+      "baseline_pll": -2.288124959887755,
+      "n_sources": 7,
+      "cal_degradation_mean": 0.15412435743831493,
+      "cal_degradation_max": 0.28596152507061023,
+      "pll_degradation_mean": -0.08846678286544675,
+      "pll_degradation_max": 0.10004439580915614,
+      "transfer_difficulty_score": 2
+    },
+    {
+      "target_city": "sea",
+      "band": "simple_assault",
+      "baseline_cal": 0.888904612343129,
+      "baseline_pll": -2.1733978397514493,
+      "n_sources": 9,
+      "cal_degradation_mean": 0.10761277047008896,
+      "cal_degradation_max": 0.45558768006790684,
+      "pll_degradation_mean": 0.038261557227959354,
+      "pll_degradation_max": 0.44509532870446167,
+      "transfer_difficulty_score": 2
+    },
+    {
+      "target_city": "sfo",
+      "band": "drug_weapon_public_order",
+      "baseline_cal": 1.0869641852611394,
+      "baseline_pll": -3.1027926234909673,
+      "n_sources": 7,
+      "cal_degradation_mean": 0.1785882669868292,
+      "cal_degradation_max": 0.7258250846934418,
+      "pll_degradation_mean": 0.6640202785859975,
+      "pll_degradation_max": 1.5895692418483893,
+      "transfer_difficulty_score": 2
+    },
+    {
+      "target_city": "sfo",
+      "band": "larceny_theft",
+      "baseline_cal": 0.9394360831176612,
+      "baseline_pll": -2.0030213281450835,
+      "n_sources": 11,
+      "cal_degradation_mean": 0.21236133266211799,
+      "cal_degradation_max": 0.6065007740716248,
+      "pll_degradation_mean": 0.468381684593629,
+      "pll_degradation_max": 2.3644919221067764,
+      "transfer_difficulty_score": 2
+    }
+  ],
+  "axis_overall": [
+    {
+      "axis": "pct_nh_black",
+      "band": "__ALL_BANDS__",
+      "spearman_rho": -0.14253488817576526,
+      "spearman_pvalue": 0.24988508334058385,
+      "n_targets": 67
+    },
+    {
+      "axis": "pct_hispanic",
+      "band": "__ALL_BANDS__",
+      "spearman_rho": 0.31807473784094625,
+      "spearman_pvalue": 0.008714367773466094,
+      "n_targets": 67
+    },
+    {
+      "axis": "pct_nh_asian",
+      "band": "__ALL_BANDS__",
+      "spearman_rho": 0.24874316168657742,
+      "spearman_pvalue": 0.042381178382084966,
+      "n_targets": 67
+    },
+    {
+      "axis": "adi_natrank",
+      "band": "__ALL_BANDS__",
+      "spearman_rho": -0.13047538301617104,
+      "spearman_pvalue": 0.2926181638831342,
+      "n_targets": 67
+    },
+    {
+      "axis": "median_hh_income",
+      "band": "__ALL_BANDS__",
+      "spearman_rho": 0.06241322845754898,
+      "spearman_pvalue": 0.6158435330564276,
+      "n_targets": 67
+    }
+  ],
+  "axis_band_significant": [
+    {
+      "axis": "pct_nh_asian",
+      "band": "larceny_theft",
+      "spearman_rho": 0.7163133262738203,
+      "spearman_pvalue": 0.008775667895961565,
+      "n_targets": 12
+    },
+    {
+      "axis": "pct_hispanic",
+      "band": "motor_vehicle_theft",
+      "spearman_rho": 0.6422616289332566,
+      "spearman_pvalue": 0.03310415538849251,
+      "n_targets": 11
+    },
+    {
+      "axis": "pct_hispanic",
+      "band": "property_destruction_vandalism",
+      "spearman_rho": 0.6485160581789281,
+      "spearman_pvalue": 0.04252684520682784,
+      "n_targets": 10
+    },
+    {
+      "axis": "pct_nh_black",
+      "band": "robbery",
+      "spearman_rho": -1.0,
+      "spearman_pvalue": 0.0,
+      "n_targets": 3
+    },
+    {
+      "axis": "adi_natrank",
+      "band": "robbery",
+      "spearman_rho": -1.0,
+      "spearman_pvalue": 0.0,
+      "n_targets": 3
+    },
+    {
+      "axis": "median_hh_income",
+      "band": "robbery",
+      "spearman_rho": 1.0,
+      "spearman_pvalue": 0.0,
+      "n_targets": 3
+    },
+    {
+      "axis": "pct_hispanic",
+      "band": "simple_assault",
+      "spearman_rho": 0.6420951071078496,
+      "spearman_pvalue": 0.045318517380482336,
+      "n_targets": 10
+    }
+  ],
+  "cross_pair_calibration_median": 0.926905233726933
+}

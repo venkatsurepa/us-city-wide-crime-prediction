@@ -1,0 +1,18 @@
+{
+  "n_tuples_evaluated": 340,
+  "n_city_band_pairs": 68,
+  "cohort_calibration_ratio_mean_p25_p50_p75": [
+    0.9047434030474575,
+    0.9539143229739203,
+    0.9999643187830133
+  ],
+  "cohort_nonzero_pll_mean_p25_p50_p75": [
+    -2.320385711370961,
+    -2.0335110434644603,
+    -1.9068292153532855
+  ],
+  "out_of_range_hard": [],
+  "out_of_range_soft": [],
+  "max_seed_pll_spread": 0.008366612493702297,
+  "elapsed_s": 170.2
+}

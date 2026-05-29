@@ -1,0 +1,19 @@
+run-dir=outputs/experiment_r2_2_5k/v15f_runs  feature-set=full (20 cols)
+  bos: 7 bands
+  sea: 8 bands
+  min: 5 bands
+  den: 8 bands
+  dc: 5 bands
+  sfo: 8 bands
+  san: 8 bands
+  dal: 8 bands
+  det: 9 bands
+  phi: 9 bands
+  chi: 9 bands
+  nyc: 9 bands
+total (city,band,seed): 465
+wrote outputs/experiment_r2_2_5k/metrics.parquet (93 rows)
+calibration outside [0.3,3.0]: 2
+city               band  calibration_ratio_mean
+  dc aggravated_assault                0.000148
+  dc           burglary                0.000098

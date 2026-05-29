@@ -1,0 +1,45 @@
+22:13:26 | INFO    | 
+======================================================================
+CITY: DC
+======================================================================
+22:13:26 | INFO    |   v15d feature drops for dc: none (baseline_14f for all types)
+22:13:26 | INFO    |   loaded 83,198 events from ./data/us/dc/events_v15f.parquet
+22:13:26 | INFO    |   H3 resolution verified: res-9
+22:13:26 | INFO    | 
+  applying taxonomy for dc (source: us_native_type)
+22:13:26 | INFO    | 
+  filtering types at >= 10,000 events
+22:13:26 | INFO    |   kept 2 types: ['larceny_theft', 'motor_vehicle_theft']
+22:13:26 | INFO    |   skipped 6 types: ['robbery', 'aggravated_assault', 'burglary', 'homicide', 'sexual_assault', 'arson']
+22:13:26 | INFO    | 
+  checking for partial bins
+22:13:26 | INFO    |   no partial bins detected
+22:13:26 | INFO    |   time window (monthly): 36 bins
+22:13:26 | INFO    |   split strategy: e3b_interleaved
+22:13:26 | INFO    |     e3b_interleaved: train=18 bins (yrs 1+2 ex-Q4), val=6 bins (Q4 yrs 1+2), test=12 bins (yr 3, partial OK)
+22:13:26 | INFO    |     n_train=18, n_val=6, n_test=12
+22:13:26 | INFO    | 
+  aggregating to monthly (cell, time_bin, type) counts
+22:13:26 | INFO    |   building full grid: 1,324 cells x 36 time bins x 2 types = 95,328 rows
+22:13:26 | INFO    |   grid: 95,328 rows
+22:13:26 | INFO    |   computing features
+22:13:35 | INFO    |     computing k-ring=1 neighbor sums
+22:13:35 | INFO    |     6,950 k-ring-1 edges, 13,052 k-ring-2 edges
+22:13:36 | INFO    |   saved features_long.parquet (95,328 rows)
+22:13:36 | INFO    | 
+  training 2 LGBs sequentially
+22:13:36 | INFO    | 
+  -> larceny_theft
+22:13:43 | INFO    |     saved ./outputs/phase52_full_cohort_run/v15f_runs/seed_5/dc/lgb_models/larceny_theft.txt
+22:13:43 | INFO    |     test_pll = -1.0413, best_iter = 368
+22:13:43 | INFO    | 
+  -> motor_vehicle_theft
+22:13:49 | INFO    |     saved ./outputs/phase52_full_cohort_run/v15f_runs/seed_5/dc/lgb_models/motor_vehicle_theft.txt
+22:13:49 | INFO    |     test_pll = -0.4738, best_iter = 470
+22:13:49 | INFO    | 
+  aggregate metrics:
+22:13:49 | INFO    |     event-weighted mean PLL: -0.9519417135569175
+22:13:49 | INFO    |   wrote ./outputs/phase52_full_cohort_run/v15f_runs/seed_5/dc/summary.md
+
+DONE: dc seed=5 elapsed 23.6s
+output: ./outputs/phase52_full_cohort_run/v15f_runs/seed_5/dc/
